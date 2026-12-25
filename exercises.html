@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบฝึกหัดเชิงนโยบาย: ห้องปฏิบัติการออกแบบรูปแบบการจัดบริการสุขภาพ (Models of Care Policy Lab)</title>
+  <meta name="description" content="ชุดแบบฝึกหัดกรณีศึกษาเชิงนโยบาย 4 บริบท และเครื่องมือตรวจสอบความสอดคล้องเชิงระบบ (System Coherence Workbench) สำหรับผู้บริหารระบบสุขภาพและผู้กำหนดนโยบาย" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" id="nav-brand-home">
+        <span class="brand-mark">UHC &amp; Health Systems</span>
+        <span class="brand-title">Models of Care</span>
+        <span class="brand-sub">รูปแบบการจัดบริการสุขภาพ</span>
+      </a>
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link" id="nav-home">หน้าหลัก</a>
+        <a href="presentation.html" class="nav-link" id="nav-presentation">สไลด์บรรยาย (Presentation)</a>
+        <a href="handout.html" class="nav-link" id="nav-handout">เอกสารประกอบคำสอน</a>
+        <a href="exercises.html" class="nav-link active" id="nav-exercises">แบบฝึกหัดเชิงนโยบาย</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:2.25rem;padding-bottom:3rem;">
+    <section style="margin-bottom:2rem;">
+      <span class="eyebrow">Policy Design Workshop &amp; System Coherence Lab</span>
+      <h1 style="font-size:clamp(1.7rem, 2.5vw, 2.25rem);margin-bottom:0.55rem;">ห้องปฏิบัติการออกแบบรูปแบบการจัดบริการสุขภาพ (Models of Care Policy Exercises)</h1>
+      <p style="color:var(--text-secondary);max-width:78ch;margin-top:0;margin-bottom:1rem;">
+        ฝึกวิเคราะห์โจทย์ระบบบริการสุขภาพ 4 บริบทจริง ออกแบบพิมพ์เขียว 5 องค์ประกอบเชิงระบบ พร้อมตรวจสอบความสอดคล้องระหว่างรูปแบบบริการ กำลังคน กลไกการคลัง และความเป็นธรรมทางสุขภาพแบบทันท่วงที (ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์และส่งออกเป็นไฟล์ใบงานได้)
+      </p>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;" class="no-print">
+        <div class="case-tabs" id="case-tabs" role="tablist" aria-label="เลือกกรณีศึกษา" style="margin-bottom:0;"></div>
+        <a href="exercises/policy-workshop-exercises.md" class="btn btn-subtle btn-sm" id="link-raw-exercises-md" target="_blank" rel="noopener">ดาวน์โหลดชุดโจทย์ Markdown ต้นฉบับ (.md)</a>
+      </div>
+    </section>
+
+    <div class="workbench-grid">
+      <!-- Left Column: Scenario Brief & Facilitator Guide -->
+      <section class="panel-surface" aria-labelledby="case-title">
+        <span class="tag tag-teal" id="case-badge">กรณีศึกษาที่ 1</span>
+        <h2 id="case-title" style="font-size:1.38rem;margin-top:0.65rem;margin-bottom:0.75rem;">กำลังโหลดกรณีศึกษา...</h2>
+
+        <div class="metric-strip" id="case-metrics"></div>
+
+        <h3 style="font-size:1.05rem;margin-top:1.25rem;margin-bottom:0.45rem;">บริบทและข้อมูลสถานการณ์</h3>
+        <p id="case-context" style="color:var(--text-secondary);font-size:0.96rem;margin-top:0;"></p>
+
+        <div class="panel-tinted" style="margin-top:1.25rem;">
+          <h3 style="font-size:1.02rem;margin-bottom:0.5rem;">ประเด็นชวนอภิปรายสำหรับกลุ่มย่อย</h3>
+          <ul id="case-questions" style="margin:0;padding-left:1.2rem;font-size:0.94rem;color:var(--text-primary);"></ul>
+        </div>
+
+        <div class="answer-reveal-card" style="margin-top:1.35rem;margin-bottom:0;">
+          <button type="button" class="btn btn-secondary btn-sm no-print" id="btn-toggle-solution" style="width:100%;">
+            แสดงแนวทางการออกแบบเชิงนโยบาย (สำหรับวิทยากร / ตรวจทานหลังทำเสร็จ)
+          </button>
+          <div class="answer-body" id="facilitator-solution-body">
+            <h4 style="font-size:0.98rem;margin-bottom:0.5rem;color:var(--accent-primary);">แนวทางการออกแบบเชิงระบบที่สอดคล้องกัน (Facilitator Model Policy Blueprint)</h4>
+            <ol id="facilitator-solution-list" style="margin:0;padding-left:1.2rem;font-size:0.92rem;line-height:1.65;"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive 5-Lever Redesign Canvas -->
+      <section class="panel-surface" aria-label="ผืนผ้าใบออกแบบรูปแบบการจัดบริการ 5 องค์ประกอบ">
+        <h2 style="font-size:1.3rem;margin-bottom:0.35rem;">พิมพ์เขียวการออกแบบระบบบริการ 5 องค์ประกอบ (Redesign Canvas)</h2>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;margin-bottom:1.25rem;">
+          เลือกกลไกเชิงนโยบายทั้ง 5 ด้านให้ทำงานสอดรับกัน แล้วบันทึกเหตุผลและขั้นตอนการขับเคลื่อนของกลุ่มท่าน
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="input-group-name">ชื่อกลุ่มย่อย / ผู้จัดทำข้อเสนอเชิงนโยบาย</label>
+          <input type="text" id="input-group-name" class="form-select" placeholder="เช่น กลุ่มที่ 1 คณะทำงานปฏิรูประบบบริการเขตสุขภาพ..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-stratification">1. การขึ้นทะเบียนและจำแนกความเสี่ยงประชากร (Empanelment &amp; Risk Stratification)</label>
+          <select id="select-stratification" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-archetype">2. สถาปัตยกรรมรูปแบบบริการหลักและกลไกเชื่อมรอยต่อ (Model of Care Archetype)</label>
+          <select id="select-archetype" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-workforce">3. สัดส่วนทักษะกำลังคนและการหนุนเสริมผู้ดูแล (Workforce Skill-Mix &amp; Caregiver Support)</label>
+          <select id="select-workforce" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-payment">4. กลไกการจ่ายเงินชดเชยเชิงยุทธศาสตร์ (Provider Payment Alignment)</label>
+          <select id="select-payment" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="select-governance">5. ระบบข้อมูล เป้าหมายห้ามิติ และการป้องกันระดับที่สี่ (Interoperability &amp; Quintuple Aim)</label>
+          <select id="select-governance" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="textarea-rationale">เหตุผลเชิงนโยบาย จังหวะก้าวการดำเนินงาน และการจัดการแรงต้านการเปลี่ยนแปลง</label>
+          <textarea id="textarea-rationale" class="form-textarea" placeholder="ระบุแนวทางสร้างความไว้วางใจระหว่างโรงพยาบาลกับปฐมภูมิ (Normative Integration) ลำดับการดำเนินการระยะ 6–12 เดือนแรก และวิธีคุ้มครองกลุ่มเปราะบาง..."></textarea>
+        </div>
+
+        <!-- Live System Coherence Diagnostic -->
+        <div class="diagnostic-box" id="diagnostic-box" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;">
+            <strong id="diagnostic-score" style="font-size:0.96rem;">รอการออกแบบ</strong>
+          </div>
+          <div class="score-meter">
+            <div class="score-meter-fill" id="diagnostic-meter-fill" style="width:0%;"></div>
+          </div>
+          <div id="diagnostic-status" style="font-weight:600;font-size:0.93rem;margin-bottom:0.55rem;"></div>
+          <ul id="diagnostic-feedback" style="margin:0;padding-left:1.2rem;font-size:0.89rem;line-height:1.6;"></ul>
+        </div>
+
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1.25rem;" class="no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-export-md">ดาวน์โหลดใบงานกลุ่ม (.md)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-print-worksheet">พิมพ์ใบงาน / บันทึก PDF</button>
+          <button type="button" class="btn btn-subtle btn-sm" id="btn-reset-case">ล้างข้อมูลกรณีนี้</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>ชุดสื่อการสอนรูปแบบการจัดบริการสุขภาพ (Models of Care) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</div>
+      <div><a href="index.html">หน้าหลัก</a> · <a href="presentation.html">สไลด์บรรยาย</a> · <a href="handout.html">เอกสารประกอบคำสอน</a></div>
+    </div>
+  </footer>
+
+  <script src="js/exercises.js"></script>
+</body>
+</html>
