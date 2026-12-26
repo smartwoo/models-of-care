@@ -3,24 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>รูปแบบการจัดบริการสุขภาพ (Models of Care) · ชุดสื่อการสอนด้านระบบสุขภาพและหลักประกันสุขภาพถ้วนหน้า</title>
-  <meta name="description" content="ชุดสื่อการสอนเรื่องรูปแบบการจัดบริการสุขภาพ (Models of Care) สำหรับผู้บริหารระบบสุขภาพและผู้กำหนดนโยบาย ประกอบด้วยชุดสไลด์บรรยาย 24 หน้า เอกสารประกอบคำสอนฉบับสมบูรณ์ และแบบฝึกหัดออกแบบนโยบาย" />
+  <title>รูปแบบการจัดบริการสุขภาพ (Models of Care) · ชุดสื่อการสอนระบบสุขภาพและหลักประกันสุขภาพถ้วนหน้า</title>
+  <meta name="description" content="ชุดสื่อการสอนเรื่องวงจรการดูแลและรูปแบบการจัดบริการสุขภาพ (Care Cycle & Models of Care) ประกอบด้วย Slide บรรยาย 28 หน้า (4 องก์), ห้องอภิปรายสด Case Discussion 4 กลุ่ม และเอกสารประกอบคำสอนฉบับสมบูรณ์" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Apple tvOS Floating Frosted-Glass Mode Switcher Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-link" id="nav-brand-home">
-        <span class="brand-mark">UHC &amp; Health Systems</span>
-        <span class="brand-title">Models of Care</span>
-        <span class="brand-sub">รูปแบบการจัดบริการสุขภาพ</span>
+        <span class="brand-mark">MoC</span>
+        <span class="brand-text-stack">
+          <span class="brand-title">Models of Care</span>
+          <span class="brand-sub">รูปแบบการจัดบริการสุขภาพ</span>
+        </span>
       </a>
-      <nav class="main-nav" aria-label="เมนูหลัก">
-        <a href="index.html" class="nav-link active" id="nav-home">หน้าหลัก</a>
-        <a href="presentation.html" class="nav-link" id="nav-presentation">สไลด์บรรยาย (Presentation)</a>
-        <a href="handout.html" class="nav-link" id="nav-handout">เอกสารประกอบคำสอน</a>
-        <a href="exercises.html" class="nav-link" id="nav-exercises">แบบฝึกหัดเชิงนโยบาย</a>
+
+      <nav class="tvos-segmented" aria-label="สลับโหมดการเรียนรู้แบบ Apple tvOS">
+        <a href="index.html" class="tvos-seg-item active" aria-current="page" id="nav-home">หน้าหลัก</a>
+        <a href="presentation.html" class="tvos-seg-item" id="nav-presentation" data-tvos-resume="slide">
+          <span>Slide</span>
+          <span class="tvos-pill-count">28</span>
+        </a>
+        <a href="exercises.html" class="tvos-seg-item" id="nav-exercises" data-tvos-resume="case">
+          <span>Case Discussion</span>
+          <span class="tvos-pill-count">4 ข้อ</span>
+        </a>
+        <a href="handout.html" class="tvos-seg-item" id="nav-handout">เอกสารคำสอน</a>
       </nav>
+
+      <div class="tvos-utility-cluster">
+        <button type="button" class="tvos-icon-pill" id="header-theme-toggle" data-tvos-theme-toggle aria-pressed="false" title="สลับโหมดสว่าง / โหมดมืด">
+          <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -29,26 +45,26 @@
     <section class="hero-editorial">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">Executive Curriculum · Health Systems &amp; Universal Health Coverage</span>
-          <h1 class="hero-title">รูปแบบการจัดบริการสุขภาพเพื่อระบบหลักประกันสุขภาพถ้วนหน้าที่ยั่งยืน (Models of Care)</h1>
+          <span class="eyebrow">Care Cycle &amp; Models of Care · Integrated Teaching Suite</span>
+          <h1 class="hero-title">วงจรการดูแลและรูปแบบการจัดบริการสุขภาพเพื่อระบบหลักประกันสุขภาพถ้วนหน้าที่ยั่งยืน</h1>
           <p class="hero-lead">
-            ชุดสื่อการสอนระดับผู้บริหารระบบสุขภาพและผู้กำหนดนโยบาย เพื่อการเปลี่ยนผ่านจากระบบบริการแบบเฉียบพลันรายครั้งที่ยึดโรงพยาบาลเป็นศูนย์กลาง สู่สถาปัตยกรรมบริการแบบบูรณาการที่ยึดประชาชนและคุณค่าทางสุขภาพเป็นศูนย์กลาง (Integrated, People-Centred &amp; Value-Based Care)
+            ความต้องการด้านสุขภาพเปลี่ยนไปตามระยะของชีวิตและโรค ระบบจึงต้องออกแบบรูปแบบการดูแลให้ตรงกับแต่ละระยะ เชื่อมรอยต่อระหว่างกัน แล้ววัดผลและจ่ายเงินให้ตรงกับสิ่งที่ออกแบบ — สลับโหมดระหว่าง <strong>Slide บรรยาย 28 หน้า</strong>, <strong>Case Discussion สด 4 กลุ่ม</strong> และ <strong>เอกสารประกอบคำสอน</strong> ได้ไร้รอยต่อผ่านแถบควบคุมสไตล์ Apple tvOS
           </p>
           <div class="hero-actions">
-            <a href="presentation.html" class="btn btn-primary" id="hero-btn-presentation">เปิดสไลด์บรรยาย (24 หน้า) →</a>
-            <a href="handout.html" class="btn btn-secondary" id="hero-btn-handout">อ่านเอกสารประกอบคำสอน</a>
-            <a href="exercises.html" class="btn btn-subtle" id="hero-btn-exercises">เข้าห้องปฏิบัติการแบบฝึกหัด</a>
+            <a href="presentation.html" class="btn btn-primary" id="hero-btn-presentation" data-tvos-resume="slide">▶ เปิด Slide บรรยาย (28 หน้า · 4 องก์) →</a>
+            <a href="exercises.html" class="btn btn-secondary" id="hero-btn-exercises" data-tvos-resume="case">💬 เปิดห้อง Case Discussion (4 กลุ่ม)</a>
+            <a href="handout.html" class="btn btn-subtle" id="hero-btn-handout">📖 อ่านเอกสารประกอบคำสอน</a>
           </div>
         </div>
 
         <aside class="panel-surface" aria-label="ข้อมูลภาพรวมชุดวิชา">
           <div class="eyebrow" style="margin-bottom:0.45rem;">ข้อมูลชุดสื่อการสอน</div>
-          <h2 style="font-size:1.18rem;margin-bottom:0.85rem;">กรอบสมรรถนะสำหรับผู้บริหารและผู้กำหนดนโยบาย</h2>
+          <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">โครงเรื่องบูรณาการ 4 องก์ &amp; อภิปราย 4 กลุ่ม</h2>
           <ul class="meta-list" style="margin-bottom:0.85rem;">
-            <li><span>กลุ่มผู้เรียนหลัก</span> <strong>ผู้บริหารระบบสุขภาพ / Policy Makers</strong></li>
-            <li><span>กรอบอ้างอิงสากล</span> <strong>WHO IPCHS · CCM · VBHC · RMIC</strong></li>
-            <li><span>รูปแบบการเรียนรู้</span> <strong>บรรยาย · อ่านวิเคราะห์ · ฝึกออกแบบ</strong></li>
-            <li><span>ภาษาและคำศัพท์</span> <strong>ไทย (วงเล็บศัพท์มาตรฐานสากล)</strong></li>
+            <li><span>โครงเรื่อง Slide</span> <strong>4 Acts · 28 สไลด์ (Care Cycle → 7 Models → Value)</strong></li>
+            <li><span>Case Discussion</span> <strong>ก.1–2 ข้อ 1 · ก.3–4 ข้อ 2 · ทุกกลุ่ม ข้อ 3–4</strong></li>
+            <li><span>เอกสารคำสอน</span> <strong>จบในตัวเอง · 44 แหล่งอ้างอิง APA 7 ลิงก์ตรง</strong></li>
+            <li><span>การสลับโหมด</span> <strong>Apple tvOS Sliding Pill &amp; จำตำแหน่งล่าสุด</strong></li>
           </ul>
           <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">
             เรียบเรียงโดย อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์ (หน่วยวิจัยนโยบายและระบบสุขภาพ คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล)
@@ -59,114 +75,114 @@
 
     <!-- Three Core Teaching Components -->
     <section class="section-block" aria-labelledby="section-components-heading">
-      <span class="eyebrow">Core Teaching Materials</span>
-      <h2 id="section-components-heading" style="font-size:1.6rem;margin-bottom:0.4rem;">องค์ประกอบหลักของชุดสื่อการสอน (3 ส่วนเชื่อมโยงกัน)</h2>
-      <p style="color:var(--text-secondary);margin-top:0;max-width:74ch;">
-        ออกแบบให้ผู้สอนใช้เปิดบรรยายหน้าห้องเรียนหรือการประชุมเชิงปฏิบัติการได้ทันที พร้อมเอกสารคำสอนจบในตัวเองสำหรับผู้เรียนศึกษาทบทวน และใบงานจำลองการออกแบบระบบบริการเชิงนโยบาย
+      <span class="eyebrow">Core Teaching Deliverables</span>
+      <h2 id="section-components-heading" style="font-size:1.6rem;margin-bottom:0.4rem;">องค์ประกอบหลักของชุดสื่อการสอน (เชื่อมเป็นเส้นเรื่องเดียวทั้ง 4 องก์)</h2>
+      <p style="color:var(--text-secondary);margin-top:0;max-width:76ch;">
+        ทุกหน้ามีแถบแคปซูลกระจกฝ้าสไตล์ Apple tvOS ให้ผู้สอนและผู้เรียนสลับไปมาระหว่างสไลด์บรรยาย ห้องอภิปรายกรณีศึกษาสด และเอกสารคำสอนได้ทันทีโดยจดจำสไลด์และโจทย์ล่าสุดไว้ให้อัตโนมัติ
       </p>
 
       <div class="modules-triad">
-        <!-- Component 1: Presentation -->
+        <!-- Component 1: Slide Deck -->
         <article class="module-card">
           <div>
-            <div class="module-number">01 · PRESENTATION DECK</div>
-            <h3>ชุดสไลด์บรรยายเชิงโต้ตอบ (24 สไลด์)</h3>
+            <div class="module-number">01 · SLIDE DECK (28 SLIDES)</div>
+            <h3>ชุดสไลด์บรรยาย 4 องก์ (Act I–IV)</h3>
             <p>
-              สไลด์สำหรับสอนหน้าห้องพร้อมแผนภาพสถาปัตยกรรมระบบ บันทึกผู้สอนรายหน้า (Speaker Notes) โหมดสลับสีสว่าง/มืดสำหรับจอโปรเจกเตอร์ และสารบัญข้ามหน้าด่วน
+              เดินเรื่องตั้งแต่ธรรมชาติของโรค วงจรการดูแล การป้องกัน 4 ระดับ สถาปัตยกรรมระบบสุขภาพและ TAPIC กรอบระดับระบบ (PHC, CCM, Expanded CCM) รูปแบบการดูแลทั้ง 7 รูปแบบ ไปจนถึงบริบทไทย การวัดคุณค่า และการจัดซื้อบริการเชิงกลยุทธ์
             </p>
             <ul class="meta-list">
-              <li><span>โครงสร้างเนื้อหา</span> <strong>4 ส่วน · 24 หน้า</strong></li>
-              <li><span>ปุ่มลัดพรีเซนเตอร์</span> <strong>←/→ · N · G · B · F</strong></li>
-              <li><span>การส่งออก</span> <strong>รองรับพิมพ์เป็น PDF</strong></li>
+              <li><span>โครงสร้างสไลด์</span> <strong>Act I (01–07) · II (08–14) · III (15–24) · IV (25–28)</strong></li>
+              <li><span>เครื่องมือผู้สอน</span> <strong>Speaker Notes [N] · สารบัญ [G] · ขยายแผนภาพ</strong></li>
+              <li><span>ปุ่มเชื่อมโจทย์</span> <strong>กดข้ามไปยัง Case Discussion ที่คู่กันได้ทันที</strong></li>
             </ul>
           </div>
-          <a href="presentation.html" class="btn btn-primary" id="card-btn-presentation">เปิดโหมดบรรยาย →</a>
+          <a href="presentation.html" class="btn btn-primary" id="card-btn-presentation">▶ เปิด Slide บรรยาย →</a>
         </article>
 
-        <!-- Component 2: Teaching Handout -->
+        <!-- Component 2: Live Case Discussion -->
         <article class="module-card">
           <div>
-            <div class="module-number">02 · TEACHING HANDOUT</div>
+            <div class="module-number">02 · LIVE CASE DISCUSSION (4 GROUPS)</div>
+            <h3>ห้องอภิปรายกรณีศึกษาสดสไตล์ PowerPoint Live</h3>
+            <p>
+              รองรับสแกน QR Code เช็คอินเข้า 4 กลุ่มย่อย ซิงค์คำตอบข้ามอุปกรณ์แบบเรียลไทม์ พร้อมมุมมองคู่ขนาน (Split View) นาฬิกาจับเวลา โหมดเทียบคำตอบระหว่างกลุ่ม และสไลด์แนวคำตอบสำหรับผู้สอน
+            </p>
+            <ul class="meta-list">
+              <li><span>กลุ่มที่ 1 และ 2</span> <strong>ทำโจทย์ข้อ 1 (Acute Care vs Chronic Care)</strong></li>
+              <li><span>กลุ่มที่ 3 และ 4</span> <strong>ทำโจทย์ข้อ 2 (Long-Term Care vs Palliative Care)</strong></li>
+              <li><span>ทั้ง 4 กลุ่มร่วมกัน</span> <strong>Contribute ข้อ 3 (Expanded CCM) &amp; ข้อ 4 (Journey)</strong></li>
+            </ul>
+          </div>
+          <a href="exercises.html" class="btn btn-secondary" id="card-btn-exercises">💬 เข้าห้อง Case Discussion →</a>
+        </article>
+
+        <!-- Component 3: Teaching Handout -->
+        <article class="module-card">
+          <div>
+            <div class="module-number">03 · TEACHING HANDOUT</div>
             <h3>เอกสารประกอบคำสอนฉบับสมบูรณ์</h3>
             <p>
-              บทความวิชาการเพื่อการเรียนรู้แบบนำทาง (Guided Learning) ครบทั้งคำถามนำ ตารางเปรียบเทียบหลักฐานเชิงประจักษ์ ตารางทบทวนเร็ว คำศัพท์สำคัญ และคำถามทบทวนพร้อมแนวคำตอบ
+              เอกสารวิชาการเพื่อการเรียนรู้แบบนำทาง (Guided Learning) ที่ร้อยเรียงครบทั้ง 4 องก์ จบในตัวเอง 100% พร้อมแผนภาพขยายได้ ตารางสังเคราะห์ 7 รูปแบบ × 7 คำถาม ตารางทบทวนเร็ว คำศัพท์ และคำถามทบทวนพร้อมแนวคำตอบ
             </p>
             <ul class="meta-list">
-              <li><span>หลักฐานอ้างอิง</span> <strong>25 รายการ (APA 7 ลิงก์ตรง)</strong></li>
-              <li><span>ทบทวนตนเอง</span> <strong>6 ข้ออัตนัยพร้อมปุ่มเปิดเฉลย</strong></li>
-              <li><span>ไฟล์ต้นฉบับ</span> <strong>HTML Reader &amp; Markdown</strong></li>
+              <li><span>ความสอดคล้อง</span> <strong>ตรงกับ Logical Flow ของสไลด์ทั้ง 4 องก์</strong></li>
+              <li><span>ทบทวนตนเอง</span> <strong>5 ข้อประยุกต์พร้อมปุ่มเปิด–ปิดแนวคำตอบ</strong></li>
+              <li><span>แถบลัดลอยตัว</span> <strong>tvOS Floating Dock สลับไป Slide / Case ได้ทุกจุด</strong></li>
             </ul>
           </div>
-          <a href="handout.html" class="btn btn-secondary" id="card-btn-handout">อ่านเอกสารคำสอน →</a>
-        </article>
-
-        <!-- Component 3: Policy Exercises -->
-        <article class="module-card">
-          <div>
-            <div class="module-number">03 · POLICY EXERCISES</div>
-            <h3>ห้องปฏิบัติการแบบฝึกหัดเชิงนโยบาย</h3>
-            <p>
-              โจทย์กรณีศึกษาระบบสุขภาพ 4 บริบทจริง พร้อมผืนผ้าใบออกแบบพิมพ์เขียว 5 องค์ประกอบ ระบบวินิจฉัยความสอดคล้องเชิงสถาบันอัตโนมัติ และแนวคำตอบสำหรับวิทยากร
-            </p>
-            <ul class="meta-list">
-              <li><span>โจทย์กรณีศึกษา</span> <strong>เมือง · พื้นที่ห่างไกล · รอยต่อ · ดิจิทัล</strong></li>
-              <li><span>ระบบวิเคราะห์</span> <strong>Institutional Alignment Score</strong></li>
-              <li><span>การส่งงานกลุ่ม</span> <strong>ส่งออกไฟล์ .md &amp; พิมพ์ PDF</strong></li>
-            </ul>
-          </div>
-          <a href="exercises.html" class="btn btn-secondary" id="card-btn-exercises">เริ่มทำแบบฝึกหัด →</a>
+          <a href="handout.html" class="btn btn-secondary" id="card-btn-handout">📖 อ่านเอกสารคำสอน →</a>
         </article>
       </div>
     </section>
 
-    <!-- Curriculum Structure & Suggested Lesson Plan -->
+    <!-- Curriculum Logical Flow & Workshop Schedule -->
     <section class="section-block" aria-labelledby="section-schedule-heading">
-      <span class="eyebrow">Facilitator Guide &amp; Lesson Plan</span>
-      <h2 id="section-schedule-heading" style="font-size:1.55rem;margin-bottom:0.4rem;">โครงสร้างเนื้อหาและแผนการจัดกระบวนการเรียนรู้แนะนำ (180 นาที)</h2>
-      <p style="color:var(--text-secondary);margin-top:0;max-width:74ch;">
-        สามารถปรับใช้ได้ทั้งรูปแบบการบรรยายเชิงอภิปราย 90 นาที หรือการอบรมเชิงปฏิบัติการ (Executive Policy Workshop) 3 ชั่วโมง
+      <span class="eyebrow">Integrated Logical Flow &amp; Workshop Design</span>
+      <h2 id="section-schedule-heading" style="font-size:1.55rem;margin-bottom:0.4rem;">แผนผังความเชื่อมโยงเนื้อหาทั้ง 4 องก์และการอภิปรายกรณีศึกษา 4 กลุ่ม</h2>
+      <p style="color:var(--text-secondary);margin-top:0;max-width:76ch;">
+        ออกแบบให้เส้นเรื่องของสไลด์ เอกสารประกอบคำสอน และโจทย์อภิปรายกลุ่มย่อยรับไม้ต่อกันอย่างเป็นระบบ
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:14%;">ช่วงเวลา</th>
-              <th style="width:26%;">หัวข้อการเรียนรู้</th>
-              <th style="width:38%;">สาระสำคัญและกรอบแนวคิดหลัก</th>
-              <th style="width:22%;">สื่อที่ใช้ควบคู่กัน</th>
+              <th style="width:18%;">องก์ / กิจกรรม</th>
+              <th style="width:24%;">คำถามหลักที่ตอบ</th>
+              <th style="width:36%;">เส้นเรื่องและสาระสำคัญ</th>
+              <th style="width:22%;">สื่อที่เชื่อมโยงกัน</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>00:00 – 00:25</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">(25 นาที)</span></td>
-              <td><strong>1. มโนทัศน์และการวินิจฉัยระบบบริการ</strong></td>
-              <td>นิยามรูปแบบการจัดบริการสุขภาพ (Model of Care) ความแตกต่างจากแนวเวชปฏิบัติและโครงสร้างสถานพยาบาล และความล้มเหลวของระบบเฉียบพลันรายครั้งเมื่อเผชิญภาวะมีหลายโรคเรื้อรังร่วมกัน (Multimorbidity)</td>
-              <td>สไลด์หน้า 01–06<br />เอกสารคำสอน หัวข้อที่ 1</td>
+              <td><strong>Act I — Needs to Concept</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">สไลด์ 01–07</span></td>
+              <td>ทำไมต้องมี Model of Care และมันคืออะไร?</td>
+              <td>ความต้องการเปลี่ยนตามช่วงชีวิต → วงจรการดูแล (Care Cycle) → การป้องกัน 4 ระดับ → เส้นทางความเสื่อมถอย 3 แบบ → นิยาม &amp; 4 Rights → เหตุผลที่ต้องปรับ → แยกจาก Benefit Package, Pathway และ CPG</td>
+              <td><a href="presentation.html#s1">Slide 01–07</a><br /><a href="handout.html#sec-3">เอกสารคำสอน บทที่ 1</a></td>
             </tr>
             <tr>
-              <td><strong>00:25 – 00:55</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">(30 นาที)</span></td>
-              <td><strong>2. กรอบแนวคิดสากลของการบูรณาการและคุณค่า</strong></td>
-              <td>กรอบบริการสุขภาพที่ยึดประชาชนเป็นศูนย์กลาง (WHO IPCHS) คุณลักษณะปฐมภูมิ 4 ประการ (Starfield's 4Cs) รูปแบบการดูแลโรคเรื้อรัง (CCM) คุณค่าทางสุขภาพ (VBHC) และตัวแบบสายรุ้ง (Rainbow Model)</td>
-              <td>สไลด์หน้า 07–13<br />เอกสารคำสอน หัวข้อที่ 2</td>
+              <td><strong>Act II — System &amp; Architecture</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">สไลด์ 08–14</span></td>
+              <td>ระบบสุขภาพมีไว้เพื่ออะไร และ Model of Care อยู่ตรงไหน?</td>
+              <td>ขอบเขตระบบสุขภาพ 3 นิยาม → เป้าหมายร่วม 3 ข้อเบื้องหลังทุก Aim → 3 กรอบวิเคราะห์ &amp; ห่วงโซ่ IPO → 4 คุณลักษณะสัญญาณล่วงหน้า → ตำแหน่ง “How” ของ Model of Care → 4 องค์ประกอบ &amp; TAPIC → เมทริกซ์ออกแบบ 3 แกน</td>
+              <td><a href="presentation.html#s8">Slide 08–14</a><br /><a href="handout.html#sec-6">เอกสารคำสอน บทที่ 2</a></td>
             </tr>
             <tr>
-              <td><strong>00:55 – 01:25</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">(30 นาที)</span></td>
-              <td><strong>3. การจำแนกประชากรและสถาปัตยกรรมบริการ 5 รูปแบบ</strong></td>
-              <td>การจำแนกความเสี่ยงประชากร (Population Risk Stratification) และการร้อยเรียงเครือข่ายปฐมภูมิ ข่ายงานแม่ข่าย–ลูกข่าย การดูแลระยะเปลี่ยนผ่าน โรงพยาบาลที่บ้าน/LTC และประคับประคอง</td>
-              <td>สไลด์หน้า 14–19<br />เอกสารคำสอน หัวข้อที่ 3</td>
+              <td><strong>Act III — Classifications</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">สไลด์ 15–24</span></td>
+              <td>มีรูปแบบการดูแลใดบ้าง แตกต่างและเชื่อมกันอย่างไร?</td>
+              <td>กรอบระดับระบบ (PHC 4Cs · Wagner CCM · Expanded CCM · Integrated Care) → 4 เลนส์จำแนกบริการ → 7 รูปแบบการดูแล (Emergency · Acute · IMC · Chronic · LTC · Palliative · EoLC) โดยมีปฐมภูมิเป็น Hub → ประกอบกลับเป็น Continuum เดียว</td>
+              <td><a href="presentation.html#s15">Slide 15–24</a><br /><a href="handout.html#sec-9">เอกสารคำสอน บทที่ 3</a></td>
             </tr>
             <tr>
-              <td><strong>01:25 – 01:50</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">(25 นาที)</span></td>
-              <td><strong>4. กลไกการคลัง กำลังคน ข้อมูล และเป้าหมายห้ามิติ</strong></td>
-              <td>การจัดระบบจ่ายเงินแบบผสมผสาน (Blended Payment) นวัตกรรมสัดส่วนทักษะกำลังคน ระบบข้อมูลไร้รอยต่อ การกำกับด้วยเป้าหมายห้ามิติ (Quintuple Aim) และการป้องกันระดับที่สี่ (Quaternary Prevention)</td>
-              <td>สไลด์หน้า 20–24<br />เอกสารคำสอน หัวข้อที่ 4</td>
+              <td><strong>Act IV — Translation &amp; Value</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">สไลด์ 25–28</span></td>
+              <td>ใช้จริงในไทยอย่างไร และจะวัดผล–จ่ายเงินให้ยั่งยืนอย่างไร?</td>
+              <td>การประยุกต์ในระบบสุขภาพไทย (Service Plan SAP, PCC, IMC, กองทุน LTC) → การวัดคุณค่า (Value Outcomes) ให้ตรงเป้าหมายแต่ละรูปแบบ → Strategic Purchasing (Redesign · Measure · Pay ภายใต้ TAPIC) → บทสะท้อนคิด</td>
+              <td><a href="presentation.html#s25">Slide 25–28</a><br /><a href="handout.html#sec-13">เอกสารคำสอน บทที่ 4</a></td>
             </tr>
             <tr>
-              <td><strong>01:50 – 03:00</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">(70 นาที)</span></td>
-              <td><strong>5. ปฏิบัติการกลุ่มย่อยและอภิปรายข้อเสนอเชิงนโยบาย</strong></td>
-              <td>แบ่ง 4 กลุ่มย่อย วิเคราะห์กรณีศึกษา ออกแบบพิมพ์เขียว 5 องค์ประกอบใน Redesign Workbench ตรวจสอบคะแนนความสอดคล้องเชิงสถาบัน และนำเสนอแลกเปลี่ยนกลุ่มละ 10 นาที</td>
-              <td>หน้าแบบฝึกหัดเชิงนโยบาย<br />(กรณีศึกษาที่ 1–4)</td>
+              <td><strong>Live Case Discussion</strong><br /><span style="font-size:0.82rem;color:var(--text-muted);">แบ่ง 4 กลุ่มย่อย · 18 สไลด์เวทีสด</span></td>
+              <td>ประยุกต์ตัดสินใจและออกแบบรอยต่อจากกรณีศึกษาจริงอย่างไร?</td>
+              <td><strong>กลุ่ม 1–2:</strong> ทำข้อ 1 (Acute vs Chronic) · <strong>กลุ่ม 3–4:</strong> ทำข้อ 2 (LTC vs Palliative 5 มิติ) · <strong>ทั้ง 4 กลุ่มร่วมกัน Contribute:</strong> ข้อ 3 (Expanded CCM คลินิกเบาหวานระยะสงบ) และข้อ 4 (Missed Opportunities ตลอด 3.5 ปีของผู้ป่วยบาดเจ็บไขสันหลังและผู้ดูแล)</td>
+              <td><a href="exercises.html">ห้อง Case Discussion สด</a><br /><a href="exercises/policy-workshop-exercises.md">ใบงานต้นฉบับ (.md)</a></td>
             </tr>
           </tbody>
         </table>
@@ -174,15 +190,35 @@
     </section>
   </main>
 
+  <!-- Floating Bottom-Right Apple tvOS Quick-Switch Dock -->
+  <aside class="tvos-floating-dock no-print" aria-label="แถบลัดสลับโหมด Slide และ Case Discussion แบบ Apple tvOS">
+    <span class="tvos-dock-label">tvOS Switch</span>
+    <div class="tvos-segmented">
+      <a href="presentation.html" class="tvos-seg-item" data-tvos-resume="slide" id="dock-switch-slide">
+        <span>▶ Slide</span>
+        <span class="tvos-pill-count">28</span>
+      </a>
+      <a href="exercises.html" class="tvos-seg-item" data-tvos-resume="case" id="dock-switch-case">
+        <span>💬 Case Discussion</span>
+        <span class="tvos-pill-count">4 กลุ่ม</span>
+      </a>
+      <a href="handout.html" class="tvos-seg-item" id="dock-switch-handout">
+        <span>📖 เอกสารคำสอน</span>
+      </a>
+    </div>
+  </aside>
+
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Models of Care for Sustainable UHC · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์ (คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล)</div>
+      <div>Care Cycle &amp; Models of Care · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์ (คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล)</div>
       <div>
         <a href="https://github.com/smartwoo/models-of-care" target="_blank" rel="noopener">GitHub Repository</a> ·
         <a href="docs/teaching-handout-models-of-care.md" target="_blank" rel="noopener">Handout (.md)</a> ·
-        <a href="exercises/policy-workshop-exercises.md" target="_blank" rel="noopener">Exercises (.md)</a>
+        <a href="exercises/policy-workshop-exercises.md" target="_blank" rel="noopener">Case Discussion (.md)</a>
       </div>
     </div>
   </footer>
+
+  <script src="js/tvos-nav.js"></script>
 </body>
 </html>

@@ -1,0 +1,1162 @@
+/* ==========================================================================
+   MODELS OF CARE — MICROSOFT POWERPOINT LIVE CLASSROOM CASE DISCUSSION STUDIO
+   3 Breakout Groups (Cases 1–3) + All-Group Joint Contribution (Case 4)
+   ========================================================================== */
+
+:root {
+  --ppt-terracotta: #a9381c;
+  --ppt-terracotta-dark: #8e2c14;
+  --ppt-terracotta-light: #fbeae5;
+  --ppt-royal-blue: #0b46e4;
+  --ppt-canvas-well: #e9edf3;
+  --ppt-card-bg: #ffffff;
+  --ppt-card-border: #dce2ec;
+  --ppt-subtle-bg: #f6f8fb;
+  --ppt-crimson-title: #7f1d1d;
+  --ppt-font-scale: 1;
+  --ppt-zoom: 1;
+}
+
+body.theme-cinema {
+  --ppt-canvas-well: #081116;
+  --ppt-card-bg: #101e25;
+  --ppt-card-border: rgba(200, 224, 232, 0.14);
+  --ppt-subtle-bg: #162831;
+  --ppt-terracotta-light: rgba(217, 92, 57, 0.2);
+  --ppt-royal-blue: #60a5fa;
+  --ppt-crimson-title: #fca5a5;
+}
+
+.ppt-studio-wrap {
+  max-width: 1440px;
+  margin: 0.35rem auto 1.5rem;
+  padding: 0 1rem;
+}
+
+body.is-ppt-fullscreen {
+  overflow: hidden;
+}
+
+body.is-ppt-fullscreen .site-header,
+body.is-ppt-fullscreen .tvos-floating-dock,
+body.is-ppt-fullscreen .site-footer {
+  display: none !important;
+}
+
+body.is-ppt-fullscreen .ppt-studio-wrap {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-ppt-fullscreen .ppt-window {
+  border-radius: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-ppt-fullscreen .ppt-stage-viewport {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* ---------- 1. PowerPoint Window Shell ---------- */
+.ppt-window {
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px -12px rgba(12, 24, 38, 0.18), 0 2px 6px rgba(12, 24, 38, 0.06);
+}
+
+/* Titlebar */
+.ppt-titlebar {
+  background: linear-gradient(90deg, #a7381b 0%, #b84324 55%, #9a3116 100%);
+  color: #ffffff;
+  padding: 0.42rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.ppt-tb-left,
+.ppt-tb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.ppt-app-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #a7381b;
+  font-weight: 800;
+  font-size: 0.82rem;
+  font-family: var(--font-heading);
+}
+
+.ppt-autosave-pill {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.ppt-qat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 26px;
+  padding: 0 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.ppt-qat-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.ppt-qat-btn.is-green {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: rgba(167, 243, 208, 0.45);
+}
+
+.ppt-tb-center {
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 480px;
+}
+
+/* Ribbon Bar */
+.ppt-ribbon {
+  background: var(--ppt-card-bg);
+  border-bottom: 1px solid var(--ppt-card-border);
+  padding: 0.42rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.ppt-ribbon-tabs,
+.ppt-ribbon-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.ppt-rtab {
+  padding: 0.26rem 0.68rem;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ppt-rtab:hover {
+  background: var(--ppt-subtle-bg);
+  color: var(--text-primary);
+}
+
+.ppt-rtab.is-file {
+  background: var(--ppt-terracotta);
+  color: #ffffff;
+}
+
+.ppt-slide-nav-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 8px;
+  padding: 0.18rem 0.35rem;
+}
+
+.ppt-snav-arrow {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.ppt-snav-arrow:hover:not(:disabled) {
+  background: var(--ppt-card-bg);
+}
+
+.ppt-snav-arrow:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.ppt-snav-select {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.16rem 0.35rem;
+  max-width: 310px;
+  cursor: pointer;
+}
+
+.ppt-snav-select:focus {
+  outline: none;
+}
+
+.ppt-rpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 7px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-subtle-bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.ppt-rpill:hover {
+  background: var(--bg-muted);
+}
+
+.ppt-rpill.is-primary {
+  background: var(--ppt-terracotta);
+  border-color: var(--ppt-terracotta);
+  color: #ffffff;
+}
+
+.ppt-rpill.is-blue {
+  background: rgba(11, 70, 228, 0.08);
+  border-color: rgba(11, 70, 228, 0.24);
+  color: var(--ppt-royal-blue);
+}
+
+/* ---------- 2. Stage Viewport & 16:9 Slide Card ---------- */
+.ppt-stage-viewport {
+  background: var(--ppt-canvas-well);
+  padding: 1.1rem 1.25rem;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ppt-slide-card {
+  width: 100%;
+  max-width: 1320px;
+  min-height: 590px;
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transform: scale(var(--ppt-zoom, 1));
+  transform-origin: top center;
+}
+
+/* Inner Stage Top Ribbon (Inside Slide) */
+.ppt-stage-topbar {
+  background: linear-gradient(90deg, #973116 0%, #ad3d1f 55%, #8a2c13 100%);
+  color: #ffffff;
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ppt-stb-left,
+.ppt-stb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.ppt-stb-chip {
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.ppt-stb-chip:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ppt-stb-chip.is-active {
+  background: #ffffff;
+  color: #973116;
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+.ppt-stb-chip.is-start {
+  background: #ffffff;
+  color: #8a2c13;
+  font-weight: 700;
+}
+
+/* Countdown Timer Cluster */
+.ppt-timer-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ppt-timer-cluster.is-urgent {
+  background: #dc2626;
+}
+
+.ppt-timer-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.16rem 0.48rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ppt-timer-select {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ppt-timer-select option {
+  color: #111827;
+}
+
+/* Slide Content Area */
+.ppt-slide-content {
+  flex: 1;
+  padding: 1.25rem 1.5rem;
+  font-size: calc(1rem * var(--ppt-font-scale, 1));
+  display: flex;
+  flex-direction: column;
+}
+
+.ppt-slide-foot {
+  padding: 0.55rem 1.4rem;
+  border-top: 1px solid var(--ppt-card-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--ppt-subtle-bg);
+}
+
+/* ---------- 3. Slide 1: Live Lobby & 3-Group QR Check-in ---------- */
+.lobby-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 1.2rem;
+  flex: 1;
+  align-items: stretch;
+}
+
+.lobby-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lobby-session-card {
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.lobby-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ppt-royal-blue);
+  margin-bottom: 0.2rem;
+}
+
+.lobby-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.lobby-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+}
+
+.group-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+}
+
+.group-pick-btn {
+  padding: 0.42rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-subtle-bg);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.group-pick-btn:hover {
+  border-color: var(--ppt-royal-blue);
+}
+
+.group-pick-btn.is-active {
+  background: rgba(11, 70, 228, 0.1);
+  border-color: var(--ppt-royal-blue);
+  color: var(--ppt-royal-blue);
+  font-weight: 700;
+}
+
+.lobby-qr-card {
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.qr-svg-box {
+  width: 158px;
+  height: 158px;
+  background: #ffffff;
+  padding: 0.45rem;
+  border-radius: 12px;
+  border: 1px solid var(--ppt-card-border);
+  margin: 0.5rem 0;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.qr-svg-box:hover {
+  transform: scale(1.03);
+}
+
+.qr-svg-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.qr-url-pill {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  color: var(--text-secondary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 0.55rem;
+}
+
+/* Right Lobby Roster Panel */
+.lobby-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lobby-dark-banner {
+  background: linear-gradient(135deg, #141923 0%, #1f2937 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 0.95rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lobby-banner-code {
+  color: #facc15;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.lobby-roster-panel {
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 14px;
+  padding: 0.95rem 1.15rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.lobby-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--ppt-card-border);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  margin-right: 0.35rem;
+}
+
+.lobby-three-groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  flex: 1;
+}
+
+.lobby-group-col {
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 11px;
+  padding: 0.8rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.lobby-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--ppt-card-border);
+}
+
+.group-tag-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.group-tag-g1 {
+  background: rgba(11, 70, 228, 0.12);
+  color: var(--ppt-royal-blue);
+}
+
+.group-tag-g2 {
+  background: rgba(13, 148, 136, 0.14);
+  color: #0f766e;
+}
+
+body.theme-cinema .group-tag-g2 {
+  color: #5eead4;
+}
+
+.group-tag-g3 {
+  background: rgba(217, 119, 6, 0.15);
+  color: #b45309;
+}
+
+body.theme-cinema .group-tag-g3 {
+  color: #fcd34d;
+}
+
+.member-pill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  max-height: 270px;
+  overflow-y: auto;
+}
+
+.member-pill {
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 7px;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---------- 4. Case Title Slide ---------- */
+.case-cover-slide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.case-cover-num {
+  color: var(--ppt-royal-blue);
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.case-cover-title {
+  color: var(--ppt-royal-blue);
+  font-size: clamp(1.6rem, 2.9vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.32;
+  max-width: 28ch;
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- 5. Scenario & Answer Sheet Views (Full & Side-by-Side Split) ---------- */
+.case-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ppt-card-border);
+}
+
+.case-subbar-kicker {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ppt-royal-blue);
+}
+
+.case-subbar-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.font-scale-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-subtle-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.font-scale-pill button {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+.split-workspace {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 1.15rem;
+  align-items: start;
+  flex: 1;
+}
+
+.split-pane {
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+}
+
+.vignette-card {
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.85rem;
+}
+
+.vignette-card:last-child {
+  margin-bottom: 0;
+}
+
+.vignette-heading {
+  color: var(--ppt-crimson-title);
+  font-size: 0.98em;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.vignette-body {
+  font-family: var(--font-reading);
+  font-size: 1.03em;
+  line-height: 1.75;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Answer Sheet Table */
+.ws-question-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(11, 70, 228, 0.09);
+  color: var(--ppt-royal-blue);
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.ws-table-wrap {
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 12px;
+  overflow-x: auto;
+  margin-top: 0.75rem;
+}
+
+.ws-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.ws-table thead th {
+  background: var(--ppt-subtle-bg);
+  color: var(--text-primary);
+  font-size: 0.86em;
+  font-weight: 700;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--ppt-card-border);
+  border-right: 1px solid var(--ppt-card-border);
+}
+
+.ws-table thead th:last-child {
+  border-right: none;
+}
+
+.ws-table tbody td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--ppt-card-border);
+  border-right: 1px solid var(--ppt-card-border);
+  vertical-align: top;
+}
+
+.ws-table tbody td:last-child {
+  border-right: none;
+}
+
+.ws-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ws-row-label {
+  font-size: 0.86em;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.48;
+}
+
+.ws-row-sub {
+  font-weight: 400;
+  font-size: 0.92em;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+.ws-cell-textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-subtle-bg);
+  color: var(--text-primary);
+  font-family: var(--font-reading);
+  font-size: 0.95em;
+  line-height: 1.58;
+  resize: vertical;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ws-cell-textarea.is-compact {
+  min-height: 50px;
+}
+
+.ws-cell-textarea:focus {
+  outline: none;
+  border-color: var(--ppt-royal-blue);
+  background: var(--ppt-card-bg);
+}
+
+.ws-cell-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.ws-cell-meta.is-over {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Case 4 Joint All-Groups Co-Creation Feed */
+.joint-feed-panel {
+  margin-top: 1rem;
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 12px;
+  padding: 0.95rem 1.1rem;
+}
+
+.joint-composer {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+  align-items: start;
+}
+
+.joint-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.joint-post-card {
+  background: var(--ppt-card-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.88em;
+}
+
+/* Teacher Answer Key Table */
+.key-cell-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.9em;
+  line-height: 1.62;
+  color: var(--text-primary);
+}
+
+.key-cell-list li {
+  margin-bottom: 0.35rem;
+}
+
+/* ---------- 6. Bottom PowerPoint Status Bar & Notes Drawer ---------- */
+.ppt-notes-drawer {
+  display: none;
+  background: var(--bg-amber-soft);
+  border-top: 1px solid var(--ppt-card-border);
+  padding: 0.85rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+.ppt-notes-drawer.open {
+  display: block;
+}
+
+.ppt-statusbar {
+  background: var(--ppt-card-bg);
+  border-top: 1px solid var(--ppt-card-border);
+  padding: 0.45rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.ppt-sb-left,
+.ppt-sb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ppt-lobby-badge {
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+  font-weight: 700;
+}
+
+body.theme-cinema .ppt-lobby-badge {
+  color: #6ee7b7;
+}
+
+/* ---------- 7. Modals (Giant QR Lightbox, Join Group Modal, Slide Sorter) ---------- */
+.ppt-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(8, 15, 26, 0.78);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.ppt-modal-backdrop.open {
+  display: flex;
+}
+
+.ppt-modal-card {
+  background: var(--ppt-card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 18px;
+  padding: 1.6rem 1.8rem;
+  max-width: 540px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.ppt-modal-card.is-wide {
+  max-width: 1120px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 980px) {
+  .lobby-grid,
+  .lobby-three-groups,
+  .split-workspace,
+  .joint-composer {
+    grid-template-columns: 1fr;
+  }
+  .ppt-tb-center {
+    display: none;
+  }
+}
+
+@media print {
+  .ppt-titlebar,
+  .ppt-ribbon,
+  .ppt-stage-topbar,
+  .ppt-statusbar,
+  .ppt-modal-backdrop {
+    display: none !important;
+  }
+  .ppt-stage-viewport {
+    padding: 0;
+    background: #ffffff;
+  }
+  .ppt-slide-card {
+    box-shadow: none;
+    border: 1px solid #cccccc;
+  }
+}
+
+/* ---------- 4-Group Lobby & Multi-Group Comparison Extensions ---------- */
+.lobby-four-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.group-tag-g4 {
+  background: rgba(190, 24, 93, 0.13);
+  color: #be185d;
+}
+
+body.theme-cinema .group-tag-g4 {
+  color: #f9a8d4;
+}
+
+.ws-group-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 10px;
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+}
+
+.ws-group-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.ws-gpill {
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-card-bg);
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ws-gpill:hover {
+  color: var(--text-primary);
+  border-color: var(--ppt-royal-blue);
+}
+
+.ws-gpill.is-active {
+  background: var(--ppt-royal-blue);
+  border-color: var(--ppt-royal-blue);
+  color: #ffffff;
+}
+
+body.theme-cinema .ws-gpill.is-active {
+  color: #09131a;
+}
+
+.diagram-figure-card {
+  background: #ffffff;
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 12px;
+  padding: 0.65rem;
+  margin: 0.75rem 0;
+  text-align: center;
+}
+
+.diagram-figure-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  cursor: zoom-in;
+  display: block;
+  margin: 0 auto;
+}
+
+.diagram-caption-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.compare-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.compare-group-box {
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.88em;
+  line-height: 1.55;
+}
+
+@media (max-width: 980px) {
+  .lobby-four-groups {
+    grid-template-columns: 1fr;
+  }
+}

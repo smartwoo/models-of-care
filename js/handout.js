@@ -44,7 +44,7 @@
     let allOpen = false;
     toggleAllBtn.addEventListener('click', () => {
       allOpen = !allOpen;
-      document.querySelectorAll('.self-check-answer').forEach((el) => {
+      document.querySelectorAll('.answer-body, .self-check-answer').forEach((el) => {
         el.classList.toggle('open', allOpen);
       });
       answerToggles.forEach((btn) => {

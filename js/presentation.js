@@ -90,7 +90,11 @@
     updateThumbnailHighlight();
 
     if (updateHash) {
-      history.replaceState(null, '', '#s' + (currentIndex + 1));
+      const h = '#s' + (currentIndex + 1);
+      history.replaceState(null, '', h);
+      try {
+        sessionStorage.setItem('moc_last_slide_hash', h);
+      } catch (_) {}
     }
   }
 
@@ -103,6 +107,10 @@
   }
 
   function toggleTheme() {
+    if (window.MOC_TVOS && typeof window.MOC_TVOS.toggleTheme === 'function') {
+      window.MOC_TVOS.toggleTheme();
+      return;
+    }
     const isCinema = document.body.classList.toggle('theme-cinema');
     localStorage.setItem('moc_deck_theme', isCinema ? 'cinema' : 'ivory');
   }

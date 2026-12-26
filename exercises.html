@@ -3,137 +3,261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>แบบฝึกหัดเชิงนโยบาย: ห้องปฏิบัติการออกแบบรูปแบบการจัดบริการสุขภาพ (Models of Care Policy Lab)</title>
-  <meta name="description" content="ชุดแบบฝึกหัดกรณีศึกษาเชิงนโยบาย 4 บริบท และเครื่องมือตรวจสอบความสอดคล้องเชิงระบบ (System Coherence Workbench) สำหรับผู้บริหารระบบสุขภาพและผู้กำหนดนโยบาย" />
+  <title>Case Discussion: รูปแบบการจัดบริการสุขภาพ (Models of Care) — กลุ่ม 1–4</title>
+  <meta name="description" content="ห้องอภิปรายกรณีศึกษาสด 4 กลุ่ม เรื่องรูปแบบการจัดบริการสุขภาพ (Models of Care): กลุ่ม 1–2 ทำข้อ 1 (Acute vs Chronic), กลุ่ม 3–4 ทำข้อ 2 (LTC vs Palliative) และทั้ง 4 กลุ่มร่วมกัน Contribute ข้อ 3 (Expanded CCM) และข้อ 4 (Patient Journey)" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/case-discussion.css" />
 </head>
 <body>
+  <!-- Apple tvOS Floating Frosted-Glass Mode Switcher Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand-link" id="nav-brand-home">
-        <span class="brand-mark">UHC &amp; Health Systems</span>
-        <span class="brand-title">Models of Care</span>
-        <span class="brand-sub">รูปแบบการจัดบริการสุขภาพ</span>
+        <span class="brand-mark">MoC</span>
+        <span class="brand-text-stack">
+          <span class="brand-title">Models of Care</span>
+          <span class="brand-sub">รูปแบบการจัดบริการสุขภาพ</span>
+        </span>
       </a>
-      <nav class="main-nav" aria-label="เมนูหลัก">
-        <a href="index.html" class="nav-link" id="nav-home">หน้าหลัก</a>
-        <a href="presentation.html" class="nav-link" id="nav-presentation">สไลด์บรรยาย (Presentation)</a>
-        <a href="handout.html" class="nav-link" id="nav-handout">เอกสารประกอบคำสอน</a>
-        <a href="exercises.html" class="nav-link active" id="nav-exercises">แบบฝึกหัดเชิงนโยบาย</a>
+
+      <nav class="tvos-segmented" aria-label="สลับโหมดการเรียนรู้แบบ Apple tvOS">
+        <a href="index.html" class="tvos-seg-item" id="nav-home">หน้าหลัก</a>
+        <a href="presentation.html" class="tvos-seg-item" id="nav-presentation" data-tvos-resume="slide">
+          <span>Slide</span>
+          <span class="tvos-pill-count">28</span>
+        </a>
+        <a href="exercises.html" class="tvos-seg-item active" aria-current="page" id="nav-exercises">
+          <span>Case Discussion</span>
+          <span class="tvos-pill-count">4 ข้อ</span>
+        </a>
+        <a href="handout.html" class="tvos-seg-item" id="nav-handout">เอกสารคำสอน</a>
       </nav>
+
+      <div class="tvos-utility-cluster">
+        <button type="button" class="tvos-icon-pill" id="header-theme-toggle" data-tvos-theme-toggle aria-pressed="false" title="สลับโหมดสว่าง / โหมดมืด">
+          <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
+        </button>
+        <a href="exercises/policy-workshop-exercises.md" class="tvos-icon-pill" id="header-download-worksheet" title="เปิดไฟล์ใบงานและแนวคำตอบต้นฉบับ (.md)">
+          <span>⬇ ใบงาน (.md)</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="container" style="padding-top:2.25rem;padding-bottom:3rem;">
-    <section style="margin-bottom:2rem;">
-      <span class="eyebrow">Policy Design Workshop &amp; System Coherence Lab</span>
-      <h1 style="font-size:clamp(1.7rem, 2.5vw, 2.25rem);margin-bottom:0.55rem;">ห้องปฏิบัติการออกแบบรูปแบบการจัดบริการสุขภาพ (Models of Care Policy Exercises)</h1>
-      <p style="color:var(--text-secondary);max-width:78ch;margin-top:0;margin-bottom:1rem;">
-        ฝึกวิเคราะห์โจทย์ระบบบริการสุขภาพ 4 บริบทจริง ออกแบบพิมพ์เขียว 5 องค์ประกอบเชิงระบบ พร้อมตรวจสอบความสอดคล้องระหว่างรูปแบบบริการ กำลังคน กลไกการคลัง และความเป็นธรรมทางสุขภาพแบบทันท่วงที (ข้อมูลบันทึกอัตโนมัติในเบราว์เซอร์และส่งออกเป็นไฟล์ใบงานได้)
-      </p>
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;" class="no-print">
-        <div class="case-tabs" id="case-tabs" role="tablist" aria-label="เลือกกรณีศึกษา" style="margin-bottom:0;"></div>
-        <a href="exercises/policy-workshop-exercises.md" class="btn btn-subtle btn-sm" id="link-raw-exercises-md" target="_blank" rel="noopener">ดาวน์โหลดชุดโจทย์ Markdown ต้นฉบับ (.md)</a>
+  <!-- PowerPoint-Style Live Classroom Case Discussion Studio -->
+  <main class="ppt-studio-wrap">
+    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+      Case Discussion: รูปแบบการจัดบริการสุขภาพ (Models of Care) — กลุ่ม 1–2 ทำข้อ 1 · กลุ่ม 3–4 ทำข้อ 2 · ทั้ง 4 กลุ่มร่วมกัน Contribute ข้อ 3–4
+    </h1>
+
+    <section class="ppt-window" aria-label="เวทีอภิปรายกรณีศึกษาสด PowerPoint Live Classroom">
+      <!-- 1. Terracotta PowerPoint Title Bar -->
+      <div class="ppt-titlebar">
+        <div class="ppt-tb-left">
+          <span class="ppt-app-badge" aria-hidden="true">P</span>
+          <span class="ppt-autosave-pill">● บันทึกอัตโนมัติ</span>
+          <button type="button" class="ppt-qat-btn" data-ppt-fullscreen title="ขยายเต็มจอ (Full Screen)">▶ นำเสนอ</button>
+          <button type="button" class="ppt-qat-btn" id="ppt-qat-export" title="ส่งออกคำตอบทั้ง 4 กลุ่มเป็น Markdown">⬇ ส่งออกคำตอบ</button>
+          <button type="button" class="ppt-qat-btn" id="ppt-qat-autofit" title="รีเซ็ตขนาดตัวอักษรและซูม">↺ พอดีจอ</button>
+        </div>
+
+        <div class="ppt-tb-center">
+          Models_of_Care_Case_Discussion.pptx — Case Discussion: รูปแบบการจัดบริการสุขภาพ (กลุ่ม 1–2 ข้อ 1 · กลุ่ม 3–4 ข้อ 2 · ทุกกลุ่ม ข้อ 3–4)
+        </div>
+
+        <div class="ppt-tb-right">
+          <button type="button" class="ppt-qat-btn" data-tvos-theme-toggle title="สลับโหมดสว่าง / โหมดมืด">
+            <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
+          </button>
+          <button type="button" class="ppt-qat-btn" data-open-qr id="ppt-top-qr-btn">📱 QR เข้ากลุ่ม 1–4</button>
+          <button type="button" class="ppt-qat-btn" data-open-lobby id="ppt-top-lobby-count">👥 Lobby: 0 คน</button>
+          <span class="ppt-qat-btn" id="ppt-mqtt-badge" title="สถานะการซิงค์สดข้ามอุปกรณ์">🟡 กำลังเชื่อมต่อซิงค์สด…</span>
+          <button type="button" class="ppt-qat-btn" id="ppt-refresh-sync" title="เชื่อมต่อซิงค์สดใหม่">↻ ซิงค์</button>
+        </div>
+      </div>
+
+      <!-- 2. PowerPoint Ribbon & Slide Navigator -->
+      <div class="ppt-ribbon">
+        <div class="ppt-ribbon-tabs">
+          <button type="button" class="ppt-rtab" id="ppt-rtab-file" onclick="document.getElementById('ppt-qat-export').click()">ไฟล์</button>
+          <button type="button" class="ppt-rtab is-active" data-open-lobby id="ppt-rtab-home">หน้าแรก (Lobby 4 กลุ่ม)</button>
+          <button type="button" class="ppt-rtab" data-ppt-fullscreen id="ppt-rtab-present">การนำเสนอสไลด์</button>
+          <button type="button" class="ppt-rtab" id="ppt-rtab-view" onclick="document.getElementById('ppt-sb-split').click()">มุมมองคู่ขนาน</button>
+          <a href="presentation.html" class="ppt-rtab" data-tvos-resume="slide" style="text-decoration:none;" id="ppt-rtab-to-deck">⇄ สลับไป Slide บรรยาย</a>
+        </div>
+
+        <div class="ppt-slide-nav-box">
+          <button type="button" class="ppt-nav-arrow" id="ppt-prev-btn" title="สไลด์ก่อนหน้า (←)">‹</button>
+          <select class="ppt-slide-select" id="ppt-slide-select" aria-label="เลือกสไลด์อภิปรายกรณีศึกษา"></select>
+          <button type="button" class="ppt-nav-arrow" id="ppt-next-btn" title="สไลด์ถัดไป (→)">›</button>
+        </div>
+
+        <div class="ppt-ribbon-actions">
+          <button type="button" class="ppt-rpill" data-ppt-fullscreen id="ppt-ribbon-fullscreen">⤢ Full Screen</button>
+          <button type="button" class="ppt-rpill is-blue" id="ppt-ribbon-overview">📊 ภาพรวมคำตอบ 4 กลุ่ม</button>
+          <button type="button" class="ppt-rpill is-primary" id="ppt-toggle-keymode-btn">🔑 โหมดอาจารย์ (มีสไลด์เฉลย)</button>
+        </div>
+      </div>
+
+      <!-- 3. Main 16:9 Stage Canvas -->
+      <div class="ppt-stage-viewport">
+        <div class="ppt-slide-card">
+          <div class="ppt-stage-topbar">
+            <div class="ppt-stb-left">
+              <span class="ppt-stb-course">Models of Care</span>
+              <span style="opacity:0.45;">|</span>
+              <span style="font-size:0.77rem;font-weight:600;">Case Discussion</span>
+              <button type="button" class="ppt-stb-chip" data-jump-case="1" id="chip-jump-case-1">ข้อ 1 (กลุ่ม 1–2)</button>
+              <button type="button" class="ppt-stb-chip" data-jump-case="2" id="chip-jump-case-2">ข้อ 2 (กลุ่ม 3–4)</button>
+              <button type="button" class="ppt-stb-chip" data-jump-case="3" id="chip-jump-case-3">ข้อ 3 (ทั้ง 4 กลุ่ม)</button>
+              <button type="button" class="ppt-stb-chip" data-jump-case="4" id="chip-jump-case-4">ข้อ 4 (ทั้ง 4 กลุ่ม)</button>
+            </div>
+
+            <div class="ppt-stb-right">
+              <button type="button" class="ppt-stb-chip" data-open-qr id="ppt-stb-qr">📱 QR เข้ากลุ่ม</button>
+              <button type="button" class="ppt-stb-chip is-start" id="ppt-stb-start-first">เริ่มโจทย์ข้อแรก →</button>
+              <button type="button" class="ppt-stb-chip" data-tvos-theme-toggle id="ppt-stb-theme">
+                <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
+              </button>
+
+              <div class="ppt-timer-cluster" id="ppt-timer-cluster" aria-label="นาฬิกาจับเวลาอภิปรายกลุ่ม">
+                <button type="button" class="ppt-timer-btn" id="ppt-timer-play" title="เริ่ม / หยุดเวลา">▶</button>
+                <span id="ppt-timer-label">⏱ 05:00</span>
+                <select class="ppt-timer-select" id="ppt-timer-select" aria-label="ตั้งเวลาอภิปราย">
+                  <option value="180">3 นาที</option>
+                  <option value="300" selected>5 นาที</option>
+                  <option value="600">10 นาที</option>
+                  <option value="900">15 นาที</option>
+                  <option value="1200">20 นาที</option>
+                </select>
+                <button type="button" class="ppt-timer-btn" id="ppt-timer-reset" title="รีเซ็ตเวลา">↺</button>
+              </div>
+
+              <button type="button" class="ppt-stb-chip" data-ppt-fullscreen id="ppt-stb-fs" title="เต็มจอ">⤢</button>
+            </div>
+          </div>
+
+          <div class="ppt-slide-content" id="ppt-slide-content">
+            <!-- Dynamically rendered by js/exercises.js -->
+          </div>
+
+          <div class="ppt-slide-foot">
+            <span id="ppt-foot-left">Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</span>
+            <span id="ppt-foot-right">Slide 1 / 18</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Speaker / Facilitator Notes Drawer -->
+      <div class="ppt-notes-drawer" id="ppt-notes-drawer">
+        <label for="ppt-notes-textarea" style="display:block;font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:0.25rem;">
+          บันทึกผู้นำอภิปราย (Facilitator Notes — บันทึกอัตโนมัติในเบราว์เซอร์)
+        </label>
+        <textarea id="ppt-notes-textarea" placeholder="จดประเด็นสำคัญจากการอภิปรายของกลุ่มที่ 1–4 ในสไลด์นี้..."></textarea>
+      </div>
+
+      <!-- 5. PowerPoint Bottom Status Bar -->
+      <div class="ppt-statusbar">
+        <div class="ppt-sb-left">
+          <span id="ppt-sb-counter">สไลด์ 1 จาก 18</span>
+          <span>·</span>
+          <span id="ppt-sb-title">QR Check-in &amp; Live Lobby (4 กลุ่ม)</span>
+          <span class="ppt-lobby-badge" id="ppt-sb-lobby-count">Lobby: 0 คน (ก.1:0 · ก.2:0 · ก.3:0 · ก.4:0)</span>
+        </div>
+
+        <div class="ppt-sb-right">
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-export">⬇ ส่งออก .md</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-notes">📝 บันทึกผู้สอน</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-split">◫ สลับมุมมองคู่ขนาน</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-sorter">⊞ ตัวเรียงสไลด์</button>
+          <button type="button" class="ppt-sb-btn" data-ppt-fullscreen id="ppt-sb-fullscreen">⤢ เต็มจอ</button>
+          <label for="ppt-zoom-range" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">ซูมเวที</label>
+          <input type="range" class="ppt-zoom-slider" id="ppt-zoom-range" min="75" max="120" value="100" />
+          <span id="ppt-zoom-label" style="min-width:38px;text-align:right;font-family:var(--font-mono);">100%</span>
+        </div>
       </div>
     </section>
-
-    <div class="workbench-grid">
-      <!-- Left Column: Scenario Brief & Facilitator Guide -->
-      <section class="panel-surface" aria-labelledby="case-title">
-        <span class="tag tag-teal" id="case-badge">กรณีศึกษาที่ 1</span>
-        <h2 id="case-title" style="font-size:1.38rem;margin-top:0.65rem;margin-bottom:0.75rem;">กำลังโหลดกรณีศึกษา...</h2>
-
-        <div class="metric-strip" id="case-metrics"></div>
-
-        <h3 style="font-size:1.05rem;margin-top:1.25rem;margin-bottom:0.45rem;">บริบทและข้อมูลสถานการณ์</h3>
-        <p id="case-context" style="color:var(--text-secondary);font-size:0.96rem;margin-top:0;"></p>
-
-        <div class="panel-tinted" style="margin-top:1.25rem;">
-          <h3 style="font-size:1.02rem;margin-bottom:0.5rem;">ประเด็นชวนอภิปรายสำหรับกลุ่มย่อย</h3>
-          <ul id="case-questions" style="margin:0;padding-left:1.2rem;font-size:0.94rem;color:var(--text-primary);"></ul>
-        </div>
-
-        <div class="answer-reveal-card" style="margin-top:1.35rem;margin-bottom:0;">
-          <button type="button" class="btn btn-secondary btn-sm no-print" id="btn-toggle-solution" style="width:100%;">
-            แสดงแนวทางการออกแบบเชิงนโยบาย (สำหรับวิทยากร / ตรวจทานหลังทำเสร็จ)
-          </button>
-          <div class="answer-body" id="facilitator-solution-body">
-            <h4 style="font-size:0.98rem;margin-bottom:0.5rem;color:var(--accent-primary);">แนวทางการออกแบบเชิงระบบที่สอดคล้องกัน (Facilitator Model Policy Blueprint)</h4>
-            <ol id="facilitator-solution-list" style="margin:0;padding-left:1.2rem;font-size:0.92rem;line-height:1.65;"></ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- Right Column: Interactive 5-Lever Redesign Canvas -->
-      <section class="panel-surface" aria-label="ผืนผ้าใบออกแบบรูปแบบการจัดบริการ 5 องค์ประกอบ">
-        <h2 style="font-size:1.3rem;margin-bottom:0.35rem;">พิมพ์เขียวการออกแบบระบบบริการ 5 องค์ประกอบ (Redesign Canvas)</h2>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0;margin-bottom:1.25rem;">
-          เลือกกลไกเชิงนโยบายทั้ง 5 ด้านให้ทำงานสอดรับกัน แล้วบันทึกเหตุผลและขั้นตอนการขับเคลื่อนของกลุ่มท่าน
-        </p>
-
-        <div class="form-group">
-          <label class="form-label" for="input-group-name">ชื่อกลุ่มย่อย / ผู้จัดทำข้อเสนอเชิงนโยบาย</label>
-          <input type="text" id="input-group-name" class="form-select" placeholder="เช่น กลุ่มที่ 1 คณะทำงานปฏิรูประบบบริการเขตสุขภาพ..." />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="select-stratification">1. การขึ้นทะเบียนและจำแนกความเสี่ยงประชากร (Empanelment &amp; Risk Stratification)</label>
-          <select id="select-stratification" class="form-select"></select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="select-archetype">2. สถาปัตยกรรมรูปแบบบริการหลักและกลไกเชื่อมรอยต่อ (Model of Care Archetype)</label>
-          <select id="select-archetype" class="form-select"></select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="select-workforce">3. สัดส่วนทักษะกำลังคนและการหนุนเสริมผู้ดูแล (Workforce Skill-Mix &amp; Caregiver Support)</label>
-          <select id="select-workforce" class="form-select"></select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="select-payment">4. กลไกการจ่ายเงินชดเชยเชิงยุทธศาสตร์ (Provider Payment Alignment)</label>
-          <select id="select-payment" class="form-select"></select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="select-governance">5. ระบบข้อมูล เป้าหมายห้ามิติ และการป้องกันระดับที่สี่ (Interoperability &amp; Quintuple Aim)</label>
-          <select id="select-governance" class="form-select"></select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="textarea-rationale">เหตุผลเชิงนโยบาย จังหวะก้าวการดำเนินงาน และการจัดการแรงต้านการเปลี่ยนแปลง</label>
-          <textarea id="textarea-rationale" class="form-textarea" placeholder="ระบุแนวทางสร้างความไว้วางใจระหว่างโรงพยาบาลกับปฐมภูมิ (Normative Integration) ลำดับการดำเนินการระยะ 6–12 เดือนแรก และวิธีคุ้มครองกลุ่มเปราะบาง..."></textarea>
-        </div>
-
-        <!-- Live System Coherence Diagnostic -->
-        <div class="diagnostic-box" id="diagnostic-box" aria-live="polite">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;">
-            <strong id="diagnostic-score" style="font-size:0.96rem;">รอการออกแบบ</strong>
-          </div>
-          <div class="score-meter">
-            <div class="score-meter-fill" id="diagnostic-meter-fill" style="width:0%;"></div>
-          </div>
-          <div id="diagnostic-status" style="font-weight:600;font-size:0.93rem;margin-bottom:0.55rem;"></div>
-          <ul id="diagnostic-feedback" style="margin:0;padding-left:1.2rem;font-size:0.89rem;line-height:1.6;"></ul>
-        </div>
-
-        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1.25rem;" class="no-print">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-export-md">ดาวน์โหลดใบงานกลุ่ม (.md)</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-print-worksheet">พิมพ์ใบงาน / บันทึก PDF</button>
-          <button type="button" class="btn btn-subtle btn-sm" id="btn-reset-case">ล้างข้อมูลกรณีนี้</button>
-        </div>
-      </section>
-    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>ชุดสื่อการสอนรูปแบบการจัดบริการสุขภาพ (Models of Care) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</div>
-      <div><a href="index.html">หน้าหลัก</a> · <a href="presentation.html">สไลด์บรรยาย</a> · <a href="handout.html">เอกสารประกอบคำสอน</a></div>
+  <!-- MODAL 1: Participant 4-Group Check-in -->
+  <div class="ppt-modal-backdrop" id="modal-checkin" role="dialog" aria-modal="true" aria-labelledby="checkin-modal-title">
+    <div class="ppt-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+        <h2 id="checkin-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">เข้าร่วมกลุ่มอภิปรายสด (เลือกกลุ่ม 1–4)</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+        ระบุชื่อและเลือกกลุ่มย่อยของคุณ คำตอบที่พิมพ์ในใบงานจะซิงค์ขึ้นจอรวมแบบเรียลไทม์ตามภารกิจของแต่ละกลุ่ม
+      </p>
+      <form id="checkin-form">
+        <div class="ppt-form-field">
+          <label for="checkin-name-input">ชื่อ / ชื่อเล่น (แสดงบนจอ Lobby และช่องคำตอบ) *</label>
+          <input type="text" id="checkin-name-input" required placeholder="เช่น นพ.กิตติ / คุณสุดา" autocomplete="name" />
+        </div>
+        <div class="ppt-form-field">
+          <label for="checkin-org-input">หน่วยงาน / บทบาท (ไม่บังคับ)</label>
+          <input type="text" id="checkin-org-input" placeholder="เช่น รพท. / สสจ. / รพ.สต. / สปสช." />
+        </div>
+        <div class="ppt-form-field">
+          <label for="checkin-group-select">เลือกกลุ่มย่อย (4 กลุ่ม) *</label>
+          <select id="checkin-group-select" required>
+            <option value="1">กลุ่มที่ 1 — ทำโจทย์ข้อ 1 (Acute vs Chronic) + ร่วม Contribute ข้อ 3–4</option>
+            <option value="2">กลุ่มที่ 2 — ทำโจทย์ข้อ 1 (Acute vs Chronic) + ร่วม Contribute ข้อ 3–4</option>
+            <option value="3">กลุ่มที่ 3 — ทำโจทย์ข้อ 2 (LTC vs Palliative) + ร่วม Contribute ข้อ 3–4</option>
+            <option value="4">กลุ่มที่ 4 — ทำโจทย์ข้อ 2 (LTC vs Palliative) + ร่วม Contribute ข้อ 3–4</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.55rem;margin-top:1rem;">
+          <button type="button" class="ppt-rpill" data-close-modal>ยกเลิก</button>
+          <button type="submit" class="ppt-rpill is-primary" id="checkin-submit-btn">✓ ยืนยันเข้ากลุ่มและเปิดใบงาน →</button>
+        </div>
+      </form>
     </div>
-  </footer>
+  </div>
 
+  <!-- MODAL 2: Giant Projector QR Code -->
+  <div class="ppt-modal-backdrop" id="modal-giant-qr" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="ppt-modal-card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+        <h2 id="qr-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">สแกน QR Code เพื่อเข้ากลุ่มที่ 1–4</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+        กลุ่ม 1–2 ทำข้อ 1 · กลุ่ม 3–4 ทำข้อ 2 · และทั้ง 4 กลุ่มร่วมกัน Contribute ในโจทย์บูรณาการข้อ 3–4
+      </p>
+      <div id="giant-qr-svg-box" style="width:min(310px,74vw);aspect-ratio:1/1;margin:0 auto 0.75rem;padding:0.7rem;background:#ffffff;border:2px solid var(--border-strong);border-radius:14px;"></div>
+      <div class="qr-url-pill" id="giant-qr-url" style="display:inline-block;margin-bottom:0.55rem;"></div>
+      <div id="qr-modal-live-count" style="font-size:0.85rem;font-weight:700;color:var(--accent-primary);">เช็คอินแล้ว 0 คน</div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Slide Sorter Grid -->
+  <div class="ppt-modal-backdrop" id="modal-sorter" role="dialog" aria-modal="true" aria-labelledby="sorter-modal-title">
+    <div class="ppt-modal-card is-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+        <h2 id="sorter-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">ตัวเรียงสไลด์ทั้งหมด (Slide Sorter — 18 สไลด์)</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <div class="slide-thumbnails" id="sorter-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: High-Resolution Diagram Zoom (Questions 3 & 4) -->
+  <div class="ppt-modal-backdrop" id="modal-diagram-zoom" role="dialog" aria-modal="true" aria-labelledby="diagram-modal-title">
+    <div class="ppt-modal-card is-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.7rem;">
+        <h2 id="diagram-modal-title" style="margin:0;font-size:1.05rem;color:var(--text-primary);">ขยายแผนภาพประกอบกรณีศึกษา</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <div style="background:#ffffff;border:1px solid var(--border-subtle);border-radius:10px;padding:0.5rem;text-align:center;">
+        <img id="zoom-diagram-img" src="assets/q10_diagram.png" alt="แผนภาพประกอบโจทย์" style="max-width:100%;max-height:74vh;height:auto;margin:0 auto;display:block;" />
+      </div>
+      <p id="zoom-diagram-caption" style="font-size:0.83rem;color:var(--text-secondary);margin:0.6rem 0 0;text-align:center;"></p>
+    </div>
+  </div>
+
+  <script src="js/vendor/mqtt.min.js"></script>
+  <script src="js/tvos-nav.js"></script>
   <script src="js/exercises.js"></script>
 </body>
 </html>
