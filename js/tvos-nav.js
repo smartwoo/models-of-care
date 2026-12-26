@@ -203,6 +203,7 @@
   }
 
   document.addEventListener('click', (e) => {
+    if (document.body.classList.contains('is-slide-presenting')) return;
     const zImg = e.target.closest('img[data-tvos-zoom]');
     if (zImg) {
       e.preventDefault();

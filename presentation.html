@@ -7,7 +7,7 @@
   <meta name="description" content="ชุดสไลด์บรรยายเชิงโต้ตอบ 28 หน้า 4 องก์ เรื่องวงจรการดูแลและรูปแบบการจัดบริการสุขภาพ (Care Cycle & Models of Care) พร้อมบันทึกผู้สอนและปุ่มสลับโหมด Apple tvOS เชื่อม Case Discussion 4 กลุ่ม" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body class="deck-page">
   <!-- Apple tvOS Floating Frosted-Glass Mode Switcher Header -->
   <header class="site-header">
     <div class="header-inner">
@@ -33,25 +33,35 @@
       </nav>
 
       <div class="tvos-utility-cluster">
+        <button type="button" class="tvos-icon-pill" id="header-fullscreen-btn" data-slide-fullscreen aria-pressed="false" title="นำเสนอสไลด์เต็มจอ (Full Screen Presentation — กด F)" style="background:var(--accent-primary);color:#ffffff;border-color:var(--accent-primary);">
+          <span>▶ Full Screen</span>
+        </button>
+        <button type="button" class="tvos-icon-pill" id="header-export-pdf-btn" data-open-pdf-modal title="ส่งออกหรือดาวน์โหลดชุดสไลด์เป็นไฟล์ PDF (กด P)">
+          <span>⬇ Export PDF</span>
+        </button>
         <button type="button" class="tvos-icon-pill" id="header-theme-toggle" data-tvos-theme-toggle aria-pressed="false" title="สลับโหมดสว่าง / โหมดมืด">
           <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
         </button>
-        <a href="exercises.html" class="tvos-icon-pill" data-tvos-resume="case" id="header-quick-case" title="สลับไปห้องอภิปรายกรณีศึกษา 4 กลุ่ม">
-          <span>💬 เปิด Case Discussion →</span>
-        </a>
       </div>
     </div>
   </header>
 
   <main class="deck-shell">
-    <!-- Quick 4-Act Navigator Bar -->
+    <!-- Quick 4-Act Navigator Bar + Direct Full Screen / Export PDF Actions -->
     <div class="tvos-chapter-bar no-print" style="margin:0 0 0.9rem;">
-      <span class="tvos-chapter-bar-label">โครงเรื่อง 4 องก์ (Integrated Slide Logical Flow):</span>
       <div class="tvos-chapter-pills">
         <a href="#s1" class="tvos-mini-pill" id="act-pill-1">Act I · Needs to Concept (01–07)</a>
         <a href="#s8" class="tvos-mini-pill" id="act-pill-2">Act II · System &amp; Architecture (08–14)</a>
         <a href="#s15" class="tvos-mini-pill" id="act-pill-3">Act III · 7 Models of Care (15–24)</a>
         <a href="#s25" class="tvos-mini-pill" id="act-pill-4">Act IV · Translation &amp; Value (25–28)</a>
+      </div>
+      <div class="tvos-chapter-pills">
+        <button type="button" class="tvos-mini-pill" data-slide-fullscreen id="bar-fullscreen-btn" style="cursor:pointer;">
+          <span>▶ Full Screen</span>
+        </button>
+        <button type="button" class="tvos-mini-pill" data-open-pdf-modal id="bar-export-pdf-btn" style="cursor:pointer;">
+          <span>⬇ Export PDF</span>
+        </button>
       </div>
     </div>
 
@@ -59,37 +69,17 @@
 
       <!-- ==================== ACT I: NEEDS TO CONCEPT (SLIDES 01–07) ==================== -->
 
-      <!-- SLIDE 01 -->
-      <section class="slide-frame active" id="slide-1" data-notes="ประเด็นสำคัญ: ความต้องการด้านสุขภาพเปลี่ยนไปตลอดชีวิต บริการสุขภาพจึงต้องเปลี่ยนตาม | คนคนหนึ่งเติบโต แข็งแรง เจ็บป่วย ถดถอย และเข้าสู่ช่วงท้ายของชีวิต แต่ละช่วงต้องการบริการต่างกัน ถ้าบริการถูกออกแบบไว้รอเฉพาะตอนป่วยหนักในโรงพยาบาล คนจะหลุดหายในช่วงเปลี่ยนผ่าน โจทย์จึงไม่ใช่แค่เพิ่มแพทย์หรือเพิ่มเตียง แต่คือการออกแบบบริการ (service design) | เชื่อมไปสไลด์ถัดไป: จะออกแบบให้ตรงได้ ต้องรู้ก่อนว่าโรคเปิดโอกาสให้ดูแลตรงจังหวะไหนบ้าง">
-        <div class="slide-top-meta">
-          <span class="slide-section-label">Act I — Needs to Concept · ทำไมต้องมี Model of Care และมันคืออะไร</span>
-          <span class="slide-index-badge">Slide 01 / 28</span>
-        </div>
-        <div class="slide-body">
-          <span class="eyebrow">Hook · Life-Course &amp; Changing Health Needs</span>
-          <h1 class="slide-headline" style="font-size:clamp(1.75rem, 2.65vw, 2.45rem);">ความต้องการด้านสุขภาพแปรเปลี่ยนตามระยะของชีวิตและโรค บริการจึงต้องออกแบบให้ปรับเปลี่ยนตาม (Natural Course of Disease &amp; Changing Needs)</h1>
-          <div class="prompt-callout takeaway" style="margin:0.4rem 0 1.15rem;">
-            <strong>แก่นเรื่องเดียวของทั้งชุดการเรียนรู้:</strong> ความต้องการด้านสุขภาพเปลี่ยนไปตามระยะของชีวิตและโรค ระบบจึงต้องออกแบบรูปแบบการดูแลให้ตรงกับแต่ละระยะ เชื่อมรอยต่อระหว่างกัน แล้ววัดผลและจ่ายเงินให้ตรงกับสิ่งที่ออกแบบ
-          </div>
-          <div class="slide-cols-2">
-            <div class="slide-box">
-              <h4>1. ช่วงเริ่มต้นชีวิตและวัยแข็งแรง (Early &amp; Healthy Phases)</h4>
-              <p style="margin:0 0 0.65rem;font-size:0.9rem;color:var(--text-secondary);">เน้นการสร้างเสริมสุขภาพ การป้องกันโรค และการสนับสนุนพัฒนาการตามช่วงวัยก่อนเกิดพยาธิสภาพ</p>
-              <h4>2. ช่วงวิกฤตเจ็บป่วยเฉียบพลัน (Acute Crises)</h4>
-              <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">ต้องการการกู้ชีพ การรักษาต้นเหตุที่ไวต่อเวลา และการฟื้นฟูสมรรถนะเพื่อกลับไปใช้ชีวิตได้</p>
-            </div>
-            <div class="slide-box">
-              <h4>3. ช่วงโรคเรื้อรังและสูงวัย (Chronic &amp; Ageing Phases)</h4>
-              <p style="margin:0 0 0.65rem;font-size:0.9rem;color:var(--text-secondary);">ต้องการการประคองสมรรถนะเชิงรุก การเสริมพลังจัดการตนเอง และการดูแลสนับสนุนอย่างต่อเนื่อง</p>
-              <h4>4. ช่วงโรคร้ายแรงและระยะท้าย (Serious Illness &amp; End of Life)</h4>
-              <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);">ต้องการการบรรเทาความทุกข์ทรมานและการดูแลแบบประคับประคองอย่างสมศักดิ์ศรีความเป็นมนุษย์</p>
-            </div>
-          </div>
-        </div>
-        <div class="slide-footer">
-          <span>อ้างอิง: WHO Life-Course Approach · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์ (คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี)</span>
-          <span>กด [N] เปิดบันทึกผู้สอน · [G] ดูสไลด์ทั้งหมด</span>
-        </div>
+      <!-- SLIDE 01 (Full-Bleed 16:9 Visual Slide) -->
+      <section class="slide-frame slide-full-graphic active" id="slide-1" data-notes="ประเด็นสำคัญ: ความต้องการด้านสุขภาพเปลี่ยนไปตลอดชีวิต บริการสุขภาพจึงต้องเปลี่ยนตาม | คนคนหนึ่งเติบโต แข็งแรง เจ็บป่วย ถดถอย และเข้าสู่ช่วงท้ายของชีวิต (Birth & Infancy → Healthy Growth → Ageing & Chronic → Acute Crises → End of Life) แต่ละช่วงสร้างความต้องการทางคลินิก สมรรถนะ และสังคมที่ต่างกัน (Dynamic Healthcare Needs) ถ้าบริการถูกออกแบบไว้รอเฉพาะตอนป่วยหนักในโรงพยาบาล (The Static System Gap) คนจะหลุดหายในช่วงเปลี่ยนผ่าน โจทย์หลักของระบบสุขภาพจึงคือการออกแบบบริการให้ปรับตามความต้องการตลอดช่วงชีวิต (Central Design Challenge) | เชื่อมไปสไลด์ถัดไป: จะออกแบบให้ตรงได้ ต้องรู้ก่อนว่าโรคเปิดโอกาสให้ดูแลตรงจังหวะไหนบ้างใน Care Cycle">
+        <span class="slide-section-label sr-only">Act I — Needs to Concept · Hook</span>
+        <h1 class="slide-headline sr-only">Natural Course of Disease and Changing Needs (ธรรมชาติการดำเนินโรคและความต้องการด้านสุขภาพที่เปลี่ยนตามช่วงชีวิต)</h1>
+        <img
+          src="assets/slides/slide-01-natural-course-changing-needs.jpg"
+          alt="Natural Course of Disease and Changing Needs — Birth & Infancy, Healthy Growth, Ageing & Chronic, Acute Crises, End of Life; Dynamic Healthcare Needs, The Static System Gap, Central Design Challenge"
+          class="slide-full-bleed-img"
+          data-tvos-zoom
+        />
+        <span class="slide-graphic-corner-badge no-print" aria-hidden="true">Slide 01 / 28</span>
       </section>
 
       <!-- SLIDE 02 -->
@@ -1257,9 +1247,10 @@
       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
         <button type="button" class="btn btn-subtle btn-sm" id="btn-toggle-grid" aria-label="ดูภาพรวมสไลด์ทั้งหมด">สไลด์ทั้งหมด <span class="kbd-key">G</span></button>
         <button type="button" class="btn btn-subtle btn-sm" id="btn-toggle-notes" aria-expanded="false" aria-label="เปิดหรือปิดบันทึกผู้สอน">บันทึกผู้สอน <span class="kbd-key">N</span></button>
+        <button type="button" class="btn btn-subtle btn-sm" id="btn-toggle-laser" aria-pressed="false" aria-label="เปิดหรือปิดเลเซอร์พอยเตอร์">เลเซอร์ <span class="kbd-key">L</span></button>
         <button type="button" class="btn btn-subtle btn-sm" id="btn-toggle-theme" aria-label="สลับโทนสีสว่างและมืด">สลับโทนสี <span class="kbd-key">B</span></button>
-        <button type="button" class="btn btn-subtle btn-sm" id="btn-fullscreen" aria-label="ขยายเต็มจอ">เต็มจอ <span class="kbd-key">F</span></button>
-        <button type="button" class="btn btn-subtle btn-sm" id="btn-print-deck" aria-label="พิมพ์สไลด์เป็น PDF">พิมพ์ PDF</button>
+        <button type="button" class="btn btn-subtle btn-sm fs-hide-in-present" id="btn-print-deck" data-open-pdf-modal aria-label="ส่งออกสไลด์เป็นไฟล์ PDF">⬇ Export PDF <span class="kbd-key">P</span></button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-fullscreen" data-slide-fullscreen aria-pressed="false" aria-label="นำเสนอสไลด์เต็มจอ">▶ Full Screen <span class="kbd-key">F</span></button>
       </div>
     </div>
   </main>
@@ -1272,6 +1263,53 @@
         <button type="button" class="btn btn-secondary btn-sm" id="btn-close-grid">ปิดหน้าต่าง <span class="kbd-key">Esc</span></button>
       </div>
       <div class="slide-thumbnails" id="slide-thumbnails"></div>
+    </div>
+  </div>
+
+  <!-- Export as PDF Modal -->
+  <div class="pdf-modal-backdrop no-print" id="pdf-export-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-export-modal-title">
+    <div class="pdf-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:0.4rem;">
+        <h2 id="pdf-export-modal-title" style="margin:0;font-size:1.2rem;">ส่งออกชุดสไลด์เป็นไฟล์ PDF (Export Slide Deck as PDF)</h2>
+        <button type="button" class="btn btn-subtle btn-sm" data-close-pdf-modal>✕ ปิด <span class="kbd-key">Esc</span></button>
+      </div>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">
+        เลือกดาวน์โหลดไฟล์ PDF ความละเอียดสูงที่จัดหน้า 16:9 ครบทั้ง 28 สไลด์พร้อมใช้งานทันที หรือสั่งพิมพ์/บันทึกเป็น PDF สดผ่านเบราว์เซอร์
+      </p>
+
+      <div class="pdf-option-list">
+        <a href="assets/Models_of_Care_Slides_16x9.pdf" download="Models_of_Care_Slides_28_16x9.pdf" class="pdf-option-card" id="pdf-download-16x9">
+          <div>
+            <div style="font-weight:700;font-size:0.96rem;">1. ดาวน์โหลดไฟล์ PDF สไลด์ 16:9 ทันที (แนะนำ)</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.18rem;">ครบทั้ง 28 สไลด์ อัตราส่วนจอไวด์สกรีน 16:9 คมชัดระดับเวกเตอร์ พร้อมนำไปฉายหรือแจกผู้เข้าอบรม</div>
+          </div>
+          <span class="pdf-option-badge">⬇ ดาวน์โหลด .PDF</span>
+        </a>
+
+        <a href="assets/Models_of_Care_Slides_with_Notes.pdf" download="Models_of_Care_Slides_28_with_Speaker_Notes.pdf" class="pdf-option-card" id="pdf-download-notes">
+          <div>
+            <div style="font-weight:700;font-size:0.96rem;">2. ดาวน์โหลดไฟล์ PDF สไลด์พร้อมบันทึกผู้สอน (Speaker Notes)</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.18rem;">แสดงภาพสไลด์คู่กับประเด็นสำคัญและบทเชื่อมสไลด์รายหน้าครบทั้ง 28 หน้า สำหรับผู้สอนและผู้ทบทวน</div>
+          </div>
+          <span class="pdf-option-badge">⬇ PDF + Notes</span>
+        </a>
+
+        <button type="button" class="pdf-option-card" id="btn-live-print-slides">
+          <div>
+            <div style="font-weight:700;font-size:0.95rem;">3. พิมพ์หรือ Save as PDF สดผ่านเบราว์เซอร์ (เฉพาะสไลด์ 16:9)</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.18rem;">เปิดหน้าต่าง Print ของเบราว์เซอร์โดยตั้งค่าหน้ากระดาษแนวนอน 16:9 อัตโนมัติ (เลือก Destination เป็น Save as PDF)</div>
+          </div>
+          <span class="tvos-mini-pill" style="flex-shrink:0;">🖨 พิมพ์ 16:9</span>
+        </button>
+
+        <button type="button" class="pdf-option-card" id="btn-live-print-notes">
+          <div>
+            <div style="font-weight:700;font-size:0.95rem;">4. พิมพ์หรือ Save as PDF สดผ่านเบราว์เซอร์ (สไลด์ + บันทึกผู้สอน)</div>
+            <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:0.18rem;">จัดหน้า A4 แนวนอนพร้อมแสดงกล่องบันทึกผู้สอนใต้สไลด์ทุกหน้าอัตโนมัติ</div>
+          </div>
+          <span class="tvos-mini-pill" style="flex-shrink:0;">🖨 พิมพ์ + Notes</span>
+        </button>
+      </div>
     </div>
   </div>
 

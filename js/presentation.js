@@ -13,19 +13,42 @@
   const notesDrawer = document.getElementById('speaker-notes-drawer');
   const notesContent = document.getElementById('speaker-notes-content');
   const themeBtn = document.getElementById('btn-toggle-theme');
+  const laserBtn = document.getElementById('btn-toggle-laser');
   const gridBtn = document.getElementById('btn-toggle-grid');
   const closeGridBtn = document.getElementById('btn-close-grid');
   const gridOverlay = document.getElementById('slide-grid-overlay');
   const gridContainer = document.getElementById('slide-thumbnails');
-  const fullscreenBtn = document.getElementById('btn-fullscreen');
-  const printBtn = document.getElementById('btn-print-deck');
+  const pdfModal = document.getElementById('pdf-export-modal');
+  const livePrintSlidesBtn = document.getElementById('btn-live-print-slides');
+  const livePrintNotesBtn = document.getElementById('btn-live-print-notes');
 
   let currentIndex = 0;
+  let hudIdleTimer = null;
 
   // Restore saved theme preference
   if (localStorage.getItem('moc_deck_theme') === 'cinema') {
     document.body.classList.add('theme-cinema');
   }
+
+  // Inject hidden print-only speaker notes block inside each slide for "PDF + Speaker Notes" mode
+  slides.forEach((slide, idx) => {
+    const noteText = slide.getAttribute('data-notes');
+    if (noteText && !slide.querySelector('.slide-print-notes')) {
+      const div = document.createElement('div');
+      div.className = 'slide-print-notes';
+      div.innerHTML =
+        '<strong>บันทึกผู้สอน (Slide ' +
+        String(idx + 1).padStart(2, '0') +
+        '/' +
+        String(totalSlides).padStart(2, '0') +
+        '):</strong> ' +
+        noteText
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      slide.appendChild(div);
+    }
+  });
 
   function buildThumbnails() {
     if (!gridContainer) return;
@@ -41,7 +64,8 @@
       const titleText = titleEl ? titleEl.textContent.trim() : 'สไลด์ ' + (idx + 1);
       btn.innerHTML =
         '<div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-primary);margin-bottom:0.25rem;">' +
-        String(idx + 1).padStart(2, '0') + ' · ' + secText +
+        String(idx + 1).padStart(2, '0') +
+        (secText ? ' · ' + secText : '') +
         '</div>' +
         '<div style="font-weight:600;font-size:0.88rem;line-height:1.38;">' +
         titleText +
@@ -115,19 +139,180 @@
     localStorage.setItem('moc_deck_theme', isCinema ? 'cinema' : 'ivory');
   }
 
+  function toggleLaser() {
+    const active = document.body.classList.toggle('is-laser-pointer');
+    if (laserBtn) {
+      laserBtn.setAttribute('aria-pressed', String(active));
+      laserBtn.classList.toggle('btn-primary', active);
+      laserBtn.classList.toggle('btn-subtle', !active);
+    }
+  }
+
   function toggleGrid(forceState) {
     if (!gridOverlay) return;
     const nextState = typeof forceState === 'boolean' ? forceState : !gridOverlay.classList.contains('open');
     gridOverlay.classList.toggle('open', nextState);
   }
 
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
+  /* ==========================================================================
+     FULL SCREEN PRESENTATION ENGINE (Native Fullscreen API + Theater Stage)
+     ========================================================================== */
+  function wakePresenterHud() {
+    document.body.classList.remove('hud-idle');
+    if (hudIdleTimer) clearTimeout(hudIdleTimer);
+    if (document.body.classList.contains('is-slide-presenting')) {
+      hudIdleTimer = setTimeout(() => {
+        document.body.classList.add('hud-idle');
+      }, 2600);
     }
   }
+
+  function syncFullscreenButtons() {
+    const presenting = document.body.classList.contains('is-slide-presenting');
+    document.querySelectorAll('[data-slide-fullscreen]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(presenting));
+      if (btn.id === 'btn-fullscreen') {
+        btn.innerHTML = presenting
+          ? '✕ ออก Full Screen <span class="kbd-key">Esc</span>'
+          : '▶ Full Screen <span class="kbd-key">F</span>';
+      } else {
+        const span = btn.querySelector('span');
+        if (span) {
+          span.textContent = presenting ? '✕ ออก Full Screen' : '▶ Full Screen';
+        } else {
+          btn.textContent = presenting ? '✕ ออก Full Screen' : '▶ Full Screen';
+        }
+      }
+    });
+  }
+
+  function getFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function enterPresentationMode() {
+    if (pdfModal) pdfModal.classList.remove('open');
+    document.body.classList.add('is-slide-presenting');
+    syncFullscreenButtons();
+    wakePresenterHud();
+
+    const docEl = document.documentElement;
+    if (!getFullscreenElement()) {
+      if (docEl.requestFullscreen) {
+        docEl.requestFullscreen().catch(() => {});
+      } else if (docEl.webkitRequestFullscreen) {
+        try {
+          docEl.webkitRequestFullscreen();
+        } catch (_) {}
+      }
+    }
+  }
+
+  function exitPresentationMode() {
+    document.body.classList.remove('is-slide-presenting', 'hud-idle', 'is-laser-pointer');
+    if (laserBtn) {
+      laserBtn.setAttribute('aria-pressed', 'false');
+      laserBtn.classList.remove('btn-primary');
+      laserBtn.classList.add('btn-subtle');
+    }
+    if (hudIdleTimer) clearTimeout(hudIdleTimer);
+    syncFullscreenButtons();
+
+    if (getFullscreenElement()) {
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        try {
+          document.webkitExitFullscreen();
+        } catch (_) {}
+      }
+    }
+  }
+
+  function toggleFullscreen() {
+    if (document.body.classList.contains('is-slide-presenting')) {
+      exitPresentationMode();
+    } else {
+      enterPresentationMode();
+    }
+  }
+
+  function handleNativeFullscreenChange() {
+    if (!getFullscreenElement() && document.body.classList.contains('is-slide-presenting')) {
+      document.body.classList.remove('is-slide-presenting', 'hud-idle', 'is-laser-pointer');
+      if (hudIdleTimer) clearTimeout(hudIdleTimer);
+      syncFullscreenButtons();
+    }
+  }
+
+  document.addEventListener('fullscreenchange', handleNativeFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', handleNativeFullscreenChange);
+
+  ['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach((evt) => {
+    document.addEventListener(
+      evt,
+      () => {
+        if (document.body.classList.contains('is-slide-presenting')) {
+          wakePresenterHud();
+        }
+      },
+      { passive: true }
+    );
+  });
+
+  /* ==========================================================================
+     EXPORT AS PDF ENGINE (Modal + Live 16:9 / Speaker-Notes Print-to-PDF)
+     ========================================================================== */
+  function openPdfModal() {
+    if (!pdfModal) {
+      triggerLiveBrowserPdf(false);
+      return;
+    }
+    pdfModal.classList.add('open');
+  }
+
+  function closePdfModal() {
+    if (pdfModal) pdfModal.classList.remove('open');
+  }
+
+  function setDynamicPageRule(cssRule) {
+    let styleEl = document.getElementById('moc-dynamic-page-style');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'moc-dynamic-page-style';
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = cssRule;
+  }
+
+  function triggerLiveBrowserPdf(withNotes) {
+    closePdfModal();
+    if (document.body.classList.contains('is-slide-presenting')) {
+      exitPresentationMode();
+    }
+
+    if (withNotes) {
+      document.body.classList.add('print-with-notes');
+      setDynamicPageRule('@media print { @page { size: A4 landscape; margin: 8mm; } }');
+    } else {
+      document.body.classList.remove('print-with-notes');
+      setDynamicPageRule('@media print { @page { size: 297mm 167mm; margin: 0; } }');
+    }
+
+    // Ensure all images are eagerly loaded before opening print dialog
+    const imgs = Array.from(document.querySelectorAll('.slide-frame img'));
+    imgs.forEach((img) => {
+      if (img.loading === 'lazy') img.loading = 'eager';
+    });
+
+    setTimeout(() => {
+      window.print();
+    }, 120);
+  }
+
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('print-with-notes');
+  });
 
   function parseHashIndex() {
     const m = window.location.hash.match(/^#s(\d+)$/i);
@@ -142,22 +327,58 @@
   if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
   if (notesBtn) notesBtn.addEventListener('click', toggleNotes);
   if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  if (laserBtn) laserBtn.addEventListener('click', toggleLaser);
   if (gridBtn) gridBtn.addEventListener('click', () => toggleGrid());
   if (closeGridBtn) closeGridBtn.addEventListener('click', () => toggleGrid(false));
-  if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreen);
-  if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+  document.querySelectorAll('[data-slide-fullscreen]').forEach((btn) => {
+    btn.addEventListener('click', toggleFullscreen);
+  });
+
+  document.querySelectorAll('[data-open-pdf-modal]').forEach((btn) => {
+    btn.addEventListener('click', openPdfModal);
+  });
+
+  document.querySelectorAll('[data-close-pdf-modal]').forEach((btn) => {
+    btn.addEventListener('click', closePdfModal);
+  });
+
+  if (pdfModal) {
+    pdfModal.addEventListener('click', (ev) => {
+      if (ev.target === pdfModal) closePdfModal();
+    });
+  }
+
+  if (livePrintSlidesBtn) {
+    livePrintSlidesBtn.addEventListener('click', () => triggerLiveBrowserPdf(false));
+  }
+  if (livePrintNotesBtn) {
+    livePrintNotesBtn.addEventListener('click', () => triggerLiveBrowserPdf(true));
+  }
 
   document.addEventListener('keydown', (e) => {
-    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
     if (e.key === 'Escape') {
+      if (pdfModal && pdfModal.classList.contains('open')) {
+        closePdfModal();
+        e.preventDefault();
+        return;
+      }
       if (gridOverlay && gridOverlay.classList.contains('open')) {
         toggleGrid(false);
+        e.preventDefault();
+        return;
+      }
+      if (document.body.classList.contains('is-slide-presenting')) {
+        exitPresentationMode();
         e.preventDefault();
       }
       return;
     }
+
+    if (pdfModal && pdfModal.classList.contains('open')) return;
 
     if (gridOverlay && gridOverlay.classList.contains('open')) {
       if (e.key.toLowerCase() === 'g') {
@@ -185,12 +406,18 @@
     } else if (e.key.toLowerCase() === 'b') {
       e.preventDefault();
       toggleTheme();
+    } else if (e.key.toLowerCase() === 'l') {
+      e.preventDefault();
+      toggleLaser();
     } else if (e.key.toLowerCase() === 'g') {
       e.preventDefault();
       toggleGrid();
     } else if (e.key.toLowerCase() === 'f') {
       e.preventDefault();
       toggleFullscreen();
+    } else if (e.key.toLowerCase() === 'p' && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      openPdfModal();
     }
   });
 
@@ -198,6 +425,10 @@
     goToSlide(parseHashIndex(), false);
   });
 
+  // Set default 16:9 @page rule so Ctrl+P / Cmd+P also prints clean 16:9 slides automatically
+  setDynamicPageRule('@media print { @page { size: 297mm 167mm; margin: 0; } }');
+
   buildThumbnails();
   goToSlide(parseHashIndex(), false);
+  syncFullscreenButtons();
 })();

@@ -833,6 +833,18 @@ tbody td strong {
   width: 100%;
 }
 
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 .slide-frame {
   width: 100%;
   min-height: 610px;
@@ -845,6 +857,45 @@ tbody td strong {
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+}
+
+.slide-frame.slide-full-graphic {
+  padding: 0 !important;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #ffffff;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide-full-bleed-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background-color: #ffffff;
+}
+
+.slide-graphic-corner-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.62);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+body.is-slide-presenting .slide-graphic-corner-badge {
+  opacity: 0;
 }
 
 .slide-frame.active {
@@ -1249,18 +1300,263 @@ body.theme-cinema .case-tab-btn.active {
   }
 }
 
-/* Print Styles */
+/* ==========================================================================
+   FULL SCREEN PRESENTATION STAGE & EXPORT PDF MODAL (presentation.html)
+   ========================================================================== */
+body.is-slide-presenting {
+  overflow: hidden !important;
+  background-color: #0b1116;
+}
+
+body.is-slide-presenting:not(.theme-cinema) {
+  background-color: #161c22;
+}
+
+body.is-slide-presenting .site-header,
+body.is-slide-presenting .tvos-chapter-bar {
+  display: none !important;
+}
+
+body.is-slide-presenting .deck-shell {
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  padding: 1.4vh 2vw 3.7rem;
+  margin: 0;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+body.is-slide-presenting .slide-stage-wrapper {
+  width: 100%;
+  height: 100%;
+  max-width: min(1680px, 96vw);
+  max-height: calc(100vh - 4.8rem);
+}
+
+body.is-slide-presenting .slide-frame {
+  width: 100%;
+  height: min(calc(100vh - 5rem), 54vw);
+  min-height: min(calc(100vh - 5.2rem), 740px);
+  max-height: calc(100vh - 4.8rem);
+  padding: clamp(1.5rem, 2.8vh, 2.8rem) clamp(2rem, 3.4vw, 3.6rem);
+  overflow-y: auto;
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+body.is-slide-presenting .slide-frame.slide-full-graphic {
+  width: min(96vw, calc((100vh - 5rem) * 16 / 9));
+  height: auto;
+  min-height: 0;
+  max-height: calc(100vh - 5rem);
+  aspect-ratio: 16 / 9;
+  padding: 0 !important;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+body.is-slide-presenting .slide-diagram-card img {
+  max-height: min(42vh, 390px);
+}
+
+/* Floating Single-Row Apple tvOS Presenter HUD in Full Screen Mode */
+body.is-slide-presenting .deck-controls {
+  position: fixed;
+  bottom: 0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 240;
+  margin: 0;
+  width: auto;
+  max-width: 96vw;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0.34rem 0.72rem;
+  background: rgba(18, 26, 34, 0.86);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transition: opacity 0.32s ease, transform 0.28s ease;
+}
+
+body.is-slide-presenting .deck-controls > div {
+  flex-wrap: nowrap !important;
+}
+
+body.is-slide-presenting .deck-controls #slide-counter {
+  color: #f8fafc;
+  font-size: 0.8rem;
+  min-width: 56px !important;
+}
+
+body.is-slide-presenting .deck-controls .deck-progress-track {
+  width: 72px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+body.is-slide-presenting .deck-controls .btn-sm {
+  padding: 0.28rem 0.62rem;
+  font-size: 0.78rem;
+  border-radius: 999px;
+}
+
+body.is-slide-presenting.hud-idle .deck-controls:not(:hover):not(:focus-within) {
+  opacity: 0.12;
+}
+
+body.is-slide-presenting .speaker-notes-drawer.open {
+  position: fixed;
+  bottom: 4.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(960px, 92vw);
+  max-height: 28vh;
+  overflow-y: auto;
+  z-index: 235;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Optional Red Laser Pointer in Presentation Mode */
+body.is-laser-pointer,
+body.is-laser-pointer .slide-frame,
+body.is-laser-pointer .slide-frame * {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><circle cx='14' cy='14' r='9' fill='rgba(239,68,68,0.28)'/><circle cx='14' cy='14' r='4.5' fill='%23ef4444' stroke='%23ffffff' stroke-width='1.5'/></svg>") 14 14, crosshair !important;
+}
+
+.fs-exit-only {
+  display: none !important;
+}
+
+body.is-slide-presenting .fs-exit-only {
+  display: inline-flex !important;
+}
+
+body.is-slide-presenting .fs-hide-in-present {
+  display: none !important;
+}
+
+/* Export PDF Modal */
+.pdf-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 310;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(10, 15, 24, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.pdf-modal-backdrop.open {
+  display: flex;
+}
+
+.pdf-modal-card {
+  width: min(640px, 95vw);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.65rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.pdf-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pdf-option-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  text-decoration: none;
+  color: var(--text-primary);
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.pdf-option-card:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.pdf-option-badge {
+  flex-shrink: 0;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--accent-primary);
+  color: var(--text-on-dark);
+}
+
+body.theme-cinema .pdf-option-badge {
+  color: hsl(196, 38%, 10%);
+}
+
+/* Print & Export to PDF Styles */
+.slide-print-notes {
+  display: none;
+}
+
 @media print {
+  /* Force crisp daylight palette when printing even if user had Dark Mode active */
+  body,
+  body.theme-cinema {
+    --bg-canvas: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-subtle: #f4f6f8 !important;
+    --bg-muted: #eaeef2 !important;
+    --bg-accent-soft: #eaf4f6 !important;
+    --bg-amber-soft: #fdf6e9 !important;
+    --bg-sage-soft: #edf6f1 !important;
+    --bg-rose-soft: #fbeeed !important;
+    --text-primary: #122129 !important;
+    --text-secondary: #334854 !important;
+    --text-muted: #5c707d !important;
+    --text-on-dark: #ffffff !important;
+    --accent-primary: #125b6e !important;
+    --accent-primary-hover: #0e4757 !important;
+    --accent-secondary: #99581f !important;
+    --border-hairline: #d5dde3 !important;
+    --border-strong: #b6c3cd !important;
+    background: #ffffff !important;
+    color: #122129 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .site-header,
   .reader-sidebar,
   .deck-controls,
+  .speaker-notes-drawer,
+  .slide-grid-overlay,
+  .pdf-modal-backdrop,
   .no-print {
     display: none !important;
-  }
-
-  body {
-    background: #ffffff;
-    color: #111111;
   }
 
   .reader-layout {
@@ -1268,14 +1564,166 @@ body.theme-cinema .case-tab-btn.active {
     padding: 0;
   }
 
-  .reader-article,
-  .slide-frame {
-    display: flex !important;
+  .reader-article {
+    display: block !important;
     box-shadow: none;
-    border: 1px solid #cccccc;
-    page-break-inside: avoid;
-    margin-bottom: 1.5rem;
-    padding: 1.5rem;
+    border: none;
+    padding: 0;
+  }
+
+  /* True 16:9 Widescreen Slide-per-Page Export for presentation.html */
+  body.deck-page {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.deck-page .deck-shell {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.deck-page .slide-stage-wrapper {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  body.deck-page .slide-frame {
+    display: flex !important;
+    width: 297mm !important;
+    height: 167mm !important;
+    min-height: 167mm !important;
+    max-height: 167mm !important;
+    margin: 0 !important;
+    padding: 7.5mm 11.5mm !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  body.deck-page .slide-frame.slide-full-graphic {
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  body.deck-page .slide-frame.slide-full-graphic .slide-full-bleed-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  body.deck-page .slide-frame:last-of-type {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  body.deck-page .slide-top-meta {
+    padding-bottom: 0.35rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  body.deck-page .slide-headline {
+    font-size: 1.32rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 0.42rem !important;
+  }
+
+  body.deck-page .slide-sublead {
+    font-size: 0.87rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  body.deck-page .slide-box {
+    padding: 0.58rem 0.82rem !important;
+    font-size: 0.83rem !important;
+  }
+
+  body.deck-page .slide-box h3,
+  body.deck-page .slide-box h4 {
+    font-size: 0.94rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  body.deck-page .slide-box ul,
+  body.deck-page .slide-box ol,
+  body.deck-page .slide-box p {
+    font-size: 0.82rem !important;
+    line-height: 1.44 !important;
+  }
+
+  body.deck-page .slide-box li {
+    margin-bottom: 0.25rem !important;
+  }
+
+  body.deck-page .prompt-callout {
+    padding: 0.55rem 0.8rem !important;
+    font-size: 0.83rem !important;
+    margin: 0.4rem 0 !important;
+  }
+
+  body.deck-page .slide-diagram-card img {
+    max-height: 74mm !important;
+  }
+
+  body.deck-page .table-wrap th,
+  body.deck-page .table-wrap td {
+    padding: 0.32rem 0.5rem !important;
+    font-size: 0.76rem !important;
+  }
+
+  body.deck-page .slide-footer {
+    margin-top: 0.42rem !important;
+    padding-top: 0.35rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* Optional Print Mode WITH Speaker Notes (A4 Landscape / Portrait Handout with Notes) */
+  body.deck-page.print-with-notes .slide-frame {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 8mm 10mm !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    overflow: visible !important;
+  }
+
+  body.deck-page.print-with-notes .slide-frame.slide-full-graphic {
+    padding: 6mm 8mm !important;
+  }
+
+  body.deck-page.print-with-notes .slide-frame.slide-full-graphic .slide-full-bleed-img {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 118mm !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+    border-radius: 6px !important;
+  }
+
+  body.deck-page.print-with-notes .slide-print-notes {
+    display: block !important;
+    margin-top: 0.65rem !important;
+    padding: 0.55rem 0.8rem !important;
+    background: #fdf6e9 !important;
+    border: 1px solid #e2d5be !important;
+    border-radius: 6px !important;
+    font-size: 0.76rem !important;
+    line-height: 1.48 !important;
+    color: #2b3a42 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .answer-body {
