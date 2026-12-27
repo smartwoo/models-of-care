@@ -101,23 +101,27 @@
         <div class="ppt-ribbon-actions">
           <button type="button" class="ppt-rpill" data-ppt-fullscreen id="ppt-ribbon-fullscreen">⤢ Full Screen</button>
           <button type="button" class="ppt-rpill is-blue" id="ppt-ribbon-overview">📊 ภาพรวมคำตอบ 4 กลุ่ม</button>
-          <button type="button" class="ppt-rpill" id="ppt-toggle-keymode-btn" title="ซ่อนหรือแสดงสไลด์เฉลยบนจอโปรเจกเตอร์ของอาจารย์">👁 แสดงสไลด์เฉลยบนจอ (18 สไลด์)</button>
+          <button type="button" class="ppt-rpill" id="ppt-toggle-keymode-btn" title="ซ่อนหรือแสดงสไลด์หลักฐาน Highlight แดงและสไลด์เฉลยบนจอโปรเจกเตอร์ของอาจารย์">👁 แสดงสไลด์เฉลยบนจอ (22 สไลด์)</button>
           <button type="button" class="ppt-rpill is-primary" id="ppt-answer-key-btn" data-open-answer-key-modal>🔑 ดาวน์โหลดเฉลย &amp; ตั้งเวลาปลดล็อก 13:00 น.</button>
         </div>
       </div>
 
-      <!-- 2B. Instructor 1-Click Live Group Board & Answer Key Quick-Jump Strip (Read-Only Group Feed) -->
-      <div class="teacher-quicknav-bar" id="teacher-quicknav-bar" aria-label="แถบนำทางด่วนสำหรับอาจารย์ดูการพิมพ์คำตอบสดทุกกลุ่มแบบอ่านอย่างเดียว">
+      <!-- 2B. Instructor 1-Click Live Group Board, Supporting Evidence & Answer Key Quick-Jump Strip -->
+      <div class="teacher-quicknav-bar" id="teacher-quicknav-bar" aria-label="แถบนำทางด่วนสำหรับอาจารย์ดูการพิมพ์คำตอบสด หลักฐาน Highlight แดง และเฉลยทุกข้อ">
         <div class="teacher-quicknav-group">
-          <span style="font-weight:700;color:var(--text-secondary);">📡 ดูการพิมพ์สดทุกกลุ่ม (อ่านอย่างเดียว):</span>
+          <span style="font-weight:700;color:var(--text-secondary);">📡 นำทางด่วนอาจารย์:</span>
           <button type="button" class="teacher-qbtn" data-open-lobby id="tq-lobby">👥 Lobby</button>
-          <button type="button" class="teacher-qbtn" data-tq-ws="1" id="tq-ws-1">💬 สด ข้อ 1 (ก.1–2)</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="1" id="tq-ws-1">💬 สด 1</button>
+          <button type="button" class="teacher-qbtn is-ev" data-tq-ev="1" id="tq-ev-1">🔍 หลักฐาน 1</button>
           <button type="button" class="teacher-qbtn is-key" data-tq-key="1" id="tq-key-1">🔑 เฉลย 1</button>
-          <button type="button" class="teacher-qbtn" data-tq-ws="2" id="tq-ws-2">💬 สด ข้อ 2 (ก.3–4)</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="2" id="tq-ws-2">💬 สด 2</button>
+          <button type="button" class="teacher-qbtn is-ev" data-tq-ev="2" id="tq-ev-2">🔍 หลักฐาน 2</button>
           <button type="button" class="teacher-qbtn is-key" data-tq-key="2" id="tq-key-2">🔑 เฉลย 2</button>
-          <button type="button" class="teacher-qbtn" data-tq-ws="3" id="tq-ws-3">💬 สด ข้อ 3 (ก.1–4)</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="3" id="tq-ws-3">💬 สด 3</button>
+          <button type="button" class="teacher-qbtn is-ev" data-tq-ev="3" id="tq-ev-3">🔍 หลักฐาน 3</button>
           <button type="button" class="teacher-qbtn is-key" data-tq-key="3" id="tq-key-3">🔑 เฉลย 3</button>
-          <button type="button" class="teacher-qbtn" data-tq-ws="4" id="tq-ws-4">💬 สด ข้อ 4 (ก.1–4)</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="4" id="tq-ws-4">💬 สด 4</button>
+          <button type="button" class="teacher-qbtn is-ev" data-tq-ev="4" id="tq-ev-4">🔍 หลักฐาน 4</button>
           <button type="button" class="teacher-qbtn is-key" data-tq-key="4" id="tq-key-4">🔑 เฉลย 4</button>
         </div>
         <div class="teacher-quicknav-group">
@@ -133,6 +137,7 @@
               <span class="ppt-stb-course">🔑 Instructor</span>
               <span style="opacity:0.45;">|</span>
               <span style="font-size:0.77rem;font-weight:600;">Case Discussion</span>
+              <button type="button" class="ppt-stb-chip ppt-fs-only" data-open-lobby id="chip-fs-lobby" title="กลับหน้า Lobby">👥 Lobby</button>
               <button type="button" class="ppt-stb-chip" data-jump-case="1" id="chip-jump-case-1">ข้อ 1 (กลุ่ม 1–2)</button>
               <button type="button" class="ppt-stb-chip" data-jump-case="2" id="chip-jump-case-2">ข้อ 2 (กลุ่ม 3–4)</button>
               <button type="button" class="ppt-stb-chip" data-jump-case="3" id="chip-jump-case-3">ข้อ 3 (ทั้ง 4 กลุ่ม)</button>
@@ -159,7 +164,10 @@
                 <button type="button" class="ppt-timer-btn" id="ppt-timer-reset" title="รีเซ็ตเวลา">↺</button>
               </div>
 
-              <button type="button" class="ppt-stb-chip" data-ppt-fullscreen id="ppt-stb-fs" title="เต็มจอ">⤢</button>
+              <button type="button" class="ppt-stb-chip ppt-fs-only" id="ppt-fs-prev" title="สไลด์ก่อนหน้า (←)">‹</button>
+              <span class="ppt-stb-chip ppt-fs-only" id="ppt-fs-counter" style="cursor:default;font-family:var(--font-mono);">1/22</span>
+              <button type="button" class="ppt-stb-chip ppt-fs-only" id="ppt-fs-next" title="สไลด์ถัดไป (→)">›</button>
+              <button type="button" class="ppt-stb-chip" data-ppt-fullscreen id="ppt-stb-fs" title="เต็มจอ (F)">⤢</button>
             </div>
           </div>
 
@@ -171,7 +179,7 @@
             <span id="ppt-foot-left">[โหมดอาจารย์ผู้สอน] Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</span>
             <div class="ppt-foot-right-cluster">
               <button type="button" class="ppt-foot-navbtn" id="ppt-foot-prev" title="สไลด์ก่อนหน้า (←)">‹ ก่อนหน้า</button>
-              <span id="ppt-foot-right">Slide 1 / 18</span>
+              <span id="ppt-foot-right">Slide 1 / 22</span>
               <button type="button" class="ppt-foot-navbtn" id="ppt-foot-next" title="สไลด์ถัดไป (→)">ถัดไป ›</button>
             </div>
           </div>
@@ -189,7 +197,7 @@
       <!-- 5. PowerPoint Bottom Status Bar -->
       <div class="ppt-statusbar">
         <div class="ppt-sb-left">
-          <span id="ppt-sb-counter">สไลด์ 1 จาก 18</span>
+          <span id="ppt-sb-counter">สไลด์ 1 จาก 22</span>
           <span>·</span>
           <span id="ppt-sb-title">QR Check-in &amp; Live Lobby (4 กลุ่ม)</span>
           <span class="ppt-lobby-badge" id="ppt-sb-lobby-count">Lobby: 0 คน (ก.1:0 · ก.2:0 · ก.3:0 · ก.4:0)</span>
@@ -266,7 +274,7 @@
   <div class="ppt-modal-backdrop" id="modal-sorter" role="dialog" aria-modal="true" aria-labelledby="sorter-modal-title">
     <div class="ppt-modal-card is-wide">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
-        <h2 id="sorter-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">ตัวเรียงสไลด์ทั้งหมด (Slide Sorter — 18 สไลด์)</h2>
+        <h2 id="sorter-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">ตัวเรียงสไลด์ทั้งหมด (Slide Sorter — 22 สไลด์)</h2>
         <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
       </div>
       <div class="slide-thumbnails" id="sorter-grid"></div>

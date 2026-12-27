@@ -110,6 +110,7 @@
               <span class="ppt-stb-course">Models of Care</span>
               <span style="opacity:0.45;">|</span>
               <span style="font-size:0.77rem;font-weight:600;">Case Discussion</span>
+              <button type="button" class="ppt-stb-chip ppt-fs-only" data-open-lobby id="chip-fs-lobby" title="กลับหน้า Lobby">👥 Lobby</button>
               <button type="button" class="ppt-stb-chip" data-jump-case="1" id="chip-jump-case-1">ข้อ 1 (กลุ่ม 1–2)</button>
               <button type="button" class="ppt-stb-chip" data-jump-case="2" id="chip-jump-case-2">ข้อ 2 (กลุ่ม 3–4)</button>
               <button type="button" class="ppt-stb-chip" data-jump-case="3" id="chip-jump-case-3">ข้อ 3 (ทั้ง 4 กลุ่ม)</button>
@@ -136,7 +137,10 @@
                 <button type="button" class="ppt-timer-btn" id="ppt-timer-reset" title="รีเซ็ตเวลา">↺</button>
               </div>
 
-              <button type="button" class="ppt-stb-chip" data-ppt-fullscreen id="ppt-stb-fs" title="เต็มจอ">⤢</button>
+              <button type="button" class="ppt-stb-chip ppt-fs-only" id="ppt-fs-prev" title="สไลด์ก่อนหน้า (←)">‹</button>
+              <span class="ppt-stb-chip ppt-fs-only" id="ppt-fs-counter" style="cursor:default;font-family:var(--font-mono);">1/14</span>
+              <button type="button" class="ppt-stb-chip ppt-fs-only" id="ppt-fs-next" title="สไลด์ถัดไป (→)">›</button>
+              <button type="button" class="ppt-stb-chip" data-ppt-fullscreen id="ppt-stb-fs" title="เต็มจอ (F)">⤢</button>
             </div>
           </div>
 
