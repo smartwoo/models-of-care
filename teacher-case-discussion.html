@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>[โหมดอาจารย์] Case Discussion: รูปแบบการจัดบริการสุขภาพ (Models of Care) — Instructor Console</title>
+  <meta name="description" content="โหมดอาจารย์ผู้สอนสำหรับนำอภิปรายกรณีศึกษา 4 กลุ่ม เรื่องรูปแบบการจัดบริการสุขภาพ (Models of Care) พร้อมสไลด์เฉลย ดาวน์โหลด Answer Key และควบคุมเวลาปลดล็อกเฉลยให้นักเรียน" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/case-discussion.css" />
+</head>
+<body data-cd-role="teacher">
+  <!-- Apple tvOS Floating Frosted-Glass Mode Switcher Header (Instructor Console) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" id="nav-brand-home">
+        <span class="brand-mark" style="background:linear-gradient(135deg,#b45309,#0f766e);">MoC</span>
+        <span class="brand-text-stack">
+          <span class="brand-title">Models of Care · โหมดอาจารย์</span>
+          <span class="brand-sub">Instructor Case Discussion Console</span>
+        </span>
+      </a>
+
+      <nav class="tvos-segmented" aria-label="สลับโหมดการเรียนรู้แบบ Apple tvOS">
+        <a href="index.html" class="tvos-seg-item" id="nav-home">หน้าหลัก</a>
+        <a href="presentation.html" class="tvos-seg-item" id="nav-presentation" data-tvos-resume="slide">
+          <span>Slide</span>
+          <span class="tvos-pill-count">29</span>
+        </a>
+        <a href="teacher-case-discussion.html" class="tvos-seg-item active" aria-current="page" id="nav-teacher-exercises">
+          <span>🔑 Case Discussion (อาจารย์)</span>
+        </a>
+        <a href="handout.html" class="tvos-seg-item" id="nav-handout">เอกสารคำสอน</a>
+      </nav>
+
+      <div class="tvos-utility-cluster">
+        <button type="button" class="tvos-icon-pill" id="ppt-copy-student-link" title="คัดลอกลิงก์หน้าจอฝั่งนักเรียน (exercises.html) ที่ไม่มีสไลด์เฉลยก่อน 16:00 น.">
+          <span>📋 คัดลอกลิงก์นักเรียน</span>
+        </button>
+        <a href="exercises.html" target="_blank" rel="noopener" class="tvos-icon-pill" id="header-open-student-view" title="เปิดมุมมองฝั่งนักเรียนในแท็บใหม่">
+          <span>↗ มุมมองนักเรียน</span>
+        </a>
+        <button type="button" class="tvos-icon-pill" id="header-answer-key-pill" data-open-answer-key-modal title="ดาวน์โหลด Answer Key และควบคุมการปลดล็อกเฉลยให้นักเรียน" style="background:var(--accent-primary);color:#ffffff;border-color:var(--accent-primary);">
+          <span data-header-answer-key-label>⬇ Answer Key (อาจารย์)</span>
+        </button>
+        <button type="button" class="tvos-icon-pill" id="header-theme-toggle" data-tvos-theme-toggle aria-pressed="false" title="สลับโหมดสว่าง / โหมดมืด">
+          <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PowerPoint-Style Live Classroom Case Discussion Studio (Instructor Mode) -->
+  <main class="ppt-studio-wrap">
+    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+      [โหมดอาจารย์ผู้สอน] Case Discussion: รูปแบบการจัดบริการสุขภาพ (Models of Care) — กลุ่ม 1–4
+    </h1>
+
+    <section class="ppt-window" aria-label="เวทีอภิปรายกรณีศึกษาสด โหมดอาจารย์ผู้สอน">
+      <!-- 1. Terracotta PowerPoint Title Bar -->
+      <div class="ppt-titlebar">
+        <div class="ppt-tb-left">
+          <span class="ppt-app-badge" aria-hidden="true">P</span>
+          <span class="ppt-autosave-pill" style="background:rgba(254,243,199,0.22);border-color:rgba(253,230,138,0.55);color:#fef3c7;">🔑 INSTRUCTOR MODE</span>
+          <button type="button" class="ppt-qat-btn" data-ppt-fullscreen title="ขยายเต็มจอ (Full Screen)">▶ นำเสนอ</button>
+          <button type="button" class="ppt-qat-btn" id="ppt-qat-export" title="ส่งออกคำตอบทั้ง 4 กลุ่มเป็น Markdown">⬇ ส่งออกคำตอบ</button>
+          <button type="button" class="ppt-qat-btn" id="ppt-qat-autofit" title="รีเซ็ตขนาดตัวอักษรและซูม">↺ พอดีจอ</button>
+        </div>
+
+        <div class="ppt-tb-center">
+          [โหมดอาจารย์ผู้สอน] Models_of_Care_Case_Discussion.pptx — QR ส่งนักเรียนไปหน้า exercises.html (เฉลยฝั่งนักเรียนปลดล็อก 16:00 น.)
+        </div>
+
+        <div class="ppt-tb-right">
+          <button type="button" class="ppt-qat-btn" data-tvos-theme-toggle title="สลับโหมดสว่าง / โหมดมืด">
+            <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
+          </button>
+          <button type="button" class="ppt-qat-btn" data-open-qr id="ppt-top-qr-btn">📱 QR ให้นักเรียนเข้ากลุ่ม 1–4</button>
+          <button type="button" class="ppt-qat-btn" data-open-lobby id="ppt-top-lobby-count">👥 Lobby: 0 คน</button>
+          <span class="ppt-qat-btn" id="ppt-mqtt-badge" title="สถานะการซิงค์สดข้ามอุปกรณ์">🟡 กำลังเชื่อมต่อซิงค์สด…</span>
+          <button type="button" class="ppt-qat-btn" id="ppt-refresh-sync" title="เชื่อมต่อซิงค์สดใหม่">↻ ซิงค์</button>
+        </div>
+      </div>
+
+      <!-- 2. PowerPoint Ribbon & Slide Navigator -->
+      <div class="ppt-ribbon">
+        <div class="ppt-ribbon-tabs">
+          <button type="button" class="ppt-rtab" id="ppt-rtab-file" onclick="document.getElementById('ppt-qat-export').click()">ไฟล์</button>
+          <button type="button" class="ppt-rtab is-active" data-open-lobby id="ppt-rtab-home">หน้าแรก (Lobby 4 กลุ่ม)</button>
+          <button type="button" class="ppt-rtab" data-ppt-fullscreen id="ppt-rtab-present">การนำเสนอสไลด์</button>
+          <button type="button" class="ppt-rtab" id="ppt-rtab-view" onclick="document.getElementById('ppt-sb-split').click()">มุมมองคู่ขนาน</button>
+          <a href="presentation.html" class="ppt-rtab" data-tvos-resume="slide" style="text-decoration:none;" id="ppt-rtab-to-deck">⇄ สลับไป Slide บรรยาย</a>
+        </div>
+
+        <div class="ppt-slide-nav-box">
+          <button type="button" class="ppt-nav-arrow" id="ppt-prev-btn" title="สไลด์ก่อนหน้า (←)">‹</button>
+          <select class="ppt-slide-select" id="ppt-slide-select" aria-label="เลือกสไลด์อภิปรายกรณีศึกษา"></select>
+          <button type="button" class="ppt-nav-arrow" id="ppt-next-btn" title="สไลด์ถัดไป (→)">›</button>
+        </div>
+
+        <div class="ppt-ribbon-actions">
+          <button type="button" class="ppt-rpill" data-ppt-fullscreen id="ppt-ribbon-fullscreen">⤢ Full Screen</button>
+          <button type="button" class="ppt-rpill is-blue" id="ppt-ribbon-overview">📊 ภาพรวมคำตอบ 4 กลุ่ม</button>
+          <button type="button" class="ppt-rpill" id="ppt-toggle-keymode-btn" title="ซ่อนหรือแสดงสไลด์เฉลยบนจอโปรเจกเตอร์ของอาจารย์">👁 แสดงสไลด์เฉลยบนจอ (18 สไลด์)</button>
+          <button type="button" class="ppt-rpill is-primary" id="ppt-answer-key-btn" data-open-answer-key-modal>🔑 ดาวน์โหลดเฉลย &amp; ตั้งเวลาปลดล็อก 16:00 น.</button>
+        </div>
+      </div>
+
+      <!-- 3. Main 16:9 Stage Canvas -->
+      <div class="ppt-stage-viewport">
+        <div class="ppt-slide-card">
+          <div class="ppt-stage-topbar">
+            <div class="ppt-stb-left">
+              <span class="ppt-stb-course">🔑 Instructor</span>
+              <span style="opacity:0.45;">|</span>
+              <span style="font-size:0.77rem;font-weight:600;">Case Discussion</span>
+              <button type="button" class="ppt-stb-chip" data-jump-case="1" id="chip-jump-case-1">ข้อ 1 (กลุ่ม 1–2)</button>
+              <button type="button" class="ppt-stb-chip" data-jump-case="2" id="chip-jump-case-2">ข้อ 2 (กลุ่ม 3–4)</button>
+              <button type="button" class="ppt-stb-chip" data-jump-case="3" id="chip-jump-case-3">ข้อ 3 (ทั้ง 4 กลุ่ม)</button>
+              <button type="button" class="ppt-stb-chip" data-jump-case="4" id="chip-jump-case-4">ข้อ 4 (ทั้ง 4 กลุ่ม)</button>
+            </div>
+
+            <div class="ppt-stb-right">
+              <button type="button" class="ppt-stb-chip" data-open-qr id="ppt-stb-qr">📱 QR นักเรียน</button>
+              <button type="button" class="ppt-stb-chip is-start" id="ppt-stb-start-first">เริ่มโจทย์ข้อแรก →</button>
+              <button type="button" class="ppt-stb-chip" data-tvos-theme-toggle id="ppt-stb-theme">
+                <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
+              </button>
+
+              <div class="ppt-timer-cluster" id="ppt-timer-cluster" aria-label="นาฬิกาจับเวลาอภิปรายกลุ่ม">
+                <button type="button" class="ppt-timer-btn" id="ppt-timer-play" title="เริ่ม / หยุดเวลา">▶</button>
+                <span id="ppt-timer-label">⏱ 05:00</span>
+                <select class="ppt-timer-select" id="ppt-timer-select" aria-label="ตั้งเวลาอภิปราย">
+                  <option value="180">3 นาที</option>
+                  <option value="300" selected>5 นาที</option>
+                  <option value="600">10 นาที</option>
+                  <option value="900">15 นาที</option>
+                  <option value="1200">20 นาที</option>
+                </select>
+                <button type="button" class="ppt-timer-btn" id="ppt-timer-reset" title="รีเซ็ตเวลา">↺</button>
+              </div>
+
+              <button type="button" class="ppt-stb-chip" data-ppt-fullscreen id="ppt-stb-fs" title="เต็มจอ">⤢</button>
+            </div>
+          </div>
+
+          <div class="ppt-slide-content" id="ppt-slide-content">
+            <!-- Dynamically rendered by js/exercises.js -->
+          </div>
+
+          <div class="ppt-slide-foot">
+            <span id="ppt-foot-left">[โหมดอาจารย์ผู้สอน] Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</span>
+            <span id="ppt-foot-right">Slide 1 / 18</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Speaker / Facilitator Notes Drawer -->
+      <div class="ppt-notes-drawer" id="ppt-notes-drawer">
+        <label for="ppt-notes-textarea" style="display:block;font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:0.25rem;">
+          บันทึกผู้นำอภิปราย (Facilitator Notes — บันทึกอัตโนมัติในเบราว์เซอร์ของอาจารย์)
+        </label>
+        <textarea id="ppt-notes-textarea" placeholder="จดประเด็นสำคัญจากการอภิปรายของกลุ่มที่ 1–4 ในสไลด์นี้..."></textarea>
+      </div>
+
+      <!-- 5. PowerPoint Bottom Status Bar -->
+      <div class="ppt-statusbar">
+        <div class="ppt-sb-left">
+          <span id="ppt-sb-counter">สไลด์ 1 จาก 18</span>
+          <span>·</span>
+          <span id="ppt-sb-title">QR Check-in &amp; Live Lobby (4 กลุ่ม)</span>
+          <span class="ppt-lobby-badge" id="ppt-sb-lobby-count">Lobby: 0 คน (ก.1:0 · ก.2:0 · ก.3:0 · ก.4:0)</span>
+        </div>
+
+        <div class="ppt-sb-right">
+          <button type="button" class="ppt-sb-btn" data-open-answer-key-modal>🔑 เฉลย &amp; ปลดล็อก</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-export">⬇ ส่งออก .md</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-notes">📝 บันทึกผู้สอน</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-split">◫ สลับมุมมองคู่ขนาน</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-sorter">⊞ ตัวเรียงสไลด์</button>
+          <button type="button" class="ppt-sb-btn" data-ppt-fullscreen id="ppt-sb-fullscreen">⤢ เต็มจอ</button>
+          <label for="ppt-zoom-range" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">ซูมเวที</label>
+          <input type="range" class="ppt-zoom-slider" id="ppt-zoom-range" min="75" max="120" value="100" />
+          <span id="ppt-zoom-label" style="min-width:38px;text-align:right;font-family:var(--font-mono);">100%</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: Participant 4-Group Check-in -->
+  <div class="ppt-modal-backdrop" id="modal-checkin" role="dialog" aria-modal="true" aria-labelledby="checkin-modal-title">
+    <div class="ppt-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+        <h2 id="checkin-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">เข้าร่วมกลุ่มอภิปรายสด (เลือกกลุ่ม 1–4)</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.9rem;">
+        ระบุชื่อและเลือกกลุ่มย่อยของคุณ คำตอบที่พิมพ์ในใบงานจะซิงค์ขึ้นจอรวมแบบเรียลไทม์ตามภารกิจของแต่ละกลุ่ม
+      </p>
+      <form id="checkin-form">
+        <div class="ppt-form-field">
+          <label for="checkin-name-input">ชื่อ / ชื่อเล่น (แสดงบนจอ Lobby และช่องคำตอบ) *</label>
+          <input type="text" id="checkin-name-input" required placeholder="เช่น นพ.กิตติ / คุณสุดา" autocomplete="name" />
+        </div>
+        <div class="ppt-form-field">
+          <label for="checkin-org-input">หน่วยงาน / บทบาท (ไม่บังคับ)</label>
+          <input type="text" id="checkin-org-input" placeholder="เช่น รพท. / สสจ. / รพ.สต. / สปสช." />
+        </div>
+        <div class="ppt-form-field">
+          <label for="checkin-group-select">เลือกกลุ่มย่อย (4 กลุ่ม) *</label>
+          <select id="checkin-group-select" required>
+            <option value="1">กลุ่มที่ 1 — ทำโจทย์ข้อ 1 (Acute vs Chronic) + ร่วม Contribute ข้อ 3–4</option>
+            <option value="2">กลุ่มที่ 2 — ทำโจทย์ข้อ 1 (Acute vs Chronic) + ร่วม Contribute ข้อ 3–4</option>
+            <option value="3">กลุ่มที่ 3 — ทำโจทย์ข้อ 2 (LTC vs Palliative) + ร่วม Contribute ข้อ 3–4</option>
+            <option value="4">กลุ่มที่ 4 — ทำโจทย์ข้อ 2 (LTC vs Palliative) + ร่วม Contribute ข้อ 3–4</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.55rem;margin-top:1rem;">
+          <button type="button" class="ppt-rpill" data-close-modal>ยกเลิก</button>
+          <button type="submit" class="ppt-rpill is-primary" id="checkin-submit-btn">✓ ยืนยันเข้ากลุ่มและเปิดใบงาน →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Giant Projector QR Code (Always points students to exercises.html!) -->
+  <div class="ppt-modal-backdrop" id="modal-giant-qr" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="ppt-modal-card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.65rem;">
+        <h2 id="qr-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">สแกน QR Code เพื่อเข้ากลุ่มที่ 1–4 (ลิงก์ฝั่งนักเรียน)</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.75rem;">
+        QR นี้ส่งผู้เรียนไปยังหน้า <code>exercises.html</code> (ไม่มีสไลด์เฉลยจนกว่าจะถึง 16:00 น.) · ซิงค์คำตอบเข้าห้องเดียวกับจออาจารย์
+      </p>
+      <div id="giant-qr-svg-box" style="width:min(310px,74vw);aspect-ratio:1/1;margin:0 auto 0.75rem;padding:0.7rem;background:#ffffff;border:2px solid var(--border-strong);border-radius:14px;"></div>
+      <div class="qr-url-pill" id="giant-qr-url" style="display:inline-block;margin-bottom:0.55rem;"></div>
+      <div id="qr-modal-live-count" style="font-size:0.85rem;font-weight:700;color:var(--accent-primary);">เช็คอินแล้ว 0 คน</div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Slide Sorter Grid -->
+  <div class="ppt-modal-backdrop" id="modal-sorter" role="dialog" aria-modal="true" aria-labelledby="sorter-modal-title">
+    <div class="ppt-modal-card is-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+        <h2 id="sorter-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">ตัวเรียงสไลด์ทั้งหมด (Slide Sorter — 18 สไลด์)</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <div class="slide-thumbnails" id="sorter-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: High-Resolution Diagram Zoom (Questions 3 & 4) -->
+  <div class="ppt-modal-backdrop" id="modal-diagram-zoom" role="dialog" aria-modal="true" aria-labelledby="diagram-modal-title">
+    <div class="ppt-modal-card is-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.7rem;">
+        <h2 id="diagram-modal-title" style="margin:0;font-size:1.05rem;color:var(--text-primary);">ขยายแผนภาพประกอบกรณีศึกษา</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <div style="background:#ffffff;border:1px solid var(--border-subtle);border-radius:10px;padding:0.5rem;text-align:center;">
+        <img id="zoom-diagram-img" src="assets/q10_diagram.png" alt="แผนภาพประกอบโจทย์" style="max-width:100%;max-height:74vh;height:auto;margin:0 auto;display:block;" />
+      </div>
+      <p id="zoom-diagram-caption" style="font-size:0.83rem;color:var(--text-secondary);margin:0.6rem 0 0;text-align:center;"></p>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Answer Key Download & Student 16:00 Unlock Control -->
+  <div class="ppt-modal-backdrop" id="modal-answer-key" role="dialog" aria-modal="true" aria-labelledby="ak-modal-title">
+    <div class="ppt-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.7rem;">
+        <h2 id="ak-modal-title" style="margin:0;font-size:1.12rem;color:var(--text-primary);">แนวคำตอบ (Answer Key) &amp; การปลดล็อกฝั่งนักเรียน</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <div id="ak-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/vendor/mqtt.min.js"></script>
+  <script src="js/tvos-nav.js"></script>
+  <script src="js/exercises.js"></script>
+</body>
+</html>

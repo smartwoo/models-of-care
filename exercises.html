@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/case-discussion.css" />
 </head>
-<body>
+<body data-cd-role="student">
   <!-- Apple tvOS Floating Frosted-Glass Mode Switcher Header -->
   <header class="site-header">
     <div class="header-inner">
@@ -24,7 +24,7 @@
         <a href="index.html" class="tvos-seg-item" id="nav-home">หน้าหลัก</a>
         <a href="presentation.html" class="tvos-seg-item" id="nav-presentation" data-tvos-resume="slide">
           <span>Slide</span>
-          <span class="tvos-pill-count">28</span>
+          <span class="tvos-pill-count">29</span>
         </a>
         <a href="exercises.html" class="tvos-seg-item active" aria-current="page" id="nav-exercises">
           <span>Case Discussion</span>
@@ -37,9 +37,12 @@
         <button type="button" class="tvos-icon-pill" id="header-theme-toggle" data-tvos-theme-toggle aria-pressed="false" title="สลับโหมดสว่าง / โหมดมืด">
           <span class="tvos-theme-label">☀️ โหมดสว่าง</span>
         </button>
-        <a href="exercises/policy-workshop-exercises.md" class="tvos-icon-pill" id="header-download-worksheet" title="เปิดไฟล์ใบงานและแนวคำตอบต้นฉบับ (.md)">
-          <span>⬇ ใบงาน (.md)</span>
+        <a href="exercises/policy-workshop-exercises.md" class="tvos-icon-pill" id="header-download-worksheet" title="ดาวน์โหลดเฉพาะโจทย์และตารางใบงานเปล่า (.md)">
+          <span>⬇ โจทย์ใบงาน (.md)</span>
         </a>
+        <button type="button" class="tvos-icon-pill" id="header-answer-key-pill" data-open-answer-key-modal title="แนวคำตอบ (Answer Key) ปลดล็อกอัตโนมัติหลัง 16:00 น. พร้อมดาวน์โหลด">
+          <span data-header-answer-key-label>🔒 เฉลย 16:00 น.</span>
+        </button>
       </div>
     </div>
   </header>
@@ -95,7 +98,7 @@
         <div class="ppt-ribbon-actions">
           <button type="button" class="ppt-rpill" data-ppt-fullscreen id="ppt-ribbon-fullscreen">⤢ Full Screen</button>
           <button type="button" class="ppt-rpill is-blue" id="ppt-ribbon-overview">📊 ภาพรวมคำตอบ 4 กลุ่ม</button>
-          <button type="button" class="ppt-rpill is-primary" id="ppt-toggle-keymode-btn">🔑 โหมดอาจารย์ (มีสไลด์เฉลย)</button>
+          <button type="button" class="ppt-rpill" id="ppt-answer-key-btn" data-open-answer-key-modal>🔒 เฉลยปลดล็อก 16:00 น.</button>
         </div>
       </div>
 
@@ -143,7 +146,7 @@
 
           <div class="ppt-slide-foot">
             <span id="ppt-foot-left">Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</span>
-            <span id="ppt-foot-right">Slide 1 / 18</span>
+            <span id="ppt-foot-right">Slide 1 / 14</span>
           </div>
         </div>
       </div>
@@ -151,7 +154,7 @@
       <!-- 4. Speaker / Facilitator Notes Drawer -->
       <div class="ppt-notes-drawer" id="ppt-notes-drawer">
         <label for="ppt-notes-textarea" style="display:block;font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:0.25rem;">
-          บันทึกผู้นำอภิปราย (Facilitator Notes — บันทึกอัตโนมัติในเบราว์เซอร์)
+          บันทึกการอภิปรายส่วนตัว (Notes — บันทึกอัตโนมัติในเบราว์เซอร์)
         </label>
         <textarea id="ppt-notes-textarea" placeholder="จดประเด็นสำคัญจากการอภิปรายของกลุ่มที่ 1–4 ในสไลด์นี้..."></textarea>
       </div>
@@ -159,15 +162,16 @@
       <!-- 5. PowerPoint Bottom Status Bar -->
       <div class="ppt-statusbar">
         <div class="ppt-sb-left">
-          <span id="ppt-sb-counter">สไลด์ 1 จาก 18</span>
+          <span id="ppt-sb-counter">สไลด์ 1 จาก 14</span>
           <span>·</span>
           <span id="ppt-sb-title">QR Check-in &amp; Live Lobby (4 กลุ่ม)</span>
           <span class="ppt-lobby-badge" id="ppt-sb-lobby-count">Lobby: 0 คน (ก.1:0 · ก.2:0 · ก.3:0 · ก.4:0)</span>
         </div>
 
         <div class="ppt-sb-right">
+          <button type="button" class="ppt-sb-btn" data-open-answer-key-modal>🔑 Answer Key</button>
           <button type="button" class="ppt-sb-btn" id="ppt-sb-export">⬇ ส่งออก .md</button>
-          <button type="button" class="ppt-sb-btn" id="ppt-sb-notes">📝 บันทึกผู้สอน</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-notes">📝 บันทึกย่อ</button>
           <button type="button" class="ppt-sb-btn" id="ppt-sb-split">◫ สลับมุมมองคู่ขนาน</button>
           <button type="button" class="ppt-sb-btn" id="ppt-sb-sorter">⊞ ตัวเรียงสไลด์</button>
           <button type="button" class="ppt-sb-btn" data-ppt-fullscreen id="ppt-sb-fullscreen">⤢ เต็มจอ</button>
@@ -235,7 +239,7 @@
   <div class="ppt-modal-backdrop" id="modal-sorter" role="dialog" aria-modal="true" aria-labelledby="sorter-modal-title">
     <div class="ppt-modal-card is-wide">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
-        <h2 id="sorter-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">ตัวเรียงสไลด์ทั้งหมด (Slide Sorter — 18 สไลด์)</h2>
+        <h2 id="sorter-modal-title" style="margin:0;font-size:1.15rem;color:var(--text-primary);">ตัวเรียงสไลด์ทั้งหมด (Slide Sorter — 14 สไลด์)</h2>
         <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
       </div>
       <div class="slide-thumbnails" id="sorter-grid"></div>
@@ -253,6 +257,17 @@
         <img id="zoom-diagram-img" src="assets/q10_diagram.png" alt="แผนภาพประกอบโจทย์" style="max-width:100%;max-height:74vh;height:auto;margin:0 auto;display:block;" />
       </div>
       <p id="zoom-diagram-caption" style="font-size:0.83rem;color:var(--text-secondary);margin:0.6rem 0 0;text-align:center;"></p>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Answer Key 16:00 Countdown & Post-16:00 Download -->
+  <div class="ppt-modal-backdrop" id="modal-answer-key" role="dialog" aria-modal="true" aria-labelledby="ak-modal-title">
+    <div class="ppt-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.7rem;">
+        <h2 id="ak-modal-title" style="margin:0;font-size:1.12rem;color:var(--text-primary);">แนวคำตอบอภิปรายกรณีศึกษา (Answer Key — ครบ 4 ข้อ)</h2>
+        <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
+      </div>
+      <div id="ak-modal-body"></div>
     </div>
   </div>
 

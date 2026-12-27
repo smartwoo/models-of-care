@@ -826,8 +826,12 @@
   }
 
   /* ==========================================================================
-     4. STATE & REAL-TIME MQTT + BROADCASTCHANNEL SYNC
+     4. STATE, ROLE SEPARATION & 16:00 THAILAND TIME ANSWER KEY UNLOCK
      ========================================================================== */
+  const isTeacherMode = document.body.getAttribute('data-cd-role') === 'teacher';
+  // Default student unlock: 27 Dec 2026 at 16:00:00 Thailand time (UTC+7)
+  const DEFAULT_UNLOCK_AT_MS = Date.parse('2026-12-27T16:00:00+07:00');
+
   const urlParams = new URLSearchParams(window.location.search);
   const isJoinUrl = urlParams.get('join') === '1';
   const initialRoom = (urlParams.get('room') || localStorage.getItem('moc_cd_room') || 'MOC-2026').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
@@ -835,7 +839,10 @@
   const state = {
     roomCode: initialRoom || 'MOC-2026',
     slideIdx: 0,
-    showAnswerKeys: !isJoinUrl,
+    teacherShowKeySlides: true, // Teacher projector toggle (teacher-case-discussion.html only)
+    policyMode: 'schedule', // 'schedule' | 'unlocked' | 'locked'
+    unlockAtMs: DEFAULT_UNLOCK_AT_MS,
+    policyTs: 0,
     splitMode: true,
     hideLeftScenario: false,
     fontScale: 1,
@@ -856,6 +863,69 @@
     timerRemainSec: 300,
     timerRunning: false
   };
+
+  function isStudentUnlockedNow() {
+    if (state.policyMode === 'unlocked') return true;
+    if (state.policyMode === 'locked') return false;
+    return Date.now() >= state.unlockAtMs;
+  }
+
+  function canAccessAnswerKeys() {
+    return isTeacherMode || isStudentUnlockedNow();
+  }
+
+  function shouldDeckIncludeKeys() {
+    return isTeacherMode ? state.teacherShowKeySlides : isStudentUnlockedNow();
+  }
+
+  function formatThaiUnlockClock(epochMs) {
+    try {
+      return new Intl.DateTimeFormat('th-TH', {
+        timeZone: 'Asia/Bangkok',
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date(epochMs)) + ' น. (เวลาไทย)';
+    } catch (_) {
+      return '16:00 น. (เวลาประเทศไทย)';
+    }
+  }
+
+  function formatCountdownShort(remainMs) {
+    const totalSec = Math.max(0, Math.ceil(remainMs / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (h > 0) {
+      return `${h} ชม. ${String(m).padStart(2, '0')} นาที`;
+    }
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} นาที`;
+  }
+
+  function formatCountdownHMS(remainMs) {
+    const totalSec = Math.max(0, Math.ceil(remainMs / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function computeTodayBangkok1600Ms() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Bangkok',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+      const parsed = Date.parse(`${parts}T16:00:00+07:00`);
+      return Number.isFinite(parsed) ? parsed : DEFAULT_UNLOCK_AT_MS;
+    } catch (_) {
+      return DEFAULT_UNLOCK_AT_MS;
+    }
+  }
 
   function cellKey(baseId, groupNum) {
     return `${baseId}__g${groupNum}`;
@@ -888,6 +958,11 @@
         const parsed = JSON.parse(raw);
         if (parsed.roster) state.roster = parsed.roster;
         if (parsed.cells) state.cells = parsed.cells;
+        if (parsed.policy && (parsed.policy.ts || 0) >= (state.policyTs || 0)) {
+          state.policyMode = parsed.policy.policyMode || 'schedule';
+          state.unlockAtMs = Number(parsed.policy.unlockAtMs) || DEFAULT_UNLOCK_AT_MS;
+          state.policyTs = parsed.policy.ts || 0;
+        }
       }
     } catch (_) {}
   }
@@ -899,7 +974,12 @@
         storageKey(),
         JSON.stringify({
           roster: state.roster,
-          cells: state.cells
+          cells: state.cells,
+          policy: {
+            policyMode: state.policyMode,
+            unlockAtMs: state.unlockAtMs,
+            ts: state.policyTs
+          }
         })
       );
     } catch (_) {}
@@ -1024,11 +1104,23 @@
           updateCellCounterDOM(ta);
         }
       }
+    } else if (pkt.kind === 'policy') {
+      if ((pkt.ts || 0) >= (state.policyTs || 0)) {
+        const prevDeckKeys = shouldDeckIncludeKeys();
+        state.policyMode = pkt.policyMode || 'schedule';
+        state.unlockAtMs = Number(pkt.unlockAtMs) || DEFAULT_UNLOCK_AT_MS;
+        state.policyTs = pkt.ts || Date.now();
+        changed = true;
+        if (shouldDeckIncludeKeys() !== prevDeckKeys) {
+          rebuildDeckPreservingCurrentSlide();
+        }
+      }
     }
 
     if (changed) {
       saveLocalRoomState();
       refreshDynamicViews();
+      refreshAnswerKeyStatusUI();
     }
   }
 
@@ -1049,11 +1141,13 @@
   const notesDrawerEl = document.getElementById('ppt-notes-drawer');
   const notesTextareaEl = document.getElementById('ppt-notes-textarea');
   const keyModeBtn = document.getElementById('ppt-toggle-keymode-btn');
+  const answerKeyBtn = document.getElementById('ppt-answer-key-btn');
 
-  let slides = buildSlideDeck(state.showAnswerKeys);
+  let slides = buildSlideDeck(shouldDeckIncludeKeys());
 
   function getJoinUrl() {
-    const base = window.location.origin + window.location.pathname;
+    const studentPath = window.location.pathname.replace(/teacher-case-discussion\.html$/i, 'exercises.html');
+    const base = window.location.origin + studentPath;
     return `${base}?join=1&room=${encodeURIComponent(state.roomCode)}`;
   }
 
@@ -1382,20 +1476,32 @@
       })
       .join('');
 
+    const keyActionsHTML = canAccessAnswerKeys()
+      ? `<button type="button" class="ppt-rpill is-primary" data-open-case-key="${c.caseNum}">🔑 ดูสไลด์เฉลยข้อ ${c.caseNum}</button>` +
+        `<button type="button" class="ppt-rpill" data-open-answer-key-modal>⬇ ดาวน์โหลด Answer Key</button>`
+      : `<button type="button" class="ppt-rpill" data-open-answer-key-modal>🔒 เฉลยปลดล็อก ${esc(formatThaiUnlockClock(state.unlockAtMs))}</button>`;
+
     let nextNavHTML = '';
     if (c.caseNum === 1 || c.caseNum === 2) {
       nextNavHTML =
         `<div style="margin-top:0.8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">` +
         `<span style="font-size:0.78rem;color:var(--text-muted);">เมื่อกลุ่มที่ ${c.allowedGroups.join(' และ ')} ทำข้อ ${c.caseNum} เสร็จแล้ว ให้ไปร่วม Contribute โจทย์ข้อ 3 และข้อ 4 ร่วมกับทุกกลุ่ม</span>` +
         `<div style="display:flex;gap:0.45rem;flex-wrap:wrap;">` +
+        keyActionsHTML +
         `<button type="button" class="ppt-rpill is-blue" data-open-case-ws="3">ไปร่วม Contribute ข้อ 3 (Expanded CCM) →</button>` +
         `<button type="button" class="ppt-rpill is-blue" data-open-case-ws="4">ไปร่วม Contribute ข้อ 4 (Patient Journey) →</button>` +
         `</div>` +
         `</div>`;
     } else if (c.caseNum === 3) {
       nextNavHTML =
-        `<div style="margin-top:0.8rem;display:flex;justify-content:flex-end;">` +
+        `<div style="margin-top:0.8rem;display:flex;justify-content:flex-end;gap:0.45rem;flex-wrap:wrap;">` +
+        keyActionsHTML +
         `<button type="button" class="ppt-rpill is-primary" data-open-case-ws="4">ถัดไป: ทุกกลุ่มร่วม Contribute ข้อ 4 (Patient Journey 3.5 ปี) →</button>` +
+        `</div>`;
+    } else {
+      nextNavHTML =
+        `<div style="margin-top:0.8rem;display:flex;justify-content:flex-end;gap:0.45rem;flex-wrap:wrap;">` +
+        keyActionsHTML +
         `</div>`;
     }
 
@@ -1453,6 +1559,10 @@
   }
 
   function renderKeySlide(c) {
+    if (!canAccessAnswerKeys()) {
+      jumpToCaseSlide(c.caseNum, 'worksheet');
+      return;
+    }
     const widths = c.keyColWidths || c.colWidths;
     const ths = c.keyHeaders
       .map((h, i) => `<th style="width:${widths[i]};">${esc(h)}</th>`)
@@ -1470,8 +1580,9 @@
     stageContentEl.innerHTML =
       `<div>` +
       `<div class="case-subbar">` +
-      `<span class="case-subbar-kicker">แนวคำตอบสำหรับผู้นำอภิปราย (Teacher Answer Key) · ข้อที่ ${c.caseNum}</span>` +
+      `<span class="case-subbar-kicker">แนวคำตอบอภิปราย (Answer Key) · ข้อที่ ${c.caseNum}</span>` +
       `<div class="case-subbar-tools">` +
+      `<button type="button" class="ppt-rpill is-primary" data-open-answer-key-modal>⬇ ดาวน์โหลด Answer Key (ครบ 4 ข้อ)</button>` +
       `<button type="button" class="ppt-rpill" data-step-prev="1">← กลับไปดูคำตอบกลุ่ม</button>` +
       renderFontScalerHTML() +
       `</div>` +
@@ -1484,6 +1595,7 @@
   }
 
   function renderSummarySlide() {
+    const unlocked = canAccessAnswerKeys();
     const cards = CASES_DATA.map((c) => {
       const baseIds = c.rows.flatMap((r) => r.cells.map((ce) => ce.baseId));
       const groupPills = c.allowedGroups
@@ -1496,6 +1608,10 @@
         })
         .join(' ');
 
+      const keyJumpBtn = unlocked
+        ? `<button type="button" class="ppt-rpill is-primary" data-open-case-key="${c.caseNum}">🔑 ดูเฉลยข้อ ${c.caseNum}</button>`
+        : '';
+
       return (
         `<div class="vignette-card" style="margin-bottom:0;">` +
         `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;flex-wrap:wrap;">` +
@@ -1503,17 +1619,25 @@
         `</div>` +
         `<div style="font-size:0.92em;margin-bottom:0.55rem;color:var(--text-secondary);">${esc(c.coverTitle)}</div>` +
         `<div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.7rem;">${groupPills}</div>` +
+        `<div style="display:flex;gap:0.4rem;flex-wrap:wrap;">` +
         `<button type="button" class="ppt-rpill is-blue" data-open-case-compare="${c.caseNum}">เปิดเทียบคำตอบทุกกลุ่มในข้อ ${c.caseNum} →</button>` +
+        keyJumpBtn +
+        `</div>` +
         `</div>`
       );
     }).join('');
+
+    const keyHeaderAction = unlocked
+      ? `<button type="button" class="ppt-rpill is-primary" data-open-answer-key-modal>⬇ ดาวน์โหลด Answer Key (ครบ 4 ข้อ)</button>`
+      : `<button type="button" class="ppt-rpill" data-open-answer-key-modal>🔒 เฉลยปลดล็อก ${esc(formatThaiUnlockClock(state.unlockAtMs))}</button>`;
 
     stageContentEl.innerHTML =
       `<div>` +
       `<div class="case-subbar">` +
       `<span class="case-subbar-kicker">ภาพรวมคำตอบสดทั้ง 4 กลุ่มย่อย (ข้อ 1 กลุ่ม 1–2 · ข้อ 2 กลุ่ม 3–4 · ข้อ 3–4 ทุกกลุ่ม Contribute)</span>` +
       `<div class="case-subbar-tools">` +
-      `<button type="button" class="ppt-rpill is-primary" id="btn-summary-export-md">⬇ ส่งออกคำตอบทุกกลุ่ม (.md)</button>` +
+      keyHeaderAction +
+      `<button type="button" class="ppt-rpill" id="btn-summary-export-md">⬇ ส่งออกเฉพาะคำตอบกลุ่ม (.md)</button>` +
       renderFontScalerHTML() +
       `</div>` +
       `</div>` +
@@ -1581,6 +1705,20 @@
 
     stageContentEl.querySelectorAll('[data-open-case-cover]').forEach((btn) => {
       btn.addEventListener('click', () => jumpToCaseSlide(Number(btn.getAttribute('data-open-case-cover')), 'cover'));
+    });
+
+    stageContentEl.querySelectorAll('[data-open-case-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (canAccessAnswerKeys()) {
+          jumpToCaseSlide(Number(btn.getAttribute('data-open-case-key')), 'key');
+        } else {
+          openAnswerKeyModal();
+        }
+      });
+    });
+
+    stageContentEl.querySelectorAll('[data-open-answer-key-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => openAnswerKeyModal());
     });
 
     stageContentEl.querySelectorAll('[data-quick-join-group]').forEach((btn) => {
@@ -1692,8 +1830,23 @@
     if (summaryExportBtn) summaryExportBtn.addEventListener('click', exportAllAnswersMarkdown);
   }
 
+  function rebuildDeckPreservingCurrentSlide() {
+    const cur = slides[state.slideIdx];
+    const curId = cur ? cur.id : 'lobby';
+    const curCase = cur ? cur.caseNum : 0;
+    slides = buildSlideDeck(shouldDeckIncludeKeys());
+    let nextIdx = slides.findIndex((s) => s.id === curId);
+    if (nextIdx < 0 && curCase >= 1 && curCase <= 4) {
+      nextIdx = slides.findIndex((s) => s.caseNum === curCase && s.type === 'worksheet');
+    }
+    if (nextIdx < 0) {
+      nextIdx = Math.min(state.slideIdx, slides.length - 1);
+    }
+    goToSlide(Math.max(0, nextIdx), true);
+  }
+
   function renderCurrentSlide() {
-    slides = buildSlideDeck(state.showAnswerKeys);
+    slides = buildSlideDeck(shouldDeckIncludeKeys());
     if (state.slideIdx >= slides.length) state.slideIdx = slides.length - 1;
     if (state.slideIdx < 0) state.slideIdx = 0;
 
@@ -1713,7 +1866,9 @@
     if (nextBtn) nextBtn.disabled = state.slideIdx === slides.length - 1;
 
     if (stageFootLeftEl) {
-      stageFootLeftEl.textContent = 'Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์';
+      stageFootLeftEl.textContent = isTeacherMode
+        ? '[โหมดอาจารย์ผู้สอน] Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์'
+        : 'Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์';
     }
     if (stageFootRightEl) {
       stageFootRightEl.textContent = `${cur.navLabel} | Slide ${state.slideIdx + 1} / ${slides.length}`;
@@ -1727,10 +1882,12 @@
     if (notesTextareaEl) {
       notesTextareaEl.value = state.notes[cur.id] || '';
     }
-    if (keyModeBtn) {
-      keyModeBtn.textContent = state.showAnswerKeys ? '🔑 โหมดอาจารย์ (มีสไลด์เฉลย)' : '🔒 ซ่อนสไลด์เฉลย (มุมมองผู้เรียน)';
+    const sorterTitleEl = document.getElementById('sorter-modal-title');
+    if (sorterTitleEl) {
+      sorterTitleEl.textContent = `ตัวเรียงสไลด์ทั้งหมด (Slide Sorter — ${slides.length} สไลด์)`;
     }
 
+    refreshAnswerKeyStatusUI();
     bindSlideEvents();
   }
 
@@ -1754,7 +1911,7 @@
   }
 
   function goToSlide(idx, updateHash = true) {
-    slides = buildSlideDeck(state.showAnswerKeys);
+    slides = buildSlideDeck(shouldDeckIncludeKeys());
     if (idx < 0) idx = 0;
     if (idx >= slides.length) idx = slides.length - 1;
     state.slideIdx = idx;
@@ -1767,19 +1924,387 @@
   }
 
   function jumpToCaseSlide(caseNum, subType) {
-    slides = buildSlideDeck(state.showAnswerKeys);
     const targetType = subType || 'cover';
+    if (targetType === 'key' && !canAccessAnswerKeys()) {
+      openAnswerKeyModal();
+      return;
+    }
+    if (isTeacherMode && targetType === 'key' && !state.teacherShowKeySlides) {
+      state.teacherShowKeySlides = true;
+    }
+    slides = buildSlideDeck(shouldDeckIncludeKeys());
     const idx = slides.findIndex((s) => s.caseNum === caseNum && s.type === targetType);
     if (idx >= 0) goToSlide(idx);
   }
 
   /* ==========================================================================
-     6. MODALS & EXPORTS
+     6. MODALS, ANSWER KEY TIME-LOCK (16:00) & DOWNLOAD EXPORTS
      ========================================================================== */
   const checkinModal = document.getElementById('modal-checkin');
   const qrModal = document.getElementById('modal-giant-qr');
   const sorterModal = document.getElementById('modal-sorter');
   const diagramModal = document.getElementById('modal-diagram-zoom');
+  const answerKeyModal = document.getElementById('modal-answer-key');
+
+  function refreshAnswerKeyStatusUI() {
+    const studentUnlocked = isStudentUnlockedNow();
+    if (answerKeyBtn) {
+      if (isTeacherMode) {
+        answerKeyBtn.textContent = studentUnlocked
+          ? '🔑 ดาวน์โหลดเฉลย · (นศ.ปลดล็อกแล้ว)'
+          : '🔑 ดาวน์โหลดเฉลย & ตั้งเวลาปลดล็อก 16:00 น.';
+        answerKeyBtn.classList.add('is-primary');
+      } else if (studentUnlocked) {
+        answerKeyBtn.textContent = '🔓 ปลดล็อกเฉลยแล้ว · ⬇ ดาวน์โหลด Answer Key';
+        answerKeyBtn.classList.add('is-primary');
+      } else if (state.policyMode === 'locked') {
+        answerKeyBtn.textContent = '🔒 เฉลยล็อกอยู่ (รอปลดล็อกหลังอภิปราย)';
+        answerKeyBtn.classList.remove('is-primary');
+      } else {
+        const remain = Math.max(0, state.unlockAtMs - Date.now());
+        answerKeyBtn.textContent = `🔒 เฉลยปลดล็อก 16:00 น. (อีก ${formatCountdownShort(remain)})`;
+        answerKeyBtn.classList.remove('is-primary');
+      }
+    }
+
+    document.querySelectorAll('[data-header-answer-key-label]').forEach((el) => {
+      if (isTeacherMode) {
+        el.textContent = '⬇ Answer Key (อาจารย์)';
+      } else if (studentUnlocked) {
+        el.textContent = '🔓 ⬇ ดาวน์โหลดเฉลย';
+      } else {
+        el.textContent = '🔒 เฉลย 16:00 น.';
+      }
+    });
+
+    if (keyModeBtn) {
+      keyModeBtn.textContent = state.teacherShowKeySlides
+        ? '👁 แสดงสไลด์เฉลยบนจอ (18 สไลด์)'
+        : '🙈 ซ่อนสไลด์เฉลยบนจอ (14 สไลด์)';
+    }
+
+    const countdownEl = document.getElementById('ak-modal-countdown');
+    if (countdownEl && !studentUnlocked && state.policyMode === 'schedule') {
+      countdownEl.textContent = formatCountdownHMS(Math.max(0, state.unlockAtMs - Date.now()));
+    }
+  }
+
+  function buildCompleteAnswerKeyHTMLDocument(autoPrint) {
+    if (!canAccessAnswerKeys()) return '';
+    const generatedAt = formatThaiUnlockClock(Date.now());
+    const sectionsHtml = CASES_DATA.map((c) => {
+      const diagUrl = c.diagramImg ? new URL(c.diagramImg, window.location.href).href : '';
+      const diagBlock = diagUrl
+        ? `<div class="ak-diagram"><img src="${esc(diagUrl)}" alt="${esc(c.diagramCaption || c.coverTitle)}" /><div class="ak-cap">${esc(c.diagramCaption || '')}</div></div>`
+        : '';
+
+      const vigBlock = c.vignettes
+        .map(
+          (v) =>
+            `<div class="ak-vignette"><h4>${esc(v.heading)}</h4><p>${esc(v.body).replace(/\n/g, '<br/>')}</p></div>`
+        )
+        .join('');
+
+      const widths = c.keyColWidths || c.colWidths || [];
+      const ths = c.keyHeaders
+        .map((h, i) => `<th style="${widths[i] ? 'width:' + widths[i] + ';' : ''}">${esc(h)}</th>`)
+        .join('');
+      const trs = c.keyRows
+        .map((row) => {
+          const firstCol = `<td class="ak-row-head">${esc(row[0])}</td>`;
+          const restCols = row
+            .slice(1)
+            .map((bullets) => `<td><ul>${(bullets || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul></td>`)
+            .join('');
+          return `<tr>${firstCol}${restCols}</tr>`;
+        })
+        .join('');
+
+      const hasAnyGroupText = c.allowedGroups.some((gNum) =>
+        c.rows.some((r) =>
+          r.cells.some((ce) => {
+            const obj = state.cells[cellKey(ce.baseId, gNum)];
+            return obj && obj.val && obj.val.trim().length > 0;
+          })
+        )
+      );
+
+      let groupAppendix = '';
+      if (hasAnyGroupText) {
+        const gCards = c.allowedGroups
+          .map((gNum) => {
+            const rItems = c.rows
+              .map((r) => {
+                const cItems = r.cells
+                  .map((ce, idx) => {
+                    const colTitle = c.headers[idx + 1] || `ช่องที่ ${idx + 1}`;
+                    const obj = state.cells[cellKey(ce.baseId, gNum)];
+                    const val = obj && obj.val && obj.val.trim() ? esc(obj.val.trim()).replace(/\n/g, '<br/>') : '<em>(ไม่ได้กรอก)</em>';
+                    return `<div style="margin-left:0.8rem;margin-top:0.2rem;"><strong>${esc(colTitle)}:</strong> ${val}</div>`;
+                  })
+                  .join('');
+                return `<div style="margin-bottom:0.45rem;"><strong>• ${esc(r.label)}</strong>${cItems}</div>`;
+              })
+              .join('');
+            return `<div class="ak-group-box"><h4>บันทึกคำตอบในห้องเรียน — กลุ่มที่ ${gNum}</h4>${rItems}</div>`;
+          })
+          .join('');
+        groupAppendix = `<div class="ak-group-wrap"><h3>คำตอบที่ร่วมอภิปรายในห้อง (${esc(state.roomCode)})</h3>${gCards}</div>`;
+      }
+
+      return (
+        `<section class="ak-case-sec">` +
+        `<div class="ak-kicker">ข้อที่ ${c.caseNum} · ${esc(c.groupBadge)}</div>` +
+        `<h2>ข้อที่ ${c.caseNum}: ${esc(c.coverTitle)}</h2>` +
+        vigBlock +
+        diagBlock +
+        `<div class="ak-prompt"><strong>โจทย์วิเคราะห์:</strong> ${esc(c.questionPrompt)}</div>` +
+        `<div class="ak-takeaway"><strong>${esc(c.keyTakeawayTitle)}:</strong> ${esc(c.keyTakeawaySummary)}</div>` +
+        `<h3>ตารางแนวคำตอบอภิปราย (Official Answer Key — ข้อที่ ${c.caseNum})</h3>` +
+        `<table class="ak-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>` +
+        groupAppendix +
+        `</section>`
+      );
+    }).join('');
+
+    const autoPrintScript = autoPrint
+      ? `<script>window.addEventListener('load',function(){setTimeout(function(){window.print();},350);});<\/script>`
+      : '';
+
+    return (
+      `<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8" />` +
+      `<meta name="viewport" content="width=device-width, initial-scale=1.0" />` +
+      `<title>Answer Key: Case Discussion รูปแบบการจัดบริการสุขภาพ (Models of Care)</title>` +
+      `<style>` +
+      `@page { size: A4 portrait; margin: 14mm; }` +
+      `*{box-sizing:border-box;} body{font-family:'Sarabun','Noto Sans Thai',-apple-system,BlinkMacSystemFont,sans-serif;color:#0f172a;background:#f8fafc;margin:0;padding:24px;line-height:1.6;font-size:14px;}` +
+      `.ak-container{max-width:960px;margin:0 auto;background:#ffffff;border:1px solid #cbd5e1;border-radius:14px;padding:28px 32px;box-shadow:0 8px 28px rgba(15,23,42,0.06);}` +
+      `.ak-top-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid #0f766e;flex-wrap:wrap;}` +
+      `.ak-print-btn{background:#0f766e;color:#ffffff;border:none;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:13.5px;}` +
+      `h1{font-size:21px;margin:0 0 6px;color:#0f172a;} h2{font-size:17.5px;margin:6px 0 12px;color:#0f766e;} h3{font-size:15px;margin:14px 0 8px;color:#1e293b;} h4{font-size:13.5px;margin:0 0 4px;color:#0f172a;}` +
+      `.ak-meta{font-size:12.5px;color:#475569;}` +
+      `.ak-case-sec{margin-top:24px;padding-top:20px;border-top:1.5px solid #e2e8f0;page-break-inside:auto;}` +
+      `.ak-case-sec:first-of-type{margin-top:8px;padding-top:4px;border-top:none;}` +
+      `.ak-kicker{display:inline-block;background:#ccfbf1;color:#115e59;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;}` +
+      `.ak-vignette{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:11px 14px;margin-bottom:10px;}` +
+      `.ak-vignette p{margin:0;font-size:13.2px;color:#334155;}` +
+      `.ak-diagram{margin:12px 0;text-align:center;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;page-break-inside:avoid;}` +
+      `.ak-diagram img{max-width:100%;max-height:360px;height:auto;display:block;margin:0 auto;}` +
+      `.ak-cap{font-size:12px;color:#64748b;margin-top:6px;}` +
+      `.ak-prompt{background:#eff6ff;border-left:4px solid #2563eb;padding:10px 14px;border-radius:8px;margin:10px 0;font-size:13.2px;}` +
+      `.ak-takeaway{background:#f0fdf4;border-left:4px solid #0f766e;padding:11px 14px;border-radius:8px;margin:10px 0 14px;font-size:13.5px;}` +
+      `.ak-table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px;}` +
+      `.ak-table th,.ak-table td{border:1px solid #cbd5e1;padding:9px 11px;vertical-align:top;text-align:left;}` +
+      `.ak-table th{background:#0f172a;color:#ffffff;font-weight:700;}` +
+      `.ak-row-head{background:#f1f5f9;font-weight:700;color:#0f172a;}` +
+      `.ak-table ul{margin:0;padding-left:18px;} .ak-table li{margin-bottom:4px;}` +
+      `.ak-group-box{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 13px;margin-bottom:8px;font-size:12.8px;}` +
+      `@media print{body{background:#ffffff;padding:0;} .ak-container{box-shadow:none;border:none;padding:0;max-width:none;} .no-print{display:none!important;} .ak-case-sec{page-break-before:always;} .ak-case-sec:first-of-type{page-break-before:avoid;}}` +
+      `</style></head><body>` +
+      `<div class="ak-container">` +
+      `<div class="ak-top-actions">` +
+      `<div>` +
+      `<h1>แนวคำตอบอภิปรายกรณีศึกษา (Answer Key): รูปแบบการจัดบริการสุขภาพ (Models of Care)</h1>` +
+      `<div class="ak-meta">ครบทั้ง 4 กรณีศึกษา (กลุ่ม 1–2 ข้อ 1 · กลุ่ม 3–4 ข้อ 2 · ทั้ง 4 กลุ่มร่วมกันข้อ 3–4) · ผู้นำอภิปราย: อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์ · ดาวน์โหลดเมื่อ ${esc(generatedAt)}</div>` +
+      `</div>` +
+      `<button type="button" class="ak-print-btn no-print" onclick="window.print()">🖨 พิมพ์ / บันทึกเป็น PDF (A4)</button>` +
+      `</div>` +
+      sectionsHtml +
+      `</div>` +
+      autoPrintScript +
+      `</body></html>`
+    );
+  }
+
+  function downloadAnswerKeyHtml() {
+    if (!canAccessAnswerKeys()) return;
+    const html = buildCompleteAnswerKeyHTMLDocument(false);
+    if (!html) return;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Models_of_Care_Case_Discussion_Answer_Key.html';
+    a.click();
+  }
+
+  function printAnswerKeyAsPdf() {
+    if (!canAccessAnswerKeys()) return;
+    const html = buildCompleteAnswerKeyHTMLDocument(true);
+    if (!html) return;
+    const win = window.open('', '_blank');
+    if (!win) {
+      downloadAnswerKeyHtml();
+      return;
+    }
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+
+  function downloadAnswerKeyMarkdown() {
+    if (!canAccessAnswerKeys()) return;
+    const lines = [
+      '# แนวคำตอบอภิปรายกรณีศึกษา (Official Answer Key): รูปแบบการจัดบริการสุขภาพ (Models of Care)',
+      '- **ผู้นำอภิปราย:** อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์',
+      `- **รหัสห้องอบรม:** ${state.roomCode}`,
+      `- **เวลาที่ดาวน์โหลด:** ${formatThaiUnlockClock(Date.now())}`,
+      ''
+    ];
+    CASES_DATA.forEach((c) => {
+      lines.push(`## ข้อที่ ${c.caseNum}: ${c.coverTitle} (${c.groupBadge})`);
+      lines.push('');
+      c.vignettes.forEach((v) => {
+        lines.push(`### ${v.heading}`);
+        lines.push(v.body);
+        lines.push('');
+      });
+      lines.push(`> **${c.keyTakeawayTitle}**`);
+      lines.push(`> ${c.keyTakeawaySummary}`);
+      lines.push('');
+      lines.push(`### แนวคำตอบ (Answer Key — ข้อที่ ${c.caseNum})`);
+      c.keyRows.forEach((row) => {
+        lines.push(`- **${row[0]}**`);
+        row.slice(1).forEach((bullets, colIdx) => {
+          const colTitle = c.keyHeaders[colIdx + 1] || `คอลัมน์ที่ ${colIdx + 1}`;
+          lines.push(`  - *${colTitle}:*`);
+          (bullets || []).forEach((b) => lines.push(`    - ${b}`));
+        });
+      });
+      lines.push('');
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Models_of_Care_Case_Discussion_Answer_Key.md';
+    a.click();
+  }
+
+  function setTeacherRoomPolicy(nextMode) {
+    if (!isTeacherMode) return;
+    const prevDeckKeys = shouldDeckIncludeKeys();
+    state.policyMode = nextMode;
+    if (nextMode === 'schedule') {
+      state.unlockAtMs = Math.max(DEFAULT_UNLOCK_AT_MS, computeTodayBangkok1600Ms());
+    }
+    state.policyTs = Date.now();
+    saveLocalRoomState();
+    publishPacket(
+      {
+        kind: 'policy',
+        policyMode: state.policyMode,
+        unlockAtMs: state.unlockAtMs
+      },
+      'policy',
+      true
+    );
+    if (shouldDeckIncludeKeys() !== prevDeckKeys) {
+      rebuildDeckPreservingCurrentSlide();
+    }
+    refreshAnswerKeyStatusUI();
+    renderAnswerKeyModalBody();
+  }
+
+  function renderAnswerKeyModalBody() {
+    const bodyEl = document.getElementById('ak-modal-body');
+    if (!bodyEl) return;
+
+    const studentUnlocked = isStudentUnlockedNow();
+    const accessible = canAccessAnswerKeys();
+
+    if (!accessible) {
+      const statusDetail =
+        state.policyMode === 'locked'
+          ? 'อาจารย์ผู้สอนล็อกเฉลยไว้ชั่วคราวระหว่างการอภิปรายกลุ่ม และจะปลดล็อกให้ดูพร้อมดาวน์โหลดหลังจบคาบเรียน'
+          : `ระบบจะปลดล็อกสไลด์เฉลยและเปิดให้ดาวน์โหลดไฟล์ Answer Key ครบทั้ง 4 ข้อโดยอัตโนมัติในเวลา <strong>${esc(formatThaiUnlockClock(state.unlockAtMs))}</strong>`;
+      const countdownHtml =
+        state.policyMode === 'schedule'
+          ? `<div style="margin:0.85rem 0;padding:0.9rem 1rem;border-radius:12px;background:var(--bg-surface-2, #f1f5f9);border:1px solid var(--border-subtle);text-align:center;">` +
+            `<div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">เวลาถอยหลังสู่การปลดล็อกอัตโนมัติ (16:00 น.)</div>` +
+            `<div id="ak-modal-countdown" style="font-family:var(--font-mono);font-size:1.75rem;font-weight:800;color:var(--accent-primary);margin-top:0.2rem;">${esc(formatCountdownHMS(Math.max(0, state.unlockAtMs - Date.now())))}</div>` +
+            `</div>`
+          : '';
+
+      bodyEl.innerHTML =
+        `<div class="prompt-callout" style="margin-top:0;">` +
+        `<strong>🔒 แนวคำตอบ (Answer Key) จะเปิดให้นักเรียนหลังเวลา 16:00 น.</strong><br/>` +
+        `<span style="font-size:0.88rem;">${statusDetail} (เมื่อถึงเวลา 16:00 น. หน้านี้จะปลดล็อกปุ่มดาวน์โหลดและสไลด์เฉลยอัตโนมัติทันทีโดยไม่ต้องรีเฟรช)</span>` +
+        `</div>` +
+        countdownHtml +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-top:0.85rem;">` +
+        `<button type="button" class="ppt-rpill" id="ak-export-student-work-btn">⬇ ส่งออกเฉพาะคำตอบกลุ่มที่พิมพ์ไว้ (.md)</button>` +
+        `<button type="button" class="ppt-rpill" data-close-modal-inner>ปิดหน้าต่าง</button>` +
+        `</div>`;
+
+      const studentWorkBtn = document.getElementById('ak-export-student-work-btn');
+      if (studentWorkBtn) studentWorkBtn.addEventListener('click', exportAllAnswersMarkdown);
+      bodyEl.querySelectorAll('[data-close-modal-inner]').forEach((b) => {
+        b.addEventListener('click', () => answerKeyModal && answerKeyModal.classList.remove('open'));
+      });
+      return;
+    }
+
+    const teacherPolicySection = isTeacherMode
+      ? `<div style="margin-top:1.05rem;padding-top:0.95rem;border-top:1px solid var(--border-subtle);">` +
+        `<div style="font-weight:700;font-size:0.9rem;margin-bottom:0.35rem;color:var(--text-primary);">⚙️ ควบคุมการปลดล็อกเฉลยฝั่งนักเรียน (ห้อง ${esc(state.roomCode)} — ซิงค์สดผ่าน MQTT)</div>` +
+        `<div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.65rem;">สถานะฝั่งนักเรียนปัจจุบัน: ` +
+        (studentUnlocked
+          ? `<strong style="color:#0f766e;">🔓 ปลดล็อกแล้ว (นักเรียนดูและดาวน์โหลด Answer Key ได้)</strong>`
+          : `<strong style="color:#b45309;">🔒 ล็อกอยู่ (${state.policyMode === 'schedule' ? 'ปลดล็อกอัตโนมัติ ' + esc(formatThaiUnlockClock(state.unlockAtMs)) : 'ล็อกด้วยคำสั่งอาจารย์'})</strong>`) +
+        `</div>` +
+        `<div style="display:flex;gap:0.45rem;flex-wrap:wrap;">` +
+        `<button type="button" class="ppt-rpill ${state.policyMode === 'schedule' ? 'is-blue' : ''}" data-set-policy="schedule">⏱ ตั้งปลดล็อกอัตโนมัติ 16:00 น. (มาตรฐาน)</button>` +
+        `<button type="button" class="ppt-rpill ${state.policyMode === 'unlocked' ? 'is-primary' : ''}" data-set-policy="unlocked">🔓 ปลดล็อกให้นักเรียนทันที</button>` +
+        `<button type="button" class="ppt-rpill ${state.policyMode === 'locked' ? 'is-primary' : ''}" data-set-policy="locked">🔒 ล็อกเฉลยฝั่งนักเรียนไว้ก่อน</button>` +
+        `</div>` +
+        `</div>`
+      : '';
+
+    bodyEl.innerHTML =
+      `<div class="prompt-callout takeaway" style="margin-top:0;margin-bottom:0.9rem;">` +
+      `<strong>${isTeacherMode ? '🔑 โหมดอาจารย์ผู้สอน: เข้าถึงและดาวน์โหลด Answer Key ได้ตลอดเวลา' : '🔓 ปลดล็อก Answer Key เรียบร้อยแล้ว!'}</strong><br/>` +
+      `<span style="font-size:0.86rem;">ชุดเอกสารเฉลยครอบคลุมสถานการณ์ แผนภาพ Key Takeaway และตารางแนวคำตอบครบทั้ง 4 ข้อ (Acute vs Chronic · LTC vs Palliative · Expanded CCM · 3.5-Yr SCI Patient Journey)</span>` +
+      `</div>` +
+      `<div style="display:grid;gap:0.55rem;margin-bottom:0.9rem;">` +
+      `<button type="button" class="ppt-rpill is-primary" id="ak-dl-html-btn" style="justify-content:center;padding:0.62rem 1rem;font-size:0.9rem;">⬇ ดาวน์โหลด Answer Key ฉบับสมบูรณ์ (.html เปิดอ่านได้ทุกอุปกรณ์)</button>` +
+      `<button type="button" class="ppt-rpill is-blue" id="ak-print-pdf-btn" style="justify-content:center;padding:0.58rem 1rem;font-size:0.88rem;">🖨 พิมพ์ / บันทึก Answer Key เป็นไฟล์ PDF ขนาด A4</button>` +
+      `<button type="button" class="ppt-rpill" id="ak-dl-md-btn" style="justify-content:center;padding:0.52rem 1rem;font-size:0.85rem;">⬇ ดาวน์โหลด Answer Key เป็นไฟล์ Markdown (.md)</button>` +
+      `</div>` +
+      `<div style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);margin-bottom:0.4rem;">เปิดดูสไลด์เฉลยรายข้อบนเวที:</div>` +
+      `<div style="display:flex;gap:0.4rem;flex-wrap:wrap;">` +
+      `<button type="button" class="ppt-rpill" data-modal-jump-key="1">🔑 ดูสไลด์เฉลยข้อ 1</button>` +
+      `<button type="button" class="ppt-rpill" data-modal-jump-key="2">🔑 ดูสไลด์เฉลยข้อ 2</button>` +
+      `<button type="button" class="ppt-rpill" data-modal-jump-key="3">🔑 ดูสไลด์เฉลยข้อ 3</button>` +
+      `<button type="button" class="ppt-rpill" data-modal-jump-key="4">🔑 ดูสไลด์เฉลยข้อ 4</button>` +
+      `</div>` +
+      teacherPolicySection;
+
+    const dlHtmlBtn = document.getElementById('ak-dl-html-btn');
+    const printPdfBtn = document.getElementById('ak-print-pdf-btn');
+    const dlMdBtn = document.getElementById('ak-dl-md-btn');
+    if (dlHtmlBtn) dlHtmlBtn.addEventListener('click', downloadAnswerKeyHtml);
+    if (printPdfBtn) printPdfBtn.addEventListener('click', printAnswerKeyAsPdf);
+    if (dlMdBtn) dlMdBtn.addEventListener('click', downloadAnswerKeyMarkdown);
+
+    bodyEl.querySelectorAll('[data-modal-jump-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cNum = Number(btn.getAttribute('data-modal-jump-key'));
+        if (answerKeyModal) answerKeyModal.classList.remove('open');
+        jumpToCaseSlide(cNum, 'key');
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-set-policy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTeacherRoomPolicy(btn.getAttribute('data-set-policy'));
+      });
+    });
+  }
+
+  function openAnswerKeyModal() {
+    if (!answerKeyModal) return;
+    renderAnswerKeyModalBody();
+    answerKeyModal.classList.add('open');
+  }
 
   function openCheckinModal(prefillGroup) {
     if (!checkinModal) return;
@@ -1885,7 +2410,7 @@
   }
 
   /* ==========================================================================
-     7. TIMER & TOOLBAR BINDINGS
+     7. TIMER, LIVE 16:00 UNLOCK WATCHER & TOOLBAR BINDINGS
      ========================================================================== */
   let timerHandle = null;
   const timerPlayBtn = document.getElementById('ppt-timer-play');
@@ -1967,19 +2492,35 @@
     btn.addEventListener('click', () => goToSlide(0));
   });
 
+  document.querySelectorAll('[data-open-answer-key-modal]').forEach((btn) => {
+    btn.addEventListener('click', openAnswerKeyModal);
+  });
+
+  const copyStudentLinkBtn = document.getElementById('ppt-copy-student-link');
+  if (copyStudentLinkBtn) {
+    copyStudentLinkBtn.addEventListener('click', () => {
+      const studentUrl = getJoinUrl().replace(/\?join=1&room=.*$/, '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(studentUrl).then(() => {
+          const orig = copyStudentLinkBtn.textContent;
+          copyStudentLinkBtn.textContent = '✓ คัดลอกลิงก์นักเรียนแล้ว';
+          setTimeout(() => { copyStudentLinkBtn.textContent = orig; }, 1800);
+        }).catch(() => {});
+      }
+    });
+  }
+
   const startFirstBtn = document.getElementById('ppt-stb-start-first');
   if (startFirstBtn) startFirstBtn.addEventListener('click', () => jumpToCaseSlide(1, 'cover'));
 
   const overviewRibbonBtn = document.getElementById('ppt-ribbon-overview');
   if (overviewRibbonBtn) overviewRibbonBtn.addEventListener('click', () => goToSlide(slides.length - 1));
 
-  if (keyModeBtn) {
+  // Teacher-only projector toggle (button exists ONLY on teacher-case-discussion.html)
+  if (keyModeBtn && isTeacherMode) {
     keyModeBtn.addEventListener('click', () => {
-      const curId = slides[state.slideIdx] ? slides[state.slideIdx].id : 'lobby';
-      state.showAnswerKeys = !state.showAnswerKeys;
-      slides = buildSlideDeck(state.showAnswerKeys);
-      const nextIdx = slides.findIndex((s) => s.id === curId);
-      goToSlide(nextIdx >= 0 ? nextIdx : Math.min(state.slideIdx, slides.length - 1));
+      state.teacherShowKeySlides = !state.teacherShowKeySlides;
+      rebuildDeckPreservingCurrentSlide();
     });
   }
 
@@ -2099,7 +2640,7 @@
   function resolveInitialHash() {
     const h = (window.location.hash || '').replace(/^#/, '').trim();
     if (!h) return 0;
-    slides = buildSlideDeck(state.showAnswerKeys);
+    slides = buildSlideDeck(shouldDeckIncludeKeys());
     const exact = slides.findIndex((s) => s.id === h);
     if (exact >= 0) return exact;
     const m = h.match(/^case([1-4])$/i);
@@ -2118,8 +2659,23 @@
 
   loadLocalRoomState();
   updateTimerDOM();
+  let lastStudentUnlockState = isStudentUnlockedNow();
   goToSlide(resolveInitialHash(), false);
+  refreshAnswerKeyStatusUI();
   connectMqtt();
+
+  // Live 1-second watcher: automatically unlocks Answer Key slides & downloads at 16:00 Thailand time
+  setInterval(() => {
+    const nowUnlocked = isStudentUnlockedNow();
+    if (nowUnlocked !== lastStudentUnlockState) {
+      lastStudentUnlockState = nowUnlocked;
+      rebuildDeckPreservingCurrentSlide();
+      if (answerKeyModal && answerKeyModal.classList.contains('open')) {
+        renderAnswerKeyModalBody();
+      }
+    }
+    refreshAnswerKeyStatusUI();
+  }, 1000);
 
   if (isJoinUrl) {
     setTimeout(() => openCheckinModal(), 200);
