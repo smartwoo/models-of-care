@@ -63,7 +63,7 @@
           <span class="ppt-app-badge" aria-hidden="true">P</span>
           <span class="ppt-autosave-pill" style="background:rgba(254,243,199,0.22);border-color:rgba(253,230,138,0.55);color:#fef3c7;">🔑 INSTRUCTOR MODE</span>
           <button type="button" class="ppt-qat-btn" data-ppt-fullscreen title="ขยายเต็มจอ (Full Screen)">▶ นำเสนอ</button>
-          <button type="button" class="ppt-qat-btn" id="ppt-qat-export" title="ส่งออกคำตอบทั้ง 4 กลุ่มเป็น Markdown">⬇ ส่งออกคำตอบ</button>
+          <button type="button" class="ppt-qat-btn" id="ppt-qat-export" title="ส่งออกคำตอบทั้ง 4 กลุ่มเป็น PDF">⬇ ส่งออกคำตอบ (.pdf)</button>
           <button type="button" class="ppt-qat-btn" id="ppt-qat-autofit" title="รีเซ็ตขนาดตัวอักษรและซูม">↺ พอดีจอ</button>
         </div>
 
@@ -106,10 +106,10 @@
         </div>
       </div>
 
-      <!-- 2B. Instructor 1-Click Live Group Board & Answer Key Quick-Jump Strip -->
-      <div class="teacher-quicknav-bar" id="teacher-quicknav-bar" aria-label="แถบนำทางด่วนสำหรับอาจารย์ดูและพิมพ์คำตอบสดทุกกลุ่ม">
+      <!-- 2B. Instructor 1-Click Live Group Board & Answer Key Quick-Jump Strip (Read-Only Group Feed) -->
+      <div class="teacher-quicknav-bar" id="teacher-quicknav-bar" aria-label="แถบนำทางด่วนสำหรับอาจารย์ดูการพิมพ์คำตอบสดทุกกลุ่มแบบอ่านอย่างเดียว">
         <div class="teacher-quicknav-group">
-          <span style="font-weight:700;color:var(--text-secondary);">⚡ นำทางด่วนอาจารย์ (ดู &amp; พิมพ์สดทุกกลุ่ม):</span>
+          <span style="font-weight:700;color:var(--text-secondary);">📡 ดูการพิมพ์สดทุกกลุ่ม (อ่านอย่างเดียว):</span>
           <button type="button" class="teacher-qbtn" data-open-lobby id="tq-lobby">👥 Lobby</button>
           <button type="button" class="teacher-qbtn" data-tq-ws="1" id="tq-ws-1">💬 สด ข้อ 1 (ก.1–2)</button>
           <button type="button" class="teacher-qbtn is-key" data-tq-key="1" id="tq-key-1">🔑 เฉลย 1</button>
@@ -197,7 +197,7 @@
 
         <div class="ppt-sb-right">
           <button type="button" class="ppt-sb-btn" data-open-answer-key-modal>🔑 เฉลย &amp; ปลดล็อก</button>
-          <button type="button" class="ppt-sb-btn" id="ppt-sb-export">⬇ ส่งออก .md</button>
+          <button type="button" class="ppt-sb-btn" id="ppt-sb-export">⬇ ส่งออก .pdf</button>
           <button type="button" class="ppt-sb-btn" id="ppt-sb-notes">📝 บันทึกผู้สอน</button>
           <button type="button" class="ppt-sb-btn" id="ppt-sb-split">◫ สลับมุมมองคู่ขนาน</button>
           <button type="button" class="ppt-sb-btn" id="ppt-sb-sorter">⊞ ตัวเรียงสไลด์</button>

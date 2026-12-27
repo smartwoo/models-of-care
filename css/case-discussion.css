@@ -1189,6 +1189,71 @@ body.theme-cinema .ws-gpill.is-active {
   min-height: 44px;
 }
 
+/* Teacher Mode Read-Only Live Answer Monitor Box */
+.ws-live-readonly-box {
+  width: 100%;
+  min-height: 62px;
+  padding: 0.52rem 0.68rem;
+  border-radius: 8px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-card-bg);
+  color: var(--text-primary);
+  font-family: var(--font-reading);
+  font-size: 0.95em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  cursor: default;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.ws-live-readonly-box.is-compact {
+  min-height: 44px;
+}
+
+.ws-live-readonly-box.is-empty {
+  background: var(--ppt-subtle-bg);
+  border-style: dashed;
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.88em;
+}
+
+.ws-live-readonly-box.is-live-updating {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+.live-typing-pill {
+  display: none;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.08rem 0.44rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #047857;
+  font-family: var(--font-body);
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+body.theme-cinema .live-typing-pill {
+  color: #6ee7b7;
+}
+
+.live-typing-pill.is-visible {
+  display: inline-flex;
+}
+
+.teacher-readonly-lock-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 /* Case Step Sub-Navigation Breadcrumb Bar (Cover · Scenario · Live Board · Answer Key) */
 .case-step-navbar {
   display: flex;
