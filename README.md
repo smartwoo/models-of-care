@@ -52,14 +52,10 @@ models-of-care/
 ├── css/
 │   ├── styles.css                          # ระบบออกแบบหลัก โทนสว่าง/มืด และ Apple tvOS Switcher
 │   └── case-discussion.css                 # สไตล์เวที PowerPoint Live Classroom Case Discussion
-├── js/
-│   ├── tvos-nav.js                         # ตัวควบคุมเม็ดยาสไลด์ Apple tvOS, โหมดสี และซูมแผนภาพ
-│   ├── presentation.js                     # ตัวควบคุมสไลด์ 36 หน้า บันทึกผู้สอน และคีย์ลัด
-│   ├── exercises.js                        # ระบบ QR Code, MQTT Sync 4 กลุ่ม และโจทย์ 4 ข้อพร้อมเฉลย
-│   ├── handout.js                          # สารบัญ ScrollSpy และปุ่มเปิด–ปิดแนวคำตอบทบทวนตนเอง
-│   └── vendor/mqtt.min.js                  # ไลบรารี MQTT WebSocket สำหรับซิงค์ห้องเรียนสดบน GitHub Pages
-├── docs/
-│   └── teaching-handout-models-of-care.md  # ต้นฉบับเอกสารประกอบคำสอน Markdown จบในตัวเอง
-└── exercises/
-    └── policy-workshop-exercises.md        # ต้นฉบับใบงานและแนวคำตอบ Case Discussion ทั้ง 4 ข้อ
+└── js/
+    ├── tvos-nav.js                         # ตัวควบคุมเม็ดยาสไลด์ Apple tvOS, โหมดสี และซูมแผนภาพ
+    ├── presentation.js                     # ตัวควบคุมสไลด์ 36 หน้า บันทึกผู้สอน และคีย์ลัด
+    ├── exercises.js                        # ระบบ QR Code, MQTT Sync 4 กลุ่ม และโจทย์ 4 ข้อพร้อมเฉลย (.pdf)
+    ├── handout.js                          # สารบัญ ScrollSpy และปุ่มเปิด–ปิดแนวคำตอบทบทวนตนเอง
+    └── vendor/mqtt.min.js                  # ไลบรารี MQTT WebSocket สำหรับซิงค์ห้องเรียนสดบน GitHub Pages
 ```
