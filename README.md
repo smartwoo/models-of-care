@@ -3,7 +3,7 @@
 ชุดสื่อการสอนอิสระสำหรับผู้บริหารระบบสุขภาพ ผู้กำหนดนโยบาย และผู้ปฏิบัติงานด้านระบบหลักประกันสุขภาพถ้วนหน้า (Universal Health Coverage) เรียบเรียงโดย **อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์** (หน่วยวิจัยนโยบายและระบบสุขภาพ คณะแพทยศาสตร์โรงพยาบาลรามาธิบดี มหาวิทยาลัยมหิดล)
 
 - **เว็บไซต์สื่อการสอน (GitHub Pages):** https://smartwoo.github.io/models-of-care/
-- **Slide บรรยายเชิงโต้ตอบ (32 สไลด์ · 4 องก์):** https://smartwoo.github.io/models-of-care/presentation.html
+- **Slide บรรยายเชิงโต้ตอบ (33 สไลด์ · 4 องก์):** https://smartwoo.github.io/models-of-care/presentation.html
 - **ห้องอภิปรายสด Case Discussion (4 กลุ่มย่อย):** https://smartwoo.github.io/models-of-care/exercises.html
 - **เอกสารประกอบคำสอนฉบับสมบูรณ์:** https://smartwoo.github.io/models-of-care/handout.html
 
@@ -42,7 +42,7 @@
 ```text
 models-of-care/
 ├── index.html                              # หน้าหลักชุดสื่อการสอนและแผนผัง 4 องก์
-├── presentation.html                       # ชุดสไลด์บรรยายเชิงโต้ตอบ 32 หน้า (Act I–IV)
+├── presentation.html                       # ชุดสไลด์บรรยายเชิงโต้ตอบ 33 หน้า (Act I–IV)
 ├── exercises.html                          # ห้องอภิปรายสด Case Discussion 4 กลุ่ม (PowerPoint Live UI)
 ├── handout.html                            # เอกสารประกอบคำสอนฉบับเว็บพร้อมแถบสลับโหมด Apple tvOS
 ├── assets/
@@ -54,7 +54,7 @@ models-of-care/
 │   └── case-discussion.css                 # สไตล์เวที PowerPoint Live Classroom Case Discussion
 ├── js/
 │   ├── tvos-nav.js                         # ตัวควบคุมเม็ดยาสไลด์ Apple tvOS, โหมดสี และซูมแผนภาพ
-│   ├── presentation.js                     # ตัวควบคุมสไลด์ 32 หน้า บันทึกผู้สอน และคีย์ลัด
+│   ├── presentation.js                     # ตัวควบคุมสไลด์ 33 หน้า บันทึกผู้สอน และคีย์ลัด
 │   ├── exercises.js                        # ระบบ QR Code, MQTT Sync 4 กลุ่ม และโจทย์ 4 ข้อพร้อมเฉลย
 │   ├── handout.js                          # สารบัญ ScrollSpy และปุ่มเปิด–ปิดแนวคำตอบทบทวนตนเอง
 │   └── vendor/mqtt.min.js                  # ไลบรารี MQTT WebSocket สำหรับซิงค์ห้องเรียนสดบน GitHub Pages
