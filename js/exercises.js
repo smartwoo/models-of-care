@@ -397,37 +397,37 @@
         'เฉลยสถานการณ์ที่ 1.1 (ชายอายุ 25 ปี · Acute Care)',
         'เฉลยสถานการณ์ที่ 1.2 (หญิงอายุ 35 ปี · Chronic Care)'
       ],
-      keyColWidths: ['20%', '40%', '40%'],
+      keyColWidths: ['17%', '41.5%', '41.5%'],
       keyRows: [
         [
           '1. WHAT: รูปแบบการดูแลหลัก (Model of Care)',
-          ['[E1] [E3] [E4] [[Acute Care (การดูแลระยะเฉียบพลัน)]]'],
-          ['[E5] [E6] [E7] [[Chronic Care (การดูแลระยะเรื้อรัง)]] หรือ Ambulatory Care (การดูแลผู้ป่วยนอก) ควบคู่ [[การฟื้นฟูสมรรถภาพทางสังคมและอาชีพ (Psychosocial & Vocational Rehabilitation)]]']
+          ['[E1] [E3] [E4] [[E1:Acute Care (การดูแลระยะเฉียบพลัน)]]'],
+          ['[E5] [E6] [E7] [[E5:Chronic Care (การดูแลระยะเรื้อรัง)]] หรือ Ambulatory Care (การดูแลผู้ป่วยนอก) ควบคู่ [[E7:การฟื้นฟูสมรรถภาพทางสังคมและอาชีพ (Psychosocial & Vocational Rehabilitation)]]']
         ],
         [
           '2. WHY: เหตุผลจากสภาวะผู้ป่วย (Patient Conditions)',
           [
-            '[E1] ผู้ป่วยมีภาวะเจ็บป่วยรุนแรงจากการกำเริบเฉียบพลัน ([[Acute exacerbation]]) หลงผิดหวาดระแวงรุนแรง ปฏิเสธน้ำและอาหาร นอนไม่หลับ 3–4 วัน จนอ่อนเพลียซูบผอม',
-            '[E2] [E3] เกิดภาวะละเลยการดูแลตนเองอย่างรุนแรง ([[Severe self-neglect]]) ร่างกายทรุดโทรม [[เกินขีดความสามารถในการดูแลที่บ้าน]] ต้องดูแลใกล้ชิด 24 ชม. ให้พ้นระยะวิกฤตของรอบความเจ็บป่วย (Episode of care)'
+            '[E1] ผู้ป่วยมีภาวะเจ็บป่วยรุนแรงจากการกำเริบเฉียบพลัน ([[E1:Acute exacerbation]]) หลงผิดหวาดระแวงรุนแรง ปฏิเสธน้ำและอาหาร นอนไม่หลับ 3–4 วัน จนอ่อนเพลียซูบผอม',
+            '[E2] [E3] เกิดภาวะละเลยการดูแลตนเองอย่างรุนแรง ([[E3:Severe self-neglect]]) ร่างกายทรุดโทรม [[E2:เกินขีดความสามารถในการดูแลที่บ้าน]] ต้องดูแลใกล้ชิด 24 ชม. ให้พ้นระยะวิกฤตของรอบความเจ็บป่วย (Episode of care)'
           ],
           [
-            '[E5] ผู้ป่วยมีภาวะเจ็บป่วยเรื้อรังยาวนานกว่า 10 ปี ([[Long-term condition]]) แต่ปัจจุบันอาการสงบคงที่ ([[Stable / Walking well]]) รับประทานยาสม่ำเสมอ อาศัยในชุมชนได้',
-            '[E6] [E7] ต้องการการดูแลต่อเนื่องระยะยาว ([[Lifelong trajectory]]) เพื่อป้องกันการกลับเป็นซ้ำ ควบคู่การเสริมทักษะทางสังคมและความมั่นใจเพื่อกลับไปประกอบอาชีพ'
+            '[E5] ผู้ป่วยมีภาวะเจ็บป่วยเรื้อรังยาวนานกว่า 10 ปี ([[E5:Long-term condition]]) แต่ปัจจุบันอาการสงบคงที่ ([[E5:Stable / Walking well]]) รับประทานยาสม่ำเสมอ อาศัยในชุมชนได้',
+            '[E6] [E7] ต้องการการดูแลต่อเนื่องระยะยาว ([[E6:Lifelong trajectory]]) เพื่อป้องกันการกลับเป็นซ้ำ ควบคู่ [[E7:การเสริมทักษะทางสังคมและความมั่นใจเพื่อกลับไปประกอบอาชีพ]]'
           ]
         ],
         [
           '3. HOW: แนวทางการจัดการดูแล (Care Management – 6W)',
           [
-            '[E3] Guiding Principle: [[มุ่งทำให้พ้นขีดอันตรายและทำให้อาการเฉียบพลันสงบคงที่ (Stabilization & Resolution of acute episode)]]',
-            '[E4] Interventions (What): เฝ้าระวังใกล้ชิด 24 ชม. ปรับยาจิตเวชจำเพาะ (Definitive Rx) และฟื้นฟูภาวะขาดน้ำ/โภชนาการ',
-            '[E4] Settings (Where): [[หอผู้ป่วยในของโรงพยาบาล (Inpatient ward)]] ที่มีความพร้อมดูแลปลอดภัยตลอด 24 ชั่วโมง',
-            '[E4] Providers/Interaction (Who/With what): จิตแพทย์/แพทย์เจ้าของไข้และทีมพยาบาลผู้ป่วยใน ให้การดูแลแบบ [[กำกับติดตามใกล้ชิด (Close monitoring / Directive care)]]'
+            '[E3] Guiding Principle: [[E3:มุ่งทำให้พ้นขีดอันตรายและทำให้อาการเฉียบพลันสงบคงที่ (Stabilization & Resolution of acute episode)]]',
+            '[E4] Interventions (What): [[E4:เฝ้าระวังใกล้ชิด 24 ชม. ปรับยาจิตเวชจำเพาะ (Definitive Rx) และฟื้นฟูภาวะขาดน้ำ/โภชนาการ]]',
+            '[E4] Settings (Where): [[E4:หอผู้ป่วยในของโรงพยาบาล (Inpatient ward)]] ที่มีความพร้อมดูแลปลอดภัยตลอด 24 ชั่วโมง',
+            '[E4] Providers/Interaction (Who/With what): จิตแพทย์/แพทย์เจ้าของไข้และทีมพยาบาลผู้ป่วยใน ให้การดูแลแบบ [[E4:กำกับติดตามใกล้ชิด (Close monitoring / Directive care)]]'
           ],
           [
-            '[E7] Guiding Principle: [[มุ่งเสริมสร้างพลังอำนาจให้จัดการตนเองได้ (Empowerment & Self-management)]] ป้องกันอาการกำเริบซ้ำ และฟื้นฟูการมีส่วนร่วมทางสังคม',
-            '[E6] [E7] Interventions (What): ติดตามอาการและยาต่อเนื่อง สนับสนุนการจัดการตนเอง (Self-management support) และฟื้นฟูทักษะสังคมและอาชีพ',
-            '[E5] [E7] Settings (Where): [[คลินิกผู้ป่วยนอก (OPD), หน่วยบริการปฐมภูมิ (PCU/รพ.สต.), บ้าน และสภาพแวดล้อมจริงในชุมชน]]',
-            '[E5] [E7] Providers/Interaction (Who/With what): ทีมสหวิชาชีพทำงานแบบ [[หุ้นส่วน (Partnership) ร่วมกับผู้ป่วยที่ตื่นรู้ (Activated patient)]] และครอบครัว'
+            '[E7] Guiding Principle: [[E7:มุ่งเสริมสร้างพลังอำนาจให้จัดการตนเองได้ (Empowerment & Self-management)]] ป้องกันอาการกำเริบซ้ำ และฟื้นฟูการมีส่วนร่วมทางสังคม',
+            '[E6] [E7] Interventions (What): [[E6:ติดตามอาการและยาต่อเนื่อง]] สนับสนุนการจัดการตนเอง (Self-management support) และ [[E7:ฟื้นฟูทักษะสังคมและอาชีพ]]',
+            '[E5] [E7] Settings (Where): [[E5:คลินิกผู้ป่วยนอก (OPD), หน่วยบริการปฐมภูมิ (PCU/รพ.สต.), บ้าน]] และ [[E7:สภาพแวดล้อมจริงในชุมชน]]',
+            '[E5] [E7] Providers/Interaction (Who/With what): ทีมสหวิชาชีพทำงานแบบ [[E7:หุ้นส่วน (Partnership) ร่วมกับผู้ป่วยที่ตื่นรู้ (Activated patient)]] และ [[E5:ครอบครัว]]'
           ]
         ]
       ]
@@ -512,57 +512,57 @@
         'เฉลยกรณีผู้ป่วยรายที่ 1 (Long-Term Care)',
         'เฉลยกรณีผู้ป่วยรายที่ 2 (Palliative Care)'
       ],
-      keyColWidths: ['24%', '38%', '38%'],
+      keyColWidths: ['18%', '41%', '41%'],
       keyRows: [
         [
           '1. รูปแบบการดูแล (Care Model)',
           [
-            '[E1] [[Long-term Care (การดูแลระยะยาว)]]',
-            '[E1] เหตุผล: ผู้ป่วยมี [[ภาวะพึ่งพิงและข้อจำกัดในการดูแลตนเอง]] จากภาวะเรื้อรัง (สมองเสื่อมและประวัติสะโพกหักต้องใช้รถเข็น) แต่ไม่ได้อยู่ในภาวะใกล้เสียชีวิต จึงเน้นการดูแลต่อเนื่องระยะยาวมากกว่าการรักษาโรคให้หายขาด'
+            '[E1] [[E1:Long-term Care (การดูแลระยะยาว)]]',
+            '[E1] เหตุผล: ผู้ป่วยมี [[E1:ภาวะพึ่งพิงและข้อจำกัดในการดูแลตนเอง]] จากภาวะเรื้อรัง (สมองเสื่อมและประวัติสะโพกหักต้องใช้รถเข็น) แต่ไม่ได้อยู่ในภาวะใกล้เสียชีวิต จึงเน้นการดูแลต่อเนื่องระยะยาวมากกว่าการรักษาโรคให้หายขาด'
           ],
           [
-            '[E5] [[Palliative Care (การดูแลแบบประคับประคอง)]]',
-            '[E5] [E6] เหตุผล: ผู้ป่วยเผชิญ [[ภาวะโรคที่คุกคามชีวิต (มะเร็งปอดระยะลุกลาม)]] ซึ่งการดูแลมุ่งเน้นคุณภาพชีวิตและบรรเทาอาการรบกวนควบคู่ไปกับการรักษาหลัก'
+            '[E5] [[E5:Palliative Care (การดูแลแบบประคับประคอง)]]',
+            '[E5] [E6] เหตุผล: ผู้ป่วยเผชิญ [[E5:ภาวะโรคที่คุกคามชีวิต (มะเร็งปอดระยะลุกลาม)]] ซึ่งการดูแล [[E6:มุ่งเน้นคุณภาพชีวิตและบรรเทาอาการรบกวน]] ควบคู่ไปกับการรักษาหลัก'
           ]
         ],
         [
           '2. เป้าหมายและการบูรณาการบริการ (Goal & Integration)',
           [
-            '[E3] เป้าหมาย: [[การรักษาความสามารถในการใช้ชีวิตและการทำกิจวัตรประจำวัน (Functional Capacity / ADL)]]',
-            '[E3] [E4] การบูรณาการ: [[บูรณาการบริการด้านสุขภาพ]] (กายภาพบำบัด โภชนาการ) เข้ากับ [[บริการทางสังคม]] (การช่วยเหลือ ADL อาสาสมัครชมรมผู้สูงอายุคลายเหงา)'
+            '[E3] เป้าหมาย: [[E3:การรักษาความสามารถในการใช้ชีวิตและการทำกิจวัตรประจำวัน (Functional Capacity / ADL)]]',
+            '[E3] [E4] การบูรณาการ: [[E3:บูรณาการบริการด้านสุขภาพ]] (กายภาพบำบัด โภชนาการ) เข้ากับ [[E4:บริการทางสังคม]] (การช่วยเหลือ ADL อาสาสมัครชมรมผู้สูงอายุคลายเหงา)'
           ],
           [
-            '[E6] เป้าหมาย: [[การจัดการอาการรบกวนเพื่อคุณภาพชีวิตที่ดีที่สุด (Symptom Management & Quality of Life)]]',
-            '[E5] [E6] การบูรณาการ: [[บูรณาการการดูแลประคับประคอง]] (จัดการอาการปวดและหอบเหนื่อย) เข้ากับ [[การรักษาจำเพาะต่อโรค (เคมีบำบัด)]]'
+            '[E6] เป้าหมาย: [[E6:การจัดการอาการรบกวนเพื่อคุณภาพชีวิตที่ดีที่สุด (Symptom Management & Quality of Life)]]',
+            '[E5] [E6] การบูรณาการ: [[E6:บูรณาการการดูแลประคับประคอง]] (จัดการอาการปวดและหอบเหนื่อย) เข้ากับ [[E5:การรักษาจำเพาะต่อโรค (เคมีบำบัด)]]'
           ]
         ],
         [
           '3. กระบวนการวางแผนและตัดสินใจ (Planning & Decision-Making)',
           [
-            '[E1] [E2] [E3] วางแผนโดยทีมสหวิชาชีพร่วมกับ [[ผู้ดูแลหลัก (Caregiver / ลูกสาวและครอบครัว)]] เนื่องจากผู้ป่วยมีภาวะสมองเสื่อมอาจมีข้อจำกัดในการตัดสินใจด้วยตนเอง โดยเน้นการประเมินและคงสภาพ ADL เป็นสำคัญ'
+            '[E1] [E2] [E3] วางแผนโดยทีมสหวิชาชีพร่วมกับ [[E2:ผู้ดูแลหลัก (Caregiver / ลูกสาวและครอบครัว)]] เนื่องจาก [[E1:ผู้ป่วยมีภาวะสมองเสื่อม]] อาจมีข้อจำกัดในการตัดสินใจด้วยตนเอง โดยเน้น [[E3:การประเมินและคงสภาพ ADL]] เป็นสำคัญ'
           ],
           [
-            '[E7] ร่วมตัดสินใจและ [[วางแผนการดูแลล่วงหน้า (Advance Care Planning: ACP)]] โดยมีผู้ป่วยและครอบครัวเป็นศูนย์กลาง เพื่อให้แนวทางการดูแลสอดคล้องกับความต้องการและคุณค่าความปรารถนาของผู้ป่วยเอง'
+            '[E7] ร่วมตัดสินใจและ [[E7:วางแผนการดูแลล่วงหน้า (Advance Care Planning: ACP)]] โดยมีผู้ป่วยและครอบครัวเป็นศูนย์กลาง เพื่อให้แนวทางการดูแลสอดคล้องกับความต้องการและคุณค่าความปรารถนาของผู้ป่วยเอง'
           ]
         ],
         [
           '4. กรอบเวลาและจุดเริ่มต้น (Timeframe & Starting Point)',
           [
-            '[E1] [E3] [[เริ่มต้นเมื่อผู้ป่วยเกิดภาวะพึ่งพิงและสูญเสียความสามารถในการดูแลตนเอง]] และดำเนินไปอย่างต่อเนื่องในระยะยาวที่บ้านและชุมชน'
+            '[E1] [E3] [[E1:เริ่มต้นเมื่อผู้ป่วยเกิดภาวะพึ่งพิงและสูญเสียความสามารถในการดูแลตนเอง]] และ [[E3:ดำเนินไปอย่างต่อเนื่องในระยะยาวที่บ้านและชุมชน]]'
           ],
           [
-            '[E5] [[เริ่มต้นตั้งแต่ระยะแรกของการวินิจฉัยโรคที่คุกคามถึงชีวิต (Early Integrated Palliative Care)]] และดำเนินควบคู่ไปกับการรักษาจำเพาะต่อโรค (เคมีบำบัด)'
+            '[E5] [[E5:เริ่มต้นตั้งแต่ระยะแรกของการวินิจฉัยโรคที่คุกคามถึงชีวิต (Early Integrated Palliative Care)]] และดำเนินควบคู่ไปกับการรักษาจำเพาะต่อโรค (เคมีบำบัด)'
           ]
         ],
         [
           '5. ตัวชี้วัดความสำเร็จ (Evaluation of Success)',
           [
-            '[E3] [E4] ผลลัพธ์เชิงสุขภาพและสังคมของผู้ป่วย: [[ADL คงที่หรือดีขึ้น]] สุขภาวะทางจิตใจดีขึ้น และลดภาวะแทรกซ้อนที่ป้องกันได้',
-            '[E2] การสนับสนุนผู้ดูแล ([[Support for Caregivers]]): ผู้ดูแลหลักได้รับการหนุนเสริมและมีความสามารถดูแลผู้ป่วยได้อย่างยั่งยืน'
+            '[E3] [E4] ผลลัพธ์เชิงสุขภาพและสังคมของผู้ป่วย: [[E3:ADL คงที่หรือดีขึ้น]] [[E4:สุขภาวะทางจิตใจดีขึ้น]] และลดภาวะแทรกซ้อนที่ป้องกันได้',
+            '[E2] การสนับสนุนผู้ดูแล ([[E2:Support for Caregivers]]): ผู้ดูแลหลักได้รับการหนุนเสริมและมีความสามารถดูแลผู้ป่วยได้อย่างยั่งยืน'
           ],
           [
-            '[E6] [[การควบคุมอาการรบกวนได้ดี]] (อาการปวดและหอบเหนื่อยลดลง ใช้ชีวิตประจำวันได้สบายตามคาดหวัง)',
-            '[E7] [[ความสอดคล้องของการดูแลกับความปรารถนาของผู้ป่วย (Shared Decision-Making)]] และความสามารถของครอบครัวในการรับมือกับสถานการณ์และความสูญเสีย'
+            '[E6] [[E6:การควบคุมอาการรบกวนได้ดี]] (อาการปวดและหอบเหนื่อยลดลง ใช้ชีวิตประจำวันได้สบายตามคาดหวัง)',
+            '[E7] [[E7:ความสอดคล้องของการดูแลกับความปรารถนาของผู้ป่วย (Shared Decision-Making)]] และความสามารถของครอบครัวในการรับมือกับสถานการณ์และความสูญเสีย'
           ]
         ]
       ]
@@ -632,35 +632,35 @@
         '(ก) ผลการประเมิน / องค์ประกอบที่เลือกได้',
         '(ข) แนวคำตอบตามนิยาม Expanded CCM และข้อมูลสนับสนุนจากสถานการณ์'
       ],
-      keyColWidths: ['22%', '24%', '54%'],
+      keyColWidths: ['17%', '24%', '59%'],
       keyRows: [
         [
           'ข้อ 3.1 ปฏิสัมพันธ์ระหว่างผู้ป่วยและทีมผู้ให้บริการในคลินิก',
-          ['[E1] [E3] [E4] [[พึงประสงค์ (Desired)]] — เกิด [[ปฏิสัมพันธ์และความสัมพันธ์ที่มีประสิทธิผล (Productive Interactions and Relationships)]]'],
+          ['[E1] [E3] [E4] [[E1:พึงประสงค์ (Desired)]] — เกิด [[E4:ปฏิสัมพันธ์และความสัมพันธ์ที่มีประสิทธิผล (Productive Interactions and Relationships)]]'],
           [
-            '[E1] [E4] ลักษณะปฏิสัมพันธ์สู่ผลลัพธ์: สื่อสารสองทาง ร่วมตัดสินใจ และติดตามปรับแผนต่อเนื่อง จน [[ผู้ป่วย 155 จาก 865 ราย (18%) เข้าสู่ระยะสงบหยุดยาได้]] ค่ายาต่ำสุดในรอบ 10 ปี (ปฏิเสธการแจกใบเมนูทางเดียว 3 นาทีและการจำหน่ายผู้หยุดยาทิ้ง)',
-            '[E4] ฝั่งผู้ป่วย — [[ผู้ป่วยตื่นตัวเชิงรุก (Informed, Activated Patient)]]: รับทราบหลักฐานวิจัยโอกาสหยุดยา ร่วมตั้งเป้าหมาย ฝึกจัดเมนูพื้นบ้าน เจาะน้ำตาลและนับก้าวส่งผลปรับอาหารรายวัน',
-            '[E3] [E4] ฝั่งทีมดูแล — [[ทีมบริการเชิงรุก (Prepared, Proactive Practice Team)]]: ทีมสหวิชาชีพมีแนวทางมาตรฐานและพี่เลี้ยงนิเทศ ซักข้อจำกัดรายบุคคล นัดทบทวนทุก 2–4 สัปดาห์ และตรวจเลือด–ตา–เท้าทุก 12 เดือนแม้หยุดยาแล้ว'
+            '[E1] [E4] ลักษณะปฏิสัมพันธ์สู่ผลลัพธ์: [[E4:สื่อสารสองทาง ร่วมตัดสินใจ และติดตามปรับแผนต่อเนื่อง]] จน [[E1:ผู้ป่วย 155 จาก 865 ราย (18%) เข้าสู่ระยะสงบหยุดยาได้]] ค่ายาต่ำสุดในรอบ 10 ปี (ปฏิเสธการแจกใบเมนูทางเดียว 3 นาทีและการจำหน่ายผู้หยุดยาทิ้ง)',
+            '[E4] ฝั่งผู้ป่วย — [[E4:ผู้ป่วยตื่นตัวเชิงรุก (Informed, Activated Patient)]]: รับทราบหลักฐานวิจัยโอกาสหยุดยา ร่วมตั้งเป้าหมาย ฝึกจัดเมนูพื้นบ้าน เจาะน้ำตาลและนับก้าวส่งผลปรับอาหารรายวัน',
+            '[E3] [E4] ฝั่งทีมดูแล — [[E3:ทีมบริการเชิงรุก (Prepared, Proactive Practice Team)]]: ทีมสหวิชาชีพมีแนวทางมาตรฐานและพี่เลี้ยงนิเทศ [[E4:ซักข้อจำกัดรายบุคคล นัดทบทวนทุก 2–4 สัปดาห์ และตรวจเลือด–ตา–เท้าทุก 12 เดือนแม้หยุดยาแล้ว]]'
           ]
         ],
         [
           'ข้อ 3.2 (ก) ตัวอย่างองค์ประกอบที่พึงประสงค์ (Desired)',
-          ['เลือกตอบ 1 ด้านภายใต้ Health System: (1) [[Health Care Organization]] (2) [[Self-Management / Develop Personal Skills]] (3) [[Delivery System Design]] (มิติคลินิก) หรือ (4) [[Decision Support]]'],
+          ['เลือกตอบ 1 ด้านภายใต้ Health System: (1) [[E2:Health Care Organization]] (2) [[E4:Self-Management / Develop Personal Skills]] (3) [[E4:Delivery System Design]] (มิติคลินิก) หรือ (4) [[E3:Decision Support]]'],
           [
-            '[E2] 1. [[Health Care Organization]]: สสจ. กำหนดเบาหวานระยะสงบเป็นตัวชี้วัดหลัก จัดสรรงบ 1.2 ล้านบาท และเชื่อมกลไกจ่ายตามผลลัพธ์ของ สปสช.',
-            '[E4] 2. [[Self-Management / Develop Personal Skills]]: ร่วมตั้งเป้าหมายรายบุคคล ฝึกจัดสัดส่วนอาหารสลับข้าวกล้อง ฝึกเจาะน้ำตาลปลายนิ้วและบันทึกก้าวเดินปรับพฤติกรรมเองรายวัน',
-            '[E4] 3. [[Delivery System Design (มิติคลินิก)]]: แพทย์ประสานทีมสหวิชาชีพแบ่งบทบาทชัดเจน นัดติดตามทุก 2–4 สัปดาห์ และตรวจตา–เท้ารายปีแม้หยุดยาแล้ว',
-            '[E3] [E4] 4. [[Decision Support]]: ร่วมกับสมาคมวิชาชีพจัดทำแนวทางเวชปฏิบัติและหลักสูตรมาตรฐาน มีพี่เลี้ยงนิเทศทีมปฐมภูมิ 6 เดือน และนำหลักฐานวิจัยมาใช้ตัดสินใจร่วมกับผู้ป่วย'
+            '[E2] 1. [[E2:Health Care Organization]]: สสจ. กำหนดเบาหวานระยะสงบเป็นตัวชี้วัดหลัก จัดสรรงบ 1.2 ล้านบาท และเชื่อมกลไกจ่ายตามผลลัพธ์ของ สปสช.',
+            '[E4] 2. [[E4:Self-Management / Develop Personal Skills]]: ร่วมตั้งเป้าหมายรายบุคคล ฝึกจัดสัดส่วนอาหารสลับข้าวกล้อง ฝึกเจาะน้ำตาลปลายนิ้วและบันทึกก้าวเดินปรับพฤติกรรมเองรายวัน',
+            '[E4] 3. [[E4:Delivery System Design (มิติคลินิก)]]: แพทย์ประสานทีมสหวิชาชีพแบ่งบทบาทชัดเจน นัดติดตามทุก 2–4 สัปดาห์ และตรวจตา–เท้ารายปีแม้หยุดยาแล้ว',
+            '[E3] [E4] 4. [[E3:Decision Support]]: ร่วมกับสมาคมวิชาชีพจัดทำแนวทางเวชปฏิบัติและหลักสูตรมาตรฐาน มีพี่เลี้ยงนิเทศทีมปฐมภูมิ 6 เดือน และ [[E4:นำหลักฐานวิจัยมาใช้ตัดสินใจร่วมกับผู้ป่วย]]'
           ]
         ],
         [
           'ข้อ 3.2 (ข) ตัวอย่างองค์ประกอบที่ไม่พึงประสงค์ (Undesired)',
-          ['เลือกตอบ 1 ด้านที่ยังบกพร่อง: (1) [[Information Systems]] (2) [[Build Healthy Public Policy]] (3) [[Create Supportive Environments]] (4) [[Strengthen Community Action]] หรือ (5) [[Re-orient Health Services]] (มิติประชากร)'],
+          ['เลือกตอบ 1 ด้านที่ยังบกพร่อง: (1) [[E6:Information Systems]] (2) [[E8:Build Healthy Public Policy]] (3) [[E7:Create Supportive Environments]] (4) [[E8:Strengthen Community Action]] หรือ (5) [[E5:Re-orient Health Services]] (มิติประชากร)'],
           [
-            '[E6] 1. [[Information Systems]]: เวชระเบียนแยกบันทึกแต่ละแห่ง เปิดดูได้ทีละ HN เฉพาะเมื่อมารับบริการ [[ขาดทะเบียนติดตามกลุ่มระยะสงบและกลุ่มเสี่ยง]] ทำให้ผู้หยุดยา 28% ขาดนัดตรวจตา–เท้า และ 19% มี HbA1c >7.0% จนเกิดแผลติดเชื้อที่เท้าจึงทราบ',
-            '[E8] 2. [[Build Healthy Public Policy]]: อปท. ยังไม่มีข้อบัญญัติหรือมาตรการอุดหนุนข้าวกล้อง (55 vs 28 บาท/กก.) หรือใช้งบ กปท. หนุนกลุ่มเสี่ยงและแผ่นตรวจน้ำตาล',
-            '[E7] 3. [[Create Supportive Environments]]: ร้านน้ำหวานราคาถูกแพร่หลาย ขาดทางเดิน/ลานออกกำลังกายปลอดภัย ครอบครัวกินข้าวขาวและแกงกะทิหม้อเดียวกัน',
-            '[E5] [E8] 4. [[Strengthen Community Action / Re-orient Health Services]]: ยังไม่มีชมรมผู้ป่วยระยะสงบหรือวิสาหกิจข้าวกล้องชุมชน เจ้าหน้าที่ [[เข้าใจผิดว่าการเขียนใบส่งตัวไป รพ.สต. คือการทำงานชุมชนแล้ว]] และบริการยังไม่คลุมกลุ่ม Pre-DM 19.4% และเด็กอ้วน 16.8%'
+            '[E6] 1. [[E6:Information Systems]]: เวชระเบียนแยกบันทึกแต่ละแห่ง เปิดดูได้ทีละ HN เฉพาะเมื่อมารับบริการ [[E6:ขาดทะเบียนติดตามกลุ่มระยะสงบและกลุ่มเสี่ยง]] ทำให้ผู้หยุดยา 28% ขาดนัดตรวจตา–เท้า และ 19% มี HbA1c >7.0% จนเกิดแผลติดเชื้อที่เท้าจึงทราบ',
+            '[E8] 2. [[E8:Build Healthy Public Policy]]: อปท. ยังไม่มีข้อบัญญัติหรือมาตรการอุดหนุนข้าวกล้อง (55 vs 28 บาท/กก.) หรือใช้งบ กปท. หนุนกลุ่มเสี่ยงและแผ่นตรวจน้ำตาล',
+            '[E7] 3. [[E7:Create Supportive Environments]]: ร้านน้ำหวานราคาถูกแพร่หลาย ขาดทางเดิน/ลานออกกำลังกายปลอดภัย ครอบครัวกินข้าวขาวและแกงกะทิหม้อเดียวกัน',
+            '[E5] [E8] 4. [[E8:Strengthen Community Action]] / [[E5:Re-orient Health Services]]: ยังไม่มีชมรมผู้ป่วยระยะสงบหรือวิสาหกิจข้าวกล้องชุมชน เจ้าหน้าที่ [[E8:เข้าใจผิดว่าการเขียนใบส่งตัวไป รพ.สต. คือการทำงานชุมชนแล้ว]] และ [[E5:บริการยังไม่คลุมกลุ่ม Pre-DM 19.4% และเด็กอ้วน 16.8%]]'
           ]
         ]
       ]
@@ -722,54 +722,54 @@
         'รูปแบบการดูแลที่พลาดโอกาส',
         'เหตุผลสนับสนุนครบ 3 ส่วน: (1) สภาวะ/ความต้องการ · (2) เป้าประสงค์หลัก · (3) ผลต่อเส้นทางชีวิต/คุณภาพชีวิต'
       ],
-      keyColWidths: ['16%', '22%', '62%'],
+      keyColWidths: ['14%', '21%', '65%'],
       keyRows: [
         [
           'ช่วงที่ 1 (0–4 ชม. แรก)',
-          ['[E1] [[1. การดูแลฉุกเฉิน (Emergency care)]]'],
+          ['[E1] [[E1:1. การดูแลฉุกเฉิน (Emergency care)]]'],
           [
-            '[E1] สภาวะ/ความต้องการ: ตกจากที่สูงบาดเจ็บไขสันหลังเฉียบพลัน ความดันตก (82/48) ชีพจรช้า (50) กระดูกสันหลังไม่มั่นคง แต่รถ 1669 ล่าช้า [[ญาติจึงประคองยกขึ้นท้ายรถกระบะในท่างอพับคอและหลังโดยไม่มีอุปกรณ์ดาม]]',
-            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[กู้ชีพจำกัดความเสียหาย ณ จุดเกิดเหตุ ดามตรึงแนวกระดูกสันหลังและลำเลียงปลอดภัยทันเวลา]] ป้องกันการบาดเจ็บไขสันหลังซ้ำซ้อนที่ทำให้อาการชาและอ่อนแรงลุกลามรุนแรงขึ้น'
+            '[E1] สภาวะ/ความต้องการ: ตกจากที่สูงบาดเจ็บไขสันหลังเฉียบพลัน ความดันตก (82/48) ชีพจรช้า (50) กระดูกสันหลังไม่มั่นคง แต่รถ 1669 ล่าช้า [[E1:ญาติจึงประคองยกขึ้นท้ายรถกระบะในท่างอพับคอและหลังโดยไม่มีอุปกรณ์ดาม]]',
+            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[E1:กู้ชีพจำกัดความเสียหาย ณ จุดเกิดเหตุ ดามตรึงแนวกระดูกสันหลังและลำเลียงปลอดภัยทันเวลา]] ป้องกันการบาดเจ็บไขสันหลังซ้ำซ้อนที่ทำให้อาการชาและอ่อนแรงลุกลามรุนแรงขึ้น'
           ]
         ],
         [
           'ช่วงที่ 2–4 (หรือ ช่วงที่ 2, 3 / 3, 4)',
-          ['[E2] [E3] [[2. การดูแลระยะกลาง (Intermediate care)]]'],
+          ['[E2] [E3] [[E2:2. การดูแลระยะกลาง (Intermediate care)]]'],
           [
-            '[E2] สภาวะ/ความต้องการ: หลังผ่าตัดสัญญาณชีพคงที่ >72 ชม. รู้ตัวดี บาดเจ็บ C7–T1 หายใจเองได้ และยังงอศอก กระดกข้อมือ กำมือหลวม ๆ ได้ (BI-ADL = 6) เข้าเกณฑ์ฟื้นฟู แต่แพทย์ด่วนสรุปว่า [[“ไม่คุ้มค่าที่จะส่งเข้าโปรแกรมฟื้นฟูสมรรถภาพ”]] และจำหน่ายกลับบ้านทันที',
-            '[E3] เป้าประสงค์และผลต่อเส้นทางชีวิต: [[ฟื้นฟูสมรรถภาพเข้มข้นตามกรอบเวลาและฝึกทักษะพึ่งตนเอง (reablement)]] ทั้งบริหารปอด/ช่วยไอ และฝึกกำลังแขน–ทรงตัวขึ้นรถเข็น ป้องกันภาวะหายใจล้มเหลวที่ต้องนอน Ward ซ้ำในวันที่ 5 (BI เหลือ 2) และป้องกันกำลังแขนถดถอย'
+            '[E2] สภาวะ/ความต้องการ: หลังผ่าตัดสัญญาณชีพคงที่ >72 ชม. รู้ตัวดี บาดเจ็บ C7–T1 หายใจเองได้ และยังงอศอก กระดกข้อมือ กำมือหลวม ๆ ได้ (BI-ADL = 6) เข้าเกณฑ์ฟื้นฟู แต่แพทย์ด่วนสรุปว่า [[E2:“ไม่คุ้มค่าที่จะส่งเข้าโปรแกรมฟื้นฟูสมรรถภาพ”]] และจำหน่ายกลับบ้านทันที',
+            '[E3] เป้าประสงค์และผลต่อเส้นทางชีวิต: [[E3:ฟื้นฟูสมรรถภาพเข้มข้นตามกรอบเวลาและฝึกทักษะพึ่งตนเอง (reablement)]] ทั้งบริหารปอด/ช่วยไอ และฝึกกำลังแขน–ทรงตัวขึ้นรถเข็น ป้องกันภาวะหายใจล้มเหลวที่ต้องนอน Ward ซ้ำในวันที่ 5 (BI เหลือ 2) และป้องกันกำลังแขนถดถอย'
           ]
         ],
         [
           'ช่วงที่ 5 (หรือ ช่วงที่ 3–6 / 4–6)',
-          ['[E4] [[3. การดูแลโรคเรื้อรัง (Chronic care)]]'],
+          ['[E4] [[E4:3. การดูแลโรคเรื้อรัง (Chronic care)]]'],
           [
-            '[E4] สภาวะ/ความต้องการ: มีภาวะเรื้อรังจากไขสันหลังบาดเจ็บ (คาสายสวนปัสสาวะ กล้ามเนื้อเกร็ง) ร่วมกับเบาหวานและความดันเดิม เดินทางลำบาก [[ขาดการติดตามวางแผนดูแลต่อเนื่องเชิงรุก]] และภรรยาแบกรับความเครียดจัดการโรคซับซ้อนลำพัง',
-            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[วางแผนดูแลต่อเนื่องเชิงรุกโดยทีมสหวิชาชีพ สนับสนุนการจัดการตนเองและดูแลผู้ดูแล]] (สวนปัสสาวะสะอาด คุมน้ำตาล–ความดันใกล้บ้าน) ป้องกันติดเชื้อปัสสาวะซ้ำ 5 ครั้ง/ปี HbA1c 9.6% และไตเสื่อมเรื้อรัง'
+            '[E4] สภาวะ/ความต้องการ: มีภาวะเรื้อรังจากไขสันหลังบาดเจ็บ (คาสายสวนปัสสาวะ กล้ามเนื้อเกร็ง) ร่วมกับเบาหวานและความดันเดิม เดินทางลำบาก [[E4:ขาดการติดตามวางแผนดูแลต่อเนื่องเชิงรุก]] และภรรยาแบกรับความเครียดจัดการโรคซับซ้อนลำพัง',
+            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[E4:วางแผนดูแลต่อเนื่องเชิงรุกโดยทีมสหวิชาชีพ สนับสนุนการจัดการตนเองและดูแลผู้ดูแล]] (สวนปัสสาวะสะอาด คุมน้ำตาล–ความดันใกล้บ้าน) ป้องกันติดเชื้อปัสสาวะซ้ำ 5 ครั้ง/ปี HbA1c 9.6% และไตเสื่อมเรื้อรัง'
           ]
         ],
         [
           'ช่วงที่ 4–6 (หรือ ช่วงที่ 2–6 / 5–6)',
-          ['[E5] [[4. การดูแลระยะยาว (Long-term care)]]'],
+          ['[E5] [[E5:4. การดูแลระยะยาว (Long-term care)]]'],
           [
-            '[E5] สภาวะ/ความต้องการ: มีภาวะพึ่งพิงต่อเนื่องยาวนานที่บ้าน (BI-ADL ลดจาก 6 เหลือ 3→2→1 ติดเตียง) [[ไร้ผู้ช่วยเหลือกิจวัตรและอุปกรณ์ช่วยที่บ้าน]] จนภรรยาต้องลาออกจากงานมาพลิกตัวดูแลลำพัง 24 ชม. นอนคืนละ 3 ชม. (9Q = 19)',
-            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[บูรณาการบริการสุขภาพและสังคมระยะยาวที่บ้าน/ชุมชน]] (ผู้ช่วยเหลือดูแล อุปกรณ์ ปรับบ้าน และระบบพักภาระผู้ดูแล Respite care) เพื่อคงสมรรถนะ ป้องกันข้อติด/แผลกดทับ และลดภาวะหมดไฟของภรรยา'
+            '[E5] สภาวะ/ความต้องการ: มีภาวะพึ่งพิงต่อเนื่องยาวนานที่บ้าน (BI-ADL ลดจาก 6 เหลือ 3→2→1 ติดเตียง) [[E5:ไร้ผู้ช่วยเหลือกิจวัตรและอุปกรณ์ช่วยที่บ้าน]] จนภรรยาต้องลาออกจากงานมาพลิกตัวดูแลลำพัง 24 ชม. นอนคืนละ 3 ชม. (9Q = 19)',
+            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[E5:บูรณาการบริการสุขภาพและสังคมระยะยาวที่บ้าน/ชุมชน]] (ผู้ช่วยเหลือดูแล อุปกรณ์ ปรับบ้าน และระบบพักภาระผู้ดูแล Respite care) เพื่อคงสมรรถนะ ป้องกันข้อติด/แผลกดทับ และลดภาวะหมดไฟของภรรยา'
           ]
         ],
         [
           'ช่วงที่ 6 (หรือ ช่วงที่ 4–7)',
-          ['[E6] [[5. การดูแลแบบประคับประคอง (Palliative care)]]'],
+          ['[E6] [[E6:5. การดูแลแบบประคับประคอง (Palliative care)]]'],
           [
-            '[E6] สภาวะ/ความต้องการ: ทุกข์ทรมานซับซ้อนจากภาวะเรื้อรังคุกคามชีวิตที่ไม่ใช่มะเร็ง ทั้งปวดเส้นประสาท 8–9/10 แผลกดทับ ซึมเศร้าไม่อยากมีชีวิตอยู่ (9Q ผู้ป่วย = 22) แต่ [[ถูกปฏิเสธเพราะไม่ใช่ผู้ป่วยมะเร็งระยะลุกลาม]] และไม่เคยบันทึกเจตจำนงล่วงหน้า',
-            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[บรรเทาความปวดและทุกข์ทรมานกาย–ใจ–สังคม–จิตวิญญาณตั้งแต่เนิ่น ๆ ควบคู่การวางแผนดูแลล่วงหน้า (Advance care planning)]] ตามคุณค่าของผู้ป่วย'
+            '[E6] สภาวะ/ความต้องการ: ทุกข์ทรมานซับซ้อนจากภาวะเรื้อรังคุกคามชีวิตที่ไม่ใช่มะเร็ง ทั้งปวดเส้นประสาท 8–9/10 แผลกดทับ ซึมเศร้าไม่อยากมีชีวิตอยู่ (9Q ผู้ป่วย = 22) แต่ [[E6:ถูกปฏิเสธเพราะไม่ใช่ผู้ป่วยมะเร็งระยะลุกลาม]] และไม่เคยบันทึกเจตจำนงล่วงหน้า',
+            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[E6:บรรเทาความปวดและทุกข์ทรมานกาย–ใจ–สังคม–จิตวิญญาณตั้งแต่เนิ่น ๆ ควบคู่การวางแผนดูแลล่วงหน้า (Advance care planning)]] ตามคุณค่าของผู้ป่วย'
           ]
         ],
         [
           'ช่วงที่ 7 (หรือ ช่วงที่ 6–7)',
-          ['[E7] [[6. การดูแลระยะท้ายของชีวิต (End-of-life care)]]'],
+          ['[E7] [[E7:6. การดูแลระยะท้ายของชีวิต (End-of-life care)]]'],
           [
-            '[E7] สภาวะ/ความต้องการ: อวัยวะล้มเหลวระยะสุดท้ายไม่สามารถฟื้นคืนได้ (BI-ADL = 0) ผู้ป่วยเคยประสงค์ขอจากไปอย่างสงบที่บ้านโดยไม่ใส่ท่อช่วยหายใจ แต่ [[ไม่มีทีมดูแลระยะท้ายที่บ้านและไม่เคยบันทึกเจตจำนงไว้]] พร้อมภรรยาโศกเศร้ารุนแรงหลังสูญเสีย (9Q = 23)',
-            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[ดูแลความสุขสบายวาระสุดท้าย เคารพเจตจำนงให้เสียชีวิตอย่างสงบสมศักดิ์ศรีที่บ้าน]] หลีกเลี่ยงการใส่ท่อยื้อชีวิตที่ไม่เกิดประโยชน์ 9 วันใน รพ. พร้อม [[ติดตามเยียวยาความโศกเศร้าหลังการสูญเสีย (Bereavement care)]]'
+            '[E7] สภาวะ/ความต้องการ: อวัยวะล้มเหลวระยะสุดท้ายไม่สามารถฟื้นคืนได้ (BI-ADL = 0) ผู้ป่วยเคยประสงค์ขอจากไปอย่างสงบที่บ้านโดยไม่ใส่ท่อช่วยหายใจ แต่ [[E7:ไม่มีทีมดูแลระยะท้ายที่บ้านและไม่เคยบันทึกเจตจำนงไว้]] พร้อมภรรยาโศกเศร้ารุนแรงหลังสูญเสีย (9Q = 23)',
+            'เป้าประสงค์และผลต่อเส้นทางชีวิต: [[E7:ดูแลความสุขสบายวาระสุดท้าย เคารพเจตจำนงให้เสียชีวิตอย่างสงบสมศักดิ์ศรีที่บ้าน]] หลีกเลี่ยงการใส่ท่อยื้อชีวิตที่ไม่เกิดประโยชน์ 9 วันใน รพ. พร้อม [[E7:ติดตามเยียวยาความโศกเศร้าหลังการสูญเสีย (Bereavement care)]]'
           ]
         ]
       ]
@@ -1059,13 +1059,47 @@
     c.evidenceItems = CASE_EVIDENCE_DATA[c.caseNum] || [];
   });
 
-  function formatKeyTextWithRedHighlights(rawText) {
+  function normalizeEvTag(tagStr) {
+    const m = String(tagStr || '').match(/E\d+/);
+    return m ? m[0] : 'E1';
+  }
+
+  // Pure RED formatter strictly preserved for A4 PDF export
+  function formatKeyTextForPDF(rawText) {
     return esc(rawText)
-      .replace(/\[\[([^\]]+)\]\]/g, '<mark class="ak-red-hl is-synthesis-hl">$1</mark>')
+      .replace(/\[\[(?:E\d+:)?([^\]]+)\]\]/g, '<mark class="ak-red-hl is-synthesis-hl">$1</mark>')
       .replace(/\[(E\d+(?:[–,]\s*E?\d+)*)\]/g, '<span class="ak-ev-badge">$1</span>');
   }
 
-  function renderHighlightedBodyHTML(bodyText, evidenceItems) {
+  // Distinct per-Evidence (E1–E8) multi-color formatter for interactive Slides
+  function formatKeyTextForSlide(rawText, initialEvTag) {
+    let activeTag = normalizeEvTag(initialEvTag || 'E1');
+    return esc(rawText).replace(
+      /\[(E\d+(?:[–,]\s*E?\d+)*)\]|\[\[(?:(E\d+):)?([^\]]+)\]\]/g,
+      (_m, badgeGrp, explicitEv, hlBody) => {
+        if (badgeGrp) {
+          const ev = normalizeEvTag(badgeGrp);
+          activeTag = ev;
+          return `<span class="ak-ev-badge" data-ev="${ev}">${badgeGrp}</span>`;
+        }
+        const ev = explicitEv ? normalizeEvTag(explicitEv) : activeTag;
+        return `<mark class="ak-red-hl is-synthesis-hl" data-ev="${ev}">${hlBody}</mark>`;
+      }
+    );
+  }
+
+  function formatCellBulletsForSlide(bullets) {
+    let cellLastTag = 'E1';
+    return (bullets || [])
+      .map((b) => {
+        const firstBadge = String(b || '').match(/\[(E\d+)\]/);
+        if (firstBadge) cellLastTag = firstBadge[1];
+        return `<li>${formatKeyTextForSlide(b, cellLastTag)}</li>`;
+      })
+      .join('');
+  }
+
+  function renderHighlightedBodyHTML(bodyText, evidenceItems, multiColorForSlide) {
     const body = String(bodyText || '');
     const spans = [];
     (evidenceItems || []).forEach((item) => {
@@ -1094,9 +1128,10 @@
       if (sp.start > pos) {
         out += esc(body.slice(pos, sp.start)).replace(/\n/g, '<br />');
       }
+      const evAttr = multiColorForSlide ? ` data-ev="${esc(sp.tag)}"` : '';
       out +=
-        `<mark class="ak-red-hl" data-ev-tag="${esc(sp.tag)}">` +
-        `<span class="ak-ev-badge">${esc(sp.tag)}</span>` +
+        `<mark class="ak-red-hl"${evAttr} data-ev-tag="${esc(sp.tag)}">` +
+        `<span class="ak-ev-badge"${evAttr}>${esc(sp.tag)}</span>` +
         `${esc(sp.quote).replace(/\n/g, '<br />')}` +
         `</mark>`;
       pos = sp.end;
@@ -1141,7 +1176,7 @@
         list.push({
           type: 'evidence',
           id: `${c.id}-evidence`,
-          navLabel: `ข้อ ${c.caseNum} · 🔍 โจทย์ Highlight แดง (Supporting Evidence → Synthesis)`,
+          navLabel: `ข้อ ${c.caseNum} · 🔍 Highlight วิเคราะห์หลักฐาน (Supporting Evidence → Synthesis)`,
           caseNum: c.caseNum,
           caseObj: c
         });
@@ -1184,6 +1219,7 @@
     policyTs: 0,
     splitMode: true,
     hideLeftScenario: false,
+    autoFit: true,
     fontScale: 1,
     zoomPct: 100,
     // Per-case active group tab on the worksheet ('COMPARE' shows all allowed groups live & editable side-by-side!)
@@ -1590,10 +1626,11 @@
 
   function renderFontScalerHTML() {
     const pct = Math.round(state.fontScale * 100);
+    const lbl = state.autoFit ? `⚡ Fit ${pct}%` : `${pct}% · Fit`;
     return (
       `<span class="font-scale-pill">` +
       `<button type="button" data-font-delta="-0.08" title="ลดขนาดตัวอักษร">ก−</button>` +
-      `<span>Auto ${pct}%</span>` +
+      `<button type="button" class="font-fit-reset-btn" data-font-autofit title="ปรับขนาดตัวอักษรใหญ่สุดพอดีจออัตโนมัติ (Optimal Fit)"><span data-font-scale-label>${lbl}</span></button>` +
       `<button type="button" data-font-delta="0.08" title="เพิ่มขนาดตัวอักษร">ก+</button>` +
       `</span>`
     );
@@ -1723,7 +1760,7 @@
     const unlocked = canAccessAnswerKeys();
     const gShort = c.allowedGroups.length === 4 ? 'ทั้ง 4 กลุ่ม' : `กลุ่ม ${c.allowedGroups.join('–')}`;
     const keyAndEvPills = unlocked
-      ? `<button type="button" class="case-step-pill is-ev-pill ${activeStep === 'evidence' ? 'is-active' : ''}" data-jump-case-step="evidence" data-target-case="${c.caseNum}">4. 🔍 Highlight แดง (Supporting Evidence)</button>` +
+      ? `<button type="button" class="case-step-pill is-ev-pill ${activeStep === 'evidence' ? 'is-active' : ''}" data-jump-case-step="evidence" data-target-case="${c.caseNum}">4. 🔍 Highlight หลักฐาน (Supporting Evidence)</button>` +
         `<button type="button" class="case-step-pill is-key-pill ${activeStep === 'key' ? 'is-active' : ''}" data-jump-case-step="key" data-target-case="${c.caseNum}">5. 🔑 ตารางเฉลยข้อ ${c.caseNum}</button>`
       : `<button type="button" class="case-step-pill" data-open-answer-key-modal>🔒 เฉลย 13:00 น.</button>`;
 
@@ -1754,7 +1791,7 @@
 
   function renderCoverSlide(c) {
     const keyCoverBtns = canAccessAnswerKeys()
-      ? `<button type="button" class="ppt-rpill" style="padding:0.5rem 1.05rem;font-size:0.88rem;border-color:rgba(220,38,38,0.35);color:#b91c1c;" data-open-case-ev="${c.caseNum}">🔍 โจทย์ Highlight แดง (Evidence)</button>` +
+      ? `<button type="button" class="ppt-rpill" style="padding:0.5rem 1.05rem;font-size:0.88rem;border-color:rgba(124,58,237,0.35);color:#6d28d9;" data-open-case-ev="${c.caseNum}">🔍 Highlight หลักฐานในโจทย์</button>` +
         `<button type="button" class="ppt-rpill" style="padding:0.5rem 1.05rem;font-size:0.88rem;" data-open-case-key="${c.caseNum}">🔑 ดูเฉลยข้อ ${c.caseNum}</button>`
       : '';
     stageContentEl.innerHTML =
@@ -2097,47 +2134,55 @@
         (v) =>
           `<div class="vignette-card">` +
           `<div class="vignette-heading">${esc(v.heading)}</div>` +
-          `<p class="vignette-body">${renderHighlightedBodyHTML(v.body, c.evidenceItems)}</p>` +
+          `<p class="vignette-body">${renderHighlightedBodyHTML(v.body, c.evidenceItems, true)}</p>` +
           `</div>`
+      )
+      .join('');
+
+    const legendChips = (c.evidenceItems || [])
+      .map(
+        (item) =>
+          `<button type="button" class="ev-chip-jump" data-ev="${esc(item.tag)}" data-ev-jump="${esc(item.tag)}" title="${esc(item.dimension)}">${esc(item.tag)}</button>`
       )
       .join('');
 
     const mapCards = (c.evidenceItems || [])
-      .map(
-        (item) =>
-          `<div class="ev-map-card">` +
+      .map((item) => {
+        const fullQuote = (item.quotes || []).join(' … ');
+        return (
+          `<div class="ev-map-card" data-ev="${esc(item.tag)}" data-ev-card="${esc(item.tag)}" title="คลิกเพื่อขยาย/ย่อข้อความหลักฐานเต็ม (${esc(item.tag)})">` +
           `<div class="ev-map-head">` +
-          `<span class="ak-ev-badge">${esc(item.tag)}</span>` +
-          `<span>${esc(item.dimension)}</span>` +
+          `<span style="display:inline-flex;align-items:center;gap:0.3rem;"><span class="ak-ev-badge" data-ev="${esc(item.tag)}">${esc(item.tag)}</span><span>${esc(item.dimension)}</span></span>` +
           `</div>` +
-          `<div class="ev-map-quote">“${esc((item.quotes || []).join(' … '))}”</div>` +
-          `<div class="ev-map-synth"><strong>การสังเคราะห์/ตีความ:</strong> ${formatKeyTextWithRedHighlights(item.synthesis)}</div>` +
+          `<div class="ev-map-quote" title="${esc(fullQuote)}">“${esc(fullQuote)}”</div>` +
+          `<div class="ev-map-synth"><strong>การสังเคราะห์/ตีความ:</strong> ${formatKeyTextForSlide(item.synthesis, item.tag)}</div>` +
           `</div>`
-      )
+        );
+      })
       .join('');
 
     stageContentEl.innerHTML =
-      `<div>` +
+      `<div style="display:flex;flex-direction:column;flex:1;">` +
       renderCaseStepNavHTML(c, 'evidence') +
       `<div class="case-subbar">` +
-      `<span class="case-subbar-kicker" style="color:#b91c1c;">🔍 วิเคราะห์หลักฐานในโจทย์ (Supporting Evidence Highlight สีแดง ➔ Synthesis / Interpretation) · ข้อที่ ${c.caseNum}</span>` +
+      `<div style="display:inline-flex;align-items:center;gap:0.42rem;flex-wrap:wrap;">` +
+      `<span class="case-subbar-kicker">🔍 วิเคราะห์หลักฐานในโจทย์แยกสีตามประเด็น (Supporting Evidence ➔ Synthesis) · ข้อ ${c.caseNum}:</span>` +
+      legendChips +
+      `</div>` +
       `<div class="case-subbar-tools">` +
       `<button type="button" class="ppt-rpill is-primary" data-jump-case-step="key" data-target-case="${c.caseNum}">🔑 ถัดไป: ตารางเฉลยข้อ ${c.caseNum} →</button>` +
-      `<button type="button" class="ppt-rpill" data-open-answer-key-modal>⬇ ดาวน์โหลด Answer Key (.pdf)</button>` +
+      `<button type="button" class="ppt-rpill" data-open-answer-key-modal>⬇ Answer Key (.pdf)</button>` +
       renderFontScalerHTML() +
       `</div>` +
       `</div>` +
-      `<div class="evidence-legend-banner">` +
-      `<strong>วิธีอ่านหน้านี้:</strong> ข้อความที่ <mark class="ak-red-hl"><span class="ak-ev-badge">E1</span>Highlight สีแดง</mark> ในตัวบทโจทย์ฝั่งซ้าย คือ <strong>หลักฐานสำคัญในโจทย์ (Supporting Evidence)</strong> ที่ใช้เป็นฐานคิดในการสังเคราะห์และตีความ (Synthesis / Interpretation) สู่คำตอบในตารางเฉลยฝั่งขวา` +
-      `</div>` +
       `<div class="evidence-split-grid">` +
-      `<div class="evidence-pane">` +
-      `<div class="evidence-pane-title"><span>🔍 ตัวบทโจทย์พร้อม Highlight สีแดง (Supporting Evidence)</span><span style="font-size:0.85em;font-weight:600;color:var(--text-muted);">ครบ ${(c.evidenceItems || []).length} จุดหลักฐาน</span></div>` +
+      `<div class="evidence-pane" id="ev-pane-left">` +
+      `<div class="evidence-pane-title"><span>🔍 ตัวบทโจทย์พร้อม Highlight แยกสีรายหลักฐาน (${(c.evidenceItems || []).length} จุด)</span><span style="font-size:0.84em;font-weight:600;color:var(--text-muted);">ชี้หรือคลิกที่สีเพื่อเทียบคู่กัน</span></div>` +
       renderDiagramHTML(c) +
       highlightedVignettes +
       `</div>` +
-      `<div class="evidence-pane">` +
-      `<div class="evidence-pane-title"><span>🧠 เชื่อมโยงหลักฐานในโจทย์ ➔ การสังเคราะห์และตีความ (Synthesis / Interpretation)</span></div>` +
+      `<div class="evidence-pane" id="ev-pane-right">` +
+      `<div class="evidence-pane-title"><span>🧠 เชื่อมโยงหลักฐานในโจทย์ ➔ การสังเคราะห์และตีความ (คลิกการ์ดเพื่อขยายข้อความอ้างอิง)</span></div>` +
       mapCards +
       `</div>` +
       `</div>` +
@@ -2157,8 +2202,8 @@
     const trs = c.keyRows
       .map((row) => {
         const col1 = `<td class="ws-row-label">${esc(row[0])}</td>`;
-        const col2 = `<td><ul class="key-cell-list">${row[1].map((b) => `<li>${formatKeyTextWithRedHighlights(b)}</li>`).join('')}</ul></td>`;
-        const col3 = `<td><ul class="key-cell-list">${row[2].map((b) => `<li>${formatKeyTextWithRedHighlights(b)}</li>`).join('')}</ul></td>`;
+        const col2 = `<td><ul class="key-cell-list">${formatCellBulletsForSlide(row[1])}</ul></td>`;
+        const col3 = `<td><ul class="key-cell-list">${formatCellBulletsForSlide(row[2])}</ul></td>`;
         return `<tr>${col1}${col2}${col3}</tr>`;
       })
       .join('');
@@ -2169,18 +2214,18 @@
       `<div>` +
       renderCaseStepNavHTML(c, 'key') +
       `<div class="case-subbar">` +
-      `<span class="case-subbar-kicker">แนวคำตอบอภิปราย (Answer Key พร้อมอ้างอิงหลักฐาน Highlight แดง) · ข้อที่ ${c.caseNum}</span>` +
+      `<span class="case-subbar-kicker">แนวคำตอบอภิปราย (Answer Key พร้อมสีเชื่อมโยงหลักฐาน E1–E${(c.evidenceItems || []).length}) · ข้อที่ ${c.caseNum}</span>` +
       `<div class="case-subbar-tools">` +
-      `<button type="button" class="ppt-rpill" style="border-color:rgba(220,38,38,0.35);color:#b91c1c;" data-jump-case-step="evidence" data-target-case="${c.caseNum}">🔍 ดูโจทย์ Highlight แดง (Supporting Evidence)</button>` +
-      `<button type="button" class="ppt-rpill is-primary" data-open-answer-key-modal>⬇ ดาวน์โหลด Answer Key (.pdf)</button>` +
+      `<button type="button" class="ppt-rpill" style="border-color:rgba(124,58,237,0.35);color:#6d28d9;" data-jump-case-step="evidence" data-target-case="${c.caseNum}">🔍 ดูโจทย์ Highlight หลักฐาน</button>` +
+      `<button type="button" class="ppt-rpill is-primary" data-open-answer-key-modal>⬇ Answer Key (.pdf)</button>` +
       `<button type="button" class="ppt-rpill is-blue" data-jump-case-step="worksheet" data-target-case="${c.caseNum}">${backLabel}</button>` +
       renderFontScalerHTML() +
       `</div>` +
       `</div>` +
-      `<div class="prompt-callout takeaway" style="margin-top:0;margin-bottom:0.85rem;">` +
+      `<div class="prompt-callout takeaway key-takeaway-compact">` +
       `<strong>${esc(c.keyTakeawayTitle)}:</strong> ${esc(c.keyTakeawaySummary)}` +
       `</div>` +
-      `<div class="ws-table-wrap"><table class="ws-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>` +
+      `<div class="ws-table-wrap is-key-wrap"><table class="ws-table is-key-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>` +
       `</div>`;
   }
 
@@ -2351,13 +2396,153 @@
     });
   }
 
+  function updateFontScalePillDOM() {
+    const pct = Math.round(state.fontScale * 100);
+    const lbl = state.autoFit ? `⚡ Fit ${pct}%` : `${pct}% · Fit`;
+    document.querySelectorAll('[data-font-scale-label]').forEach((el) => {
+      el.textContent = lbl;
+    });
+  }
+
+  function applyAutoOptimalFit() {
+    if (!state.autoFit || !stageContentEl) {
+      document.documentElement.style.setProperty('--ppt-font-scale', String(state.fontScale));
+      updateFontScalePillDOM();
+      return;
+    }
+
+    const cur = slides[state.slideIdx];
+    if (!cur || (cur.type !== 'evidence' && cur.type !== 'key' && cur.type !== 'scenario')) {
+      state.fontScale = 1;
+      document.documentElement.style.setProperty('--ppt-font-scale', '1');
+      updateFontScalePillDOM();
+      return;
+    }
+
+    const isFs = document.body.classList.contains('is-ppt-fullscreen');
+    if (cur.type === 'evidence') {
+      const panes = stageContentEl.querySelectorAll('.evidence-pane');
+      const hasDiag = Boolean(cur.caseObj && cur.caseObj.diagramImg);
+      const minS = hasDiag ? 1.0 : 0.96;
+      const maxS = hasDiag ? 1.28 : 1.35;
+      let lo = minS;
+      let hi = maxS;
+      let best = minS;
+      if (panes.length >= 2) {
+        for (let iter = 0; iter < 7; iter += 1) {
+          const mid = +((lo + hi) / 2).toFixed(3);
+          document.documentElement.style.setProperty('--ppt-font-scale', String(mid));
+          const fitRight = panes[1].scrollHeight <= panes[1].clientHeight - 10;
+          const fitLeft = hasDiag ? true : panes[0].scrollHeight <= panes[0].clientHeight - 10;
+          if (fitRight && fitLeft) {
+            best = mid;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+      }
+      state.fontScale = +best.toFixed(2);
+      document.documentElement.style.setProperty('--ppt-font-scale', String(state.fontScale));
+      updateFontScalePillDOM();
+      return;
+    }
+
+    // Key slide or Scenario slide: maximize text size to fill available vertical stage
+    const topRect = stageContentEl.getBoundingClientRect();
+    const bottomReserve = isFs ? 8 : 46;
+    const availH = Math.max(540, window.innerHeight - Math.max(0, topRect.top) - bottomReserve);
+    const hasScenarioDiag = cur.type === 'scenario' && cur.caseObj && cur.caseObj.diagramImg;
+    const minS = cur.type === 'key' ? 0.98 : (hasScenarioDiag ? 1.04 : 1.0);
+    const maxS = cur.type === 'key' ? 1.34 : 1.32;
+    const innerRoot = stageContentEl.firstElementChild;
+    const cs = window.getComputedStyle(stageContentEl);
+    const padV = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+
+    let lo = minS;
+    let hi = maxS;
+    let best = minS;
+    if (innerRoot) {
+      for (let iter = 0; iter < 7; iter += 1) {
+        const mid = +((lo + hi) / 2).toFixed(3);
+        document.documentElement.style.setProperty('--ppt-font-scale', String(mid));
+        const neededH = innerRoot.getBoundingClientRect().height + padV;
+        if (neededH <= availH) {
+          best = mid;
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+    }
+    state.fontScale = +best.toFixed(2);
+    document.documentElement.style.setProperty('--ppt-font-scale', String(state.fontScale));
+    updateFontScalePillDOM();
+  }
+
   function bindSlideEvents() {
     stageContentEl.querySelectorAll('[data-font-delta]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const d = parseFloat(btn.getAttribute('data-font-delta')) || 0;
-        state.fontScale = Math.min(1.45, Math.max(0.75, +(state.fontScale + d).toFixed(2)));
+        state.autoFit = false;
+        state.fontScale = Math.min(1.5, Math.max(0.75, +(state.fontScale + d).toFixed(2)));
         document.documentElement.style.setProperty('--ppt-font-scale', String(state.fontScale));
-        renderCurrentSlide();
+        updateFontScalePillDOM();
+      });
+    });
+
+    stageContentEl.querySelectorAll('[data-font-autofit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.autoFit = true;
+        applyAutoOptimalFit();
+      });
+    });
+
+    const setHoveredEv = (tag) => {
+      stageContentEl.querySelectorAll('.is-ev-hovered').forEach((el) => el.classList.remove('is-ev-hovered'));
+      if (!tag) return;
+      stageContentEl.querySelectorAll(`[data-ev-tag="${tag}"], [data-ev-card="${tag}"]`).forEach((el) => {
+        el.classList.add('is-ev-hovered');
+      });
+    };
+
+    stageContentEl.querySelectorAll('[data-ev-card]').forEach((card) => {
+      const tag = card.getAttribute('data-ev-card');
+      card.addEventListener('mouseenter', () => setHoveredEv(tag));
+      card.addEventListener('mouseleave', () => setHoveredEv(''));
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-expanded');
+        const targetMark = stageContentEl.querySelector(`mark[data-ev-tag="${tag}"]`);
+        if (targetMark) targetMark.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    stageContentEl.querySelectorAll('mark[data-ev-tag]').forEach((mk) => {
+      const tag = mk.getAttribute('data-ev-tag');
+      mk.style.cursor = 'pointer';
+      mk.addEventListener('mouseenter', () => setHoveredEv(tag));
+      mk.addEventListener('mouseleave', () => setHoveredEv(''));
+      mk.addEventListener('click', () => {
+        const targetCard = stageContentEl.querySelector(`[data-ev-card="${tag}"]`);
+        if (targetCard) {
+          targetCard.classList.add('is-expanded');
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          setHoveredEv(tag);
+        }
+      });
+    });
+
+    stageContentEl.querySelectorAll('[data-ev-jump]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const tag = chip.getAttribute('data-ev-jump');
+        const targetMark = stageContentEl.querySelector(`mark[data-ev-tag="${tag}"]`);
+        const targetCard = stageContentEl.querySelector(`[data-ev-card="${tag}"]`);
+        if (targetMark) targetMark.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (targetCard) {
+          targetCard.classList.add('is-expanded');
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        setHoveredEv(tag);
       });
     });
 
@@ -2621,6 +2806,7 @@
 
     refreshAnswerKeyStatusUI();
     bindSlideEvents();
+    applyAutoOptimalFit();
   }
 
   function refreshDynamicViews() {
@@ -2734,7 +2920,7 @@
       const vigBlock = c.vignettes
         .map(
           (v) =>
-            `<div class="ak-vignette"><h4>${esc(v.heading)}</h4><p>${renderHighlightedBodyHTML(v.body, c.evidenceItems)}</p></div>`
+            `<div class="ak-vignette"><h4>${esc(v.heading)}</h4><p>${renderHighlightedBodyHTML(v.body, c.evidenceItems, false)}</p></div>`
         )
         .join('');
 
@@ -2744,7 +2930,7 @@
             `<tr>` +
             `<td style="width:36%;"><mark class="ak-red-hl"><span class="ak-ev-badge">${esc(item.tag)}</span>“${esc((item.quotes || []).join(' … '))}”</mark></td>` +
             `<td style="width:20%;font-weight:700;color:#7f1d1d;">${esc(item.dimension)}</td>` +
-            `<td style="width:44%;">${formatKeyTextWithRedHighlights(item.synthesis)}</td>` +
+            `<td style="width:44%;">${formatKeyTextForPDF(item.synthesis)}</td>` +
             `</tr>`
         )
         .join('');
@@ -2758,7 +2944,7 @@
           const firstCol = `<td class="ak-row-head">${esc(row[0])}</td>`;
           const restCols = row
             .slice(1)
-            .map((bullets) => `<td><ul>${(bullets || []).map((b) => `<li>${formatKeyTextWithRedHighlights(b)}</li>`).join('')}</ul></td>`)
+            .map((bullets) => `<td><ul>${(bullets || []).map((b) => `<li>${formatKeyTextForPDF(b)}</li>`).join('')}</ul></td>`)
             .join('');
           return `<tr>${firstCol}${restCols}</tr>`;
         })
@@ -3290,6 +3476,7 @@
   function enterPptFullscreen() {
     document.body.classList.add('is-ppt-fullscreen');
     syncPptFullscreenButtons();
+    setTimeout(applyAutoOptimalFit, 60);
     const docEl = document.documentElement;
     if (!getNativeFullscreenEl()) {
       if (docEl.requestFullscreen) {
@@ -3303,6 +3490,7 @@
   function exitPptFullscreen() {
     document.body.classList.remove('is-ppt-fullscreen');
     syncPptFullscreenButtons();
+    setTimeout(applyAutoOptimalFit, 60);
     if (getNativeFullscreenEl()) {
       if (document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
@@ -3325,7 +3513,16 @@
       document.body.classList.remove('is-ppt-fullscreen');
       syncPptFullscreenButtons();
     }
+    setTimeout(applyAutoOptimalFit, 80);
   }
+
+  let resizeFitTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeFitTimer) clearTimeout(resizeFitTimer);
+    resizeFitTimer = setTimeout(() => {
+      if (state.autoFit) applyAutoOptimalFit();
+    }, 90);
+  });
 
   document.addEventListener('fullscreenchange', handlePptNativeFullscreenChange);
   document.addEventListener('webkitfullscreenchange', handlePptNativeFullscreenChange);
@@ -3382,6 +3579,7 @@
   const resetFitBtn = document.getElementById('ppt-qat-autofit');
   if (resetFitBtn) {
     resetFitBtn.addEventListener('click', () => {
+      state.autoFit = true;
       state.fontScale = 1;
       state.zoomPct = 100;
       document.documentElement.style.setProperty('--ppt-font-scale', '1');
