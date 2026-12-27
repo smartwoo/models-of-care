@@ -34,7 +34,7 @@
       </nav>
 
       <div class="tvos-utility-cluster">
-        <button type="button" class="tvos-icon-pill" id="ppt-copy-student-link" title="คัดลอกลิงก์หน้าจอฝั่งนักเรียน (exercises.html) ที่ไม่มีสไลด์เฉลยก่อน 16:00 น.">
+        <button type="button" class="tvos-icon-pill" id="ppt-copy-student-link" title="คัดลอกลิงก์หน้าจอฝั่งนักเรียน (exercises.html) ที่ไม่มีสไลด์เฉลยก่อน 13:00 น.">
           <span>📋 คัดลอกลิงก์นักเรียน</span>
         </button>
         <a href="exercises.html" target="_blank" rel="noopener" class="tvos-icon-pill" id="header-open-student-view" title="เปิดมุมมองฝั่งนักเรียนในแท็บใหม่">
@@ -68,7 +68,7 @@
         </div>
 
         <div class="ppt-tb-center">
-          [โหมดอาจารย์ผู้สอน] Models_of_Care_Case_Discussion.pptx — QR ส่งนักเรียนไปหน้า exercises.html (เฉลยฝั่งนักเรียนปลดล็อก 16:00 น.)
+          [โหมดอาจารย์ผู้สอน] Models_of_Care_Case_Discussion.pptx — QR ส่งนักเรียนไปหน้า exercises.html (เฉลยฝั่งนักเรียนปลดล็อก 13:00 น.)
         </div>
 
         <div class="ppt-tb-right">
@@ -102,7 +102,26 @@
           <button type="button" class="ppt-rpill" data-ppt-fullscreen id="ppt-ribbon-fullscreen">⤢ Full Screen</button>
           <button type="button" class="ppt-rpill is-blue" id="ppt-ribbon-overview">📊 ภาพรวมคำตอบ 4 กลุ่ม</button>
           <button type="button" class="ppt-rpill" id="ppt-toggle-keymode-btn" title="ซ่อนหรือแสดงสไลด์เฉลยบนจอโปรเจกเตอร์ของอาจารย์">👁 แสดงสไลด์เฉลยบนจอ (18 สไลด์)</button>
-          <button type="button" class="ppt-rpill is-primary" id="ppt-answer-key-btn" data-open-answer-key-modal>🔑 ดาวน์โหลดเฉลย &amp; ตั้งเวลาปลดล็อก 16:00 น.</button>
+          <button type="button" class="ppt-rpill is-primary" id="ppt-answer-key-btn" data-open-answer-key-modal>🔑 ดาวน์โหลดเฉลย &amp; ตั้งเวลาปลดล็อก 13:00 น.</button>
+        </div>
+      </div>
+
+      <!-- 2B. Instructor 1-Click Live Group Board & Answer Key Quick-Jump Strip -->
+      <div class="teacher-quicknav-bar" id="teacher-quicknav-bar" aria-label="แถบนำทางด่วนสำหรับอาจารย์ดูและพิมพ์คำตอบสดทุกกลุ่ม">
+        <div class="teacher-quicknav-group">
+          <span style="font-weight:700;color:var(--text-secondary);">⚡ นำทางด่วนอาจารย์ (ดู &amp; พิมพ์สดทุกกลุ่ม):</span>
+          <button type="button" class="teacher-qbtn" data-open-lobby id="tq-lobby">👥 Lobby</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="1" id="tq-ws-1">💬 สด ข้อ 1 (ก.1–2)</button>
+          <button type="button" class="teacher-qbtn is-key" data-tq-key="1" id="tq-key-1">🔑 เฉลย 1</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="2" id="tq-ws-2">💬 สด ข้อ 2 (ก.3–4)</button>
+          <button type="button" class="teacher-qbtn is-key" data-tq-key="2" id="tq-key-2">🔑 เฉลย 2</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="3" id="tq-ws-3">💬 สด ข้อ 3 (ก.1–4)</button>
+          <button type="button" class="teacher-qbtn is-key" data-tq-key="3" id="tq-key-3">🔑 เฉลย 3</button>
+          <button type="button" class="teacher-qbtn" data-tq-ws="4" id="tq-ws-4">💬 สด ข้อ 4 (ก.1–4)</button>
+          <button type="button" class="teacher-qbtn is-key" data-tq-key="4" id="tq-key-4">🔑 เฉลย 4</button>
+        </div>
+        <div class="teacher-quicknav-group">
+          <button type="button" class="teacher-qbtn" id="tq-summary">📊 ภาพรวมสดทั้ง 4 กลุ่ม</button>
         </div>
       </div>
 
@@ -150,7 +169,11 @@
 
           <div class="ppt-slide-foot">
             <span id="ppt-foot-left">[โหมดอาจารย์ผู้สอน] Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</span>
-            <span id="ppt-foot-right">Slide 1 / 18</span>
+            <div class="ppt-foot-right-cluster">
+              <button type="button" class="ppt-foot-navbtn" id="ppt-foot-prev" title="สไลด์ก่อนหน้า (←)">‹ ก่อนหน้า</button>
+              <span id="ppt-foot-right">Slide 1 / 18</span>
+              <button type="button" class="ppt-foot-navbtn" id="ppt-foot-next" title="สไลด์ถัดไป (→)">ถัดไป ›</button>
+            </div>
           </div>
         </div>
       </div>
@@ -231,7 +254,7 @@
         <button type="button" class="ppt-rpill" data-close-modal aria-label="ปิดหน้าต่าง">✕ ปิด</button>
       </div>
       <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:0.75rem;">
-        QR นี้ส่งผู้เรียนไปยังหน้า <code>exercises.html</code> (ไม่มีสไลด์เฉลยจนกว่าจะถึง 16:00 น.) · ซิงค์คำตอบเข้าห้องเดียวกับจออาจารย์
+        QR นี้ส่งผู้เรียนไปยังหน้า <code>exercises.html</code> (ไม่มีสไลด์เฉลยจนกว่าจะถึง 13:00 น.) · ซิงค์คำตอบเข้าห้องเดียวกับจออาจารย์
       </p>
       <div id="giant-qr-svg-box" style="width:min(310px,74vw);aspect-ratio:1/1;margin:0 auto 0.75rem;padding:0.7rem;background:#ffffff;border:2px solid var(--border-strong);border-radius:14px;"></div>
       <div class="qr-url-pill" id="giant-qr-url" style="display:inline-block;margin-bottom:0.55rem;"></div>
@@ -264,7 +287,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: Answer Key Download & Student 16:00 Unlock Control -->
+  <!-- MODAL 5: Answer Key Download & Student 13:00 Unlock Control -->
   <div class="ppt-modal-backdrop" id="modal-answer-key" role="dialog" aria-modal="true" aria-labelledby="ak-modal-title">
     <div class="ppt-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.7rem;">

@@ -206,38 +206,48 @@ body.is-ppt-fullscreen .ppt-stage-viewport {
   padding: 0.18rem 0.35rem;
 }
 
-.ppt-snav-arrow {
-  border: none;
-  background: transparent;
-  color: var(--text-primary);
-  font-size: 0.82rem;
-  padding: 0.2rem 0.45rem;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.ppt-snav-arrow:hover:not(:disabled) {
+.ppt-snav-arrow,
+.ppt-nav-arrow {
+  border: 1px solid transparent;
   background: var(--ppt-card-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0.24rem 0.62rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.ppt-snav-arrow:disabled {
-  opacity: 0.38;
+.ppt-snav-arrow:hover:not(:disabled),
+.ppt-nav-arrow:hover:not(:disabled) {
+  background: rgba(11, 70, 228, 0.1);
+  border-color: rgba(11, 70, 228, 0.28);
+  color: var(--ppt-royal-blue);
+}
+
+.ppt-snav-arrow:disabled,
+.ppt-nav-arrow:disabled {
+  opacity: 0.35;
   cursor: default;
 }
 
-.ppt-snav-select {
+.ppt-snav-select,
+.ppt-slide-select {
   border: none;
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.16rem 0.35rem;
-  max-width: 310px;
+  padding: 0.2rem 0.4rem;
+  max-width: 320px;
   cursor: pointer;
 }
 
-.ppt-snav-select:focus {
+.ppt-snav-select:focus,
+.ppt-slide-select:focus {
   outline: none;
 }
 
@@ -1143,20 +1153,206 @@ body.theme-cinema .ws-gpill.is-active {
 .compare-cell-stack {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
+}
+
+.compare-cell-stack.is-four-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
 .compare-group-box {
   background: var(--ppt-subtle-bg);
   border: 1px solid var(--ppt-card-border);
-  border-radius: 8px;
-  padding: 0.5rem 0.65rem;
+  border-radius: 9px;
+  padding: 0.5rem 0.62rem;
   font-size: 0.88em;
-  line-height: 1.55;
+  line-height: 1.52;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.compare-group-box:focus-within {
+  border-color: var(--ppt-royal-blue);
+  box-shadow: 0 0 0 2px rgba(11, 70, 228, 0.12);
+  background: var(--ppt-card-bg);
+}
+
+.ws-cell-textarea.is-compare-ta {
+  min-height: 62px;
+  font-size: 0.94em;
+  background: var(--ppt-card-bg);
+  padding: 0.45rem 0.6rem;
+}
+
+.ws-cell-textarea.is-compare-ta.is-compact {
+  min-height: 44px;
+}
+
+/* Case Step Sub-Navigation Breadcrumb Bar (Cover · Scenario · Live Board · Answer Key) */
+.case-step-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.42rem 0.65rem;
+  margin-bottom: 0.75rem;
+  border-radius: 10px;
+  background: var(--ppt-subtle-bg);
+  border: 1px solid var(--ppt-card-border);
+}
+
+.case-step-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-wrap: wrap;
+}
+
+.case-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-card-bg);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.case-step-pill:hover {
+  border-color: var(--ppt-royal-blue);
+  color: var(--text-primary);
+}
+
+.case-step-pill.is-active {
+  background: var(--ppt-royal-blue);
+  border-color: var(--ppt-royal-blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+body.theme-cinema .case-step-pill.is-active {
+  color: #09131a;
+}
+
+.case-step-pill.is-key-pill.is-active {
+  background: var(--ppt-terracotta);
+  border-color: var(--ppt-terracotta);
+  color: #ffffff;
+}
+
+/* Instructor 1-Click Live Group Board & Navigation Strip */
+.teacher-quicknav-bar {
+  background: linear-gradient(90deg, #fffbeb 0%, #f0fdf4 55%, #eff6ff 100%);
+  border-bottom: 1px solid var(--ppt-card-border);
+  padding: 0.38rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+}
+
+body.theme-cinema .teacher-quicknav-bar {
+  background: linear-gradient(90deg, #1a242b 0%, #13252c 55%, #152233 100%);
+}
+
+.teacher-quicknav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.teacher-qbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.22rem 0.56rem;
+  border-radius: 7px;
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-card-bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.teacher-qbtn:hover {
+  border-color: var(--ppt-royal-blue);
+  color: var(--ppt-royal-blue);
+}
+
+.teacher-qbtn.is-active {
+  background: var(--ppt-royal-blue);
+  border-color: var(--ppt-royal-blue);
+  color: #ffffff;
+}
+
+body.theme-cinema .teacher-qbtn.is-active {
+  color: #09131a;
+}
+
+.teacher-qbtn.is-key.is-active {
+  background: var(--ppt-terracotta);
+  border-color: var(--ppt-terracotta);
+  color: #ffffff;
+}
+
+.ppt-foot-right-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ppt-foot-navbtn {
+  border: 1px solid var(--ppt-card-border);
+  background: var(--ppt-card-bg);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 0.16rem 0.52rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ppt-foot-navbtn:hover:not(:disabled) {
+  border-color: var(--ppt-royal-blue);
+  color: var(--ppt-royal-blue);
+}
+
+.ppt-foot-navbtn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+/* Clickable summary group button */
+.summary-group-jump {
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform 0.13s ease, box-shadow 0.13s ease;
+}
+
+.summary-group-jump:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
 }
 
 @media (max-width: 980px) {
-  .lobby-four-groups {
+  .lobby-four-groups,
+  .compare-cell-stack.is-four-grid {
     grid-template-columns: 1fr;
   }
 }

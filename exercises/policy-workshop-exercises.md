@@ -6,7 +6,7 @@
 - **กลุ่มที่ 3 และ กลุ่มที่ 4** รับผิดชอบวิเคราะห์ **โจทย์ข้อที่ 2** (`Long-Term Care` เทียบกับ `Palliative Care`)
 - **ทั้ง 4 กลุ่ม (กลุ่มที่ 1–4) ร่วมกัน Contribute** ในโจทย์บูรณาการ **ข้อที่ 3** (`Expanded Chronic Care Model` — [Barr et al., 2003](https://pubmed.ncbi.nlm.nih.gov/14674182/)) และ **ข้อที่ 4** (`Models of Care Across the Patient Journey` ตลอด 3.5 ปีของผู้ป่วยบาดเจ็บไขสันหลังและผู้ดูแลหลัก)
 
-> **หมายเหตุการปลดล็อกแนวคำตอบ (Answer Key):** แนวคำตอบสำหรับทบทวนจะปลดล็อกให้ดูและดาวน์โหลดอัตโนมัติบนหน้าเว็บ [Case Discussion](https://smartwoo.github.io/models-of-care/exercises.html) หลังเวลา **16:00 น. (เวลาประเทศไทย)**
+> **หมายเหตุการปลดล็อกแนวคำตอบ (Answer Key):** แนวคำตอบสำหรับทบทวนจะปลดล็อกให้ดูและดาวน์โหลดอัตโนมัติบนหน้าเว็บ [Case Discussion](https://smartwoo.github.io/models-of-care/exercises.html) หลังเวลา **13:00 น. (เวลาประเทศไทย)**
 
 ---
 

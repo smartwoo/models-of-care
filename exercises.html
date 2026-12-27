@@ -40,8 +40,8 @@
         <a href="exercises/policy-workshop-exercises.md" class="tvos-icon-pill" id="header-download-worksheet" title="ดาวน์โหลดเฉพาะโจทย์และตารางใบงานเปล่า (.md)">
           <span>⬇ โจทย์ใบงาน (.md)</span>
         </a>
-        <button type="button" class="tvos-icon-pill" id="header-answer-key-pill" data-open-answer-key-modal title="แนวคำตอบ (Answer Key) ปลดล็อกอัตโนมัติหลัง 16:00 น. พร้อมดาวน์โหลด">
-          <span data-header-answer-key-label>🔒 เฉลย 16:00 น.</span>
+        <button type="button" class="tvos-icon-pill" id="header-answer-key-pill" data-open-answer-key-modal title="แนวคำตอบ (Answer Key) ปลดล็อกอัตโนมัติหลัง 13:00 น. พร้อมดาวน์โหลด">
+          <span data-header-answer-key-label>🔒 เฉลย 13:00 น.</span>
         </button>
       </div>
     </div>
@@ -98,7 +98,7 @@
         <div class="ppt-ribbon-actions">
           <button type="button" class="ppt-rpill" data-ppt-fullscreen id="ppt-ribbon-fullscreen">⤢ Full Screen</button>
           <button type="button" class="ppt-rpill is-blue" id="ppt-ribbon-overview">📊 ภาพรวมคำตอบ 4 กลุ่ม</button>
-          <button type="button" class="ppt-rpill" id="ppt-answer-key-btn" data-open-answer-key-modal>🔒 เฉลยปลดล็อก 16:00 น.</button>
+          <button type="button" class="ppt-rpill" id="ppt-answer-key-btn" data-open-answer-key-modal>🔒 เฉลยปลดล็อก 13:00 น.</button>
         </div>
       </div>
 
@@ -146,7 +146,11 @@
 
           <div class="ppt-slide-foot">
             <span id="ppt-foot-left">Models of Care (รูปแบบการจัดบริการสุขภาพ) · อ.นพ.ณัฐวุฒิ เอี่ยงธนรัตน์</span>
-            <span id="ppt-foot-right">Slide 1 / 14</span>
+            <div class="ppt-foot-right-cluster">
+              <button type="button" class="ppt-foot-navbtn" id="ppt-foot-prev" title="สไลด์ก่อนหน้า (←)">‹ ก่อนหน้า</button>
+              <span id="ppt-foot-right">Slide 1 / 14</span>
+              <button type="button" class="ppt-foot-navbtn" id="ppt-foot-next" title="สไลด์ถัดไป (→)">ถัดไป ›</button>
+            </div>
           </div>
         </div>
       </div>
@@ -260,7 +264,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: Answer Key 16:00 Countdown & Post-16:00 Download -->
+  <!-- MODAL 5: Answer Key 13:00 Countdown & Post-13:00 Download -->
   <div class="ppt-modal-backdrop" id="modal-answer-key" role="dialog" aria-modal="true" aria-labelledby="ak-modal-title">
     <div class="ppt-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.7rem;">

@@ -826,11 +826,12 @@
   }
 
   /* ==========================================================================
-     4. STATE, ROLE SEPARATION & 16:00 THAILAND TIME ANSWER KEY UNLOCK
+     4. STATE, ROLE SEPARATION & 13:00 THAILAND TIME ANSWER KEY UNLOCK
      ========================================================================== */
   const isTeacherMode = document.body.getAttribute('data-cd-role') === 'teacher';
-  // Default student unlock: 27 Dec 2026 at 16:00:00 Thailand time (UTC+7)
-  const DEFAULT_UNLOCK_AT_MS = Date.parse('2026-12-27T16:00:00+07:00');
+  const POLICY_SCHEMA_VER = 2;
+  // Default student unlock: 27 Dec 2026 at 13:00:00 Thailand time (UTC+7)
+  const DEFAULT_UNLOCK_AT_MS = Date.parse('2026-12-27T13:00:00+07:00');
 
   const urlParams = new URLSearchParams(window.location.search);
   const isJoinUrl = urlParams.get('join') === '1';
@@ -847,13 +848,20 @@
     hideLeftScenario: false,
     fontScale: 1,
     zoomPct: 100,
-    // Per-case active group tab on the worksheet ('COMPARE' shows all allowed groups side-by-side!)
-    wsGroupTab: {
-      1: 1,
-      2: 3,
-      3: 'COMPARE',
-      4: 'COMPARE'
-    },
+    // Per-case active group tab on the worksheet ('COMPARE' shows all allowed groups live & editable side-by-side!)
+    wsGroupTab: isTeacherMode
+      ? {
+          1: 'COMPARE',
+          2: 'COMPARE',
+          3: 'COMPARE',
+          4: 'COMPARE'
+        }
+      : {
+          1: 1,
+          2: 3,
+          3: 'COMPARE',
+          4: 'COMPARE'
+        },
     myProfile: null, // { id, name, org, group: 1|2|3|4 }
     roster: {},
     cells: {}, // `${baseId}__g${groupNum}` -> { val, group, author, ts }
@@ -889,7 +897,7 @@
         hour12: false
       }).format(new Date(epochMs)) + ' น. (เวลาไทย)';
     } catch (_) {
-      return '16:00 น. (เวลาประเทศไทย)';
+      return '13:00 น. (เวลาประเทศไทย)';
     }
   }
 
@@ -912,7 +920,7 @@
     return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  function computeTodayBangkok1600Ms() {
+  function computeTodayBangkok1300Ms() {
     try {
       const parts = new Intl.DateTimeFormat('en-CA', {
         timeZone: 'Asia/Bangkok',
@@ -920,7 +928,7 @@
         month: '2-digit',
         day: '2-digit'
       }).format(new Date());
-      const parsed = Date.parse(`${parts}T16:00:00+07:00`);
+      const parsed = Date.parse(`${parts}T13:00:00+07:00`);
       return Number.isFinite(parsed) ? parsed : DEFAULT_UNLOCK_AT_MS;
     } catch (_) {
       return DEFAULT_UNLOCK_AT_MS;
@@ -936,7 +944,7 @@
   }
 
   function applyMyProfileGroupTabs() {
-    if (!state.myProfile) return;
+    if (!state.myProfile || isTeacherMode) return;
     const g = Number(state.myProfile.group) || 1;
     if (g === 1 || g === 2) state.wsGroupTab[1] = g;
     if (g === 3 || g === 4) state.wsGroupTab[2] = g;
@@ -958,7 +966,11 @@
         const parsed = JSON.parse(raw);
         if (parsed.roster) state.roster = parsed.roster;
         if (parsed.cells) state.cells = parsed.cells;
-        if (parsed.policy && (parsed.policy.ts || 0) >= (state.policyTs || 0)) {
+        if (
+          parsed.policy &&
+          parsed.policy.ver === POLICY_SCHEMA_VER &&
+          (parsed.policy.ts || 0) > (state.policyTs || 0)
+        ) {
           state.policyMode = parsed.policy.policyMode || 'schedule';
           state.unlockAtMs = Number(parsed.policy.unlockAtMs) || DEFAULT_UNLOCK_AT_MS;
           state.policyTs = parsed.policy.ts || 0;
@@ -976,6 +988,7 @@
           roster: state.roster,
           cells: state.cells,
           policy: {
+            ver: POLICY_SCHEMA_VER,
             policyMode: state.policyMode,
             unlockAtMs: state.unlockAtMs,
             ts: state.policyTs
@@ -1098,14 +1111,15 @@
           ts: pkt.ts || Date.now()
         };
         changed = true;
-        const ta = document.querySelector(`textarea[data-cell-id="${pkt.cellId}"]`);
-        if (ta && document.activeElement !== ta) {
-          ta.value = pkt.val || '';
-          updateCellCounterDOM(ta);
-        }
+        document.querySelectorAll(`textarea[data-cell-id="${pkt.cellId}"]`).forEach((ta) => {
+          if (document.activeElement !== ta) {
+            ta.value = pkt.val || '';
+            updateCellCounterDOM(ta);
+          }
+        });
       }
     } else if (pkt.kind === 'policy') {
-      if ((pkt.ts || 0) >= (state.policyTs || 0)) {
+      if (pkt.policyVer === POLICY_SCHEMA_VER && (pkt.ts || 0) > (state.policyTs || 0)) {
         const prevDeckKeys = shouldDeckIncludeKeys();
         state.policyMode = pkt.policyMode || 'schedule';
         state.unlockAtMs = Number(pkt.unlockAtMs) || DEFAULT_UNLOCK_AT_MS;
@@ -1133,6 +1147,8 @@
   const slideSelectEl = document.getElementById('ppt-slide-select');
   const prevBtn = document.getElementById('ppt-prev-btn');
   const nextBtn = document.getElementById('ppt-next-btn');
+  const footPrevBtn = document.getElementById('ppt-foot-prev');
+  const footNextBtn = document.getElementById('ppt-foot-next');
   const sbCounterEl = document.getElementById('ppt-sb-counter');
   const sbTitleEl = document.getElementById('ppt-sb-title');
   const lobbyCountTopEl = document.getElementById('ppt-top-lobby-count');
@@ -1203,7 +1219,19 @@
     const cur = slides[state.slideIdx];
     document.querySelectorAll('[data-jump-case]').forEach((btn) => {
       const cNum = Number(btn.getAttribute('data-jump-case'));
-      btn.classList.toggle('is-active', cur && cur.caseNum === cNum);
+      btn.classList.toggle('is-active', Boolean(cur && cur.caseNum === cNum));
+    });
+    const tqLobby = document.getElementById('tq-lobby');
+    if (tqLobby) tqLobby.classList.toggle('is-active', Boolean(cur && cur.type === 'lobby'));
+    const tqSummary = document.getElementById('tq-summary');
+    if (tqSummary) tqSummary.classList.toggle('is-active', Boolean(cur && cur.type === 'summary'));
+    document.querySelectorAll('[data-tq-ws]').forEach((btn) => {
+      const cNum = Number(btn.getAttribute('data-tq-ws'));
+      btn.classList.toggle('is-active', Boolean(cur && cur.caseNum === cNum && cur.type === 'worksheet'));
+    });
+    document.querySelectorAll('[data-tq-key]').forEach((btn) => {
+      const cNum = Number(btn.getAttribute('data-tq-key'));
+      btn.classList.toggle('is-active', Boolean(cur && cur.caseNum === cNum && cur.type === 'key'));
     });
   }
 
@@ -1321,15 +1349,53 @@
       `</div>`;
   }
 
+  function renderCaseStepNavHTML(c, activeStep) {
+    const unlocked = canAccessAnswerKeys();
+    const gShort = c.allowedGroups.length === 4 ? 'ทั้ง 4 กลุ่ม' : `กลุ่ม ${c.allowedGroups.join('–')}`;
+    const keyPill = unlocked
+      ? `<button type="button" class="case-step-pill is-key-pill ${activeStep === 'key' ? 'is-active' : ''}" data-jump-case-step="key" data-target-case="${c.caseNum}">4. 🔑 เฉลยข้อ ${c.caseNum}</button>`
+      : `<button type="button" class="case-step-pill" data-open-answer-key-modal>🔒 เฉลย 13:00 น.</button>`;
+
+    const prevCaseBtn = c.caseNum > 1
+      ? `<button type="button" class="case-step-pill" data-jump-case-step="${activeStep === 'key' && !unlocked ? 'worksheet' : activeStep}" data-target-case="${c.caseNum - 1}">← ข้อ ${c.caseNum - 1}</button>`
+      : '';
+    const nextCaseBtn = c.caseNum < 4
+      ? `<button type="button" class="case-step-pill" data-jump-case-step="${activeStep === 'key' && !unlocked ? 'worksheet' : activeStep}" data-target-case="${c.caseNum + 1}">ข้อ ${c.caseNum + 1} →</button>`
+      : '';
+
+    return (
+      `<nav class="case-step-navbar" aria-label="แถบสลับมุมมองภายในข้อที่ ${c.caseNum}">` +
+      `<div class="case-step-pills">` +
+      `<button type="button" class="case-step-pill ${activeStep === 'cover' ? 'is-active' : ''}" data-jump-case-step="cover" data-target-case="${c.caseNum}">1. ปกข้อ ${c.caseNum}</button>` +
+      `<button type="button" class="case-step-pill ${activeStep === 'scenario' ? 'is-active' : ''}" data-jump-case-step="scenario" data-target-case="${c.caseNum}">2. สถานการณ์ &amp; แผนภาพ</button>` +
+      `<button type="button" class="case-step-pill ${activeStep === 'worksheet' ? 'is-active' : ''}" data-jump-case-step="worksheet" data-target-case="${c.caseNum}">3. 💬 กระดานคำตอบสด (${gShort})</button>` +
+      keyPill +
+      `</div>` +
+      `<div class="case-step-pills">` +
+      prevCaseBtn +
+      nextCaseBtn +
+      `<button type="button" class="case-step-pill" data-goto-summary-slide>📊 ภาพรวม 4 กลุ่ม</button>` +
+      `</div>` +
+      `</nav>`
+    );
+  }
+
   function renderCoverSlide(c) {
+    const keyCoverBtn = canAccessAnswerKeys()
+      ? `<button type="button" class="ppt-rpill" style="padding:0.5rem 1.1rem;font-size:0.88rem;" data-open-case-key="${c.caseNum}">🔑 ดูเฉลยข้อ ${c.caseNum}</button>`
+      : '';
     stageContentEl.innerHTML =
+      `<div>` +
+      renderCaseStepNavHTML(c, 'cover') +
       `<div class="case-cover-slide">` +
       `<span class="group-tag-pill ${c.groupTagClass}" style="font-size:0.88rem;padding:0.32rem 0.95rem;margin-bottom:1rem;">${esc(c.groupBadge)}</span>` +
       `<div class="case-cover-num">${esc(c.coverNum)}</div>` +
       `<h2 class="case-cover-title">${esc(c.coverTitle)}</h2>` +
       `<div style="display:flex;gap:0.65rem;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">` +
-      `<button type="button" class="ppt-rpill is-primary" style="padding:0.5rem 1.1rem;font-size:0.88rem;" data-step-next="1">อ่านสถานการณ์และแผนภาพ →</button>` +
-      `<button type="button" class="ppt-rpill" style="padding:0.5rem 1.1rem;font-size:0.88rem;" data-step-next="2">เปิดตารางวิเคราะห์ (Answer Sheet) →</button>` +
+      `<button type="button" class="ppt-rpill is-primary" style="padding:0.5rem 1.1rem;font-size:0.88rem;" data-jump-case-step="scenario" data-target-case="${c.caseNum}">อ่านสถานการณ์และแผนภาพ →</button>` +
+      `<button type="button" class="ppt-rpill is-blue" style="padding:0.5rem 1.1rem;font-size:0.88rem;" data-jump-case-step="worksheet" data-target-case="${c.caseNum}">💬 เปิดกระดานคำตอบสดทุกกลุ่ม →</button>` +
+      keyCoverBtn +
+      `</div>` +
       `</div>` +
       `</div>`;
   }
@@ -1363,10 +1429,11 @@
   function renderScenarioSlide(c) {
     stageContentEl.innerHTML =
       `<div>` +
+      renderCaseStepNavHTML(c, 'scenario') +
       `<div class="case-subbar">` +
       `<span class="case-subbar-kicker">สถานการณ์กรณีศึกษา · เต็มจอ (${esc(c.groupBadge)})</span>` +
       `<div class="case-subbar-tools">` +
-      `<button type="button" class="ppt-rpill" data-step-next="1">ถัดไป: คำถาม &amp; Answer Sheet →</button>` +
+      `<button type="button" class="ppt-rpill is-primary" data-jump-case-step="worksheet" data-target-case="${c.caseNum}">ถัดไป: 💬 กระดานคำตอบสด →</button>` +
       renderFontScalerHTML() +
       `</div>` +
       `</div>` +
@@ -1375,20 +1442,34 @@
       `</div>`;
   }
 
+  function caseGroupHasText(c, gNum) {
+    return c.rows.some((r) =>
+      r.cells.some((ce) => {
+        const obj = state.cells[cellKey(ce.baseId, gNum)];
+        return Boolean(obj && obj.val && obj.val.trim().length > 0);
+      })
+    );
+  }
+
+  function getDisplayGroupsForTab(c, activeTab) {
+    if (activeTab === 'ALL4') return [1, 2, 3, 4];
+    if (activeTab === 'COMPARE') return c.allowedGroups;
+    return [Number(activeTab) || c.allowedGroups[0]];
+  }
+
   function renderGroupTabSwitcherHTML(c) {
-    const activeTab = state.wsGroupTab[c.caseNum] || c.allowedGroups[0];
-    const groupBtns = c.allowedGroups
+    const activeTab = state.wsGroupTab[c.caseNum] || (isTeacherMode ? 'COMPARE' : c.allowedGroups[0]);
+    const selectableGroups = isTeacherMode ? [1, 2, 3, 4] : c.allowedGroups;
+    const groupBtns = selectableGroups
       .map((gNum) => {
-        const hasText = c.rows.some((r) =>
-          r.cells.some((ce) => {
-            const obj = state.cells[cellKey(ce.baseId, gNum)];
-            return obj && obj.val && obj.val.trim().length > 0;
-          })
-        );
+        const hasText = caseGroupHasText(c, gNum);
+        const isPrimary = c.allowedGroups.includes(gNum);
+        const roleSuffix = isTeacherMode && !isPrimary && c.allowedGroups.length < 4 ? ' (เสริม)' : '';
         const dot = hasText ? ' ✓' : '';
         return (
-          `<button type="button" class="ws-gpill ${activeTab === gNum ? 'is-active' : ''}" data-set-ws-group="${gNum}" data-case-num="${c.caseNum}">` +
-          `✎ แผ่นคำตอบ กลุ่มที่ ${gNum}${dot}` +
+          `<button type="button" class="ws-gpill ${activeTab === gNum ? 'is-active' : ''}" ` +
+          `data-set-ws-group="${gNum}" data-case-num="${c.caseNum}" data-gpill-base="✎ กลุ่มที่ ${gNum}${roleSuffix}">` +
+          `✎ กลุ่มที่ ${gNum}${roleSuffix}${dot}` +
           `</button>`
         );
       })
@@ -1396,26 +1477,41 @@
 
     const compareLabel =
       c.allowedGroups.length === 4
-        ? '📊 กระดานรวม Contribute ทั้ง 4 กลุ่ม'
-        : `◫ เทียบคำตอบสด (กลุ่ม ${c.allowedGroups.join(' vs กลุ่ม ')})`;
+        ? '📊 ดู & พิมพ์สดครบทั้ง 4 กลุ่ม'
+        : `◫ ดู & พิมพ์สดพร้อมกัน (กลุ่ม ${c.allowedGroups.join(' vs กลุ่ม ')})`;
+
+    const allFourExtraBtn =
+      isTeacherMode && c.allowedGroups.length < 4
+        ? `<button type="button" class="ws-gpill ${activeTab === 'ALL4' ? 'is-active' : ''}" data-set-ws-group="ALL4" data-case-num="${c.caseNum}">📊 ดู &amp; พิมพ์ครบทั้ง 4 กลุ่ม (ก.1–4)</button>`
+        : '';
+
+    let statusHint = '';
+    if (activeTab === 'ALL4') {
+      statusHint = 'แสดงและพิมพ์แก้ไขคำตอบสดได้ครบทั้ง 4 กลุ่ม (กลุ่ม 1–4) พร้อมกันแบบเรียลไทม์';
+    } else if (activeTab === 'COMPARE') {
+      statusHint = `แสดงและพิมพ์แก้ไขคำตอบสดของกลุ่ม ${c.allowedGroups.join(', ')} บนหน้าจอเดียวกันแบบเรียลไทม์`;
+    } else {
+      statusHint = `กำลังดูและพิมพ์ในแผ่นคำตอบของ กลุ่มที่ ${activeTab} (ซิงค์สดอัตโนมัติ)`;
+    }
 
     return (
       `<div class="ws-group-switcher">` +
       `<div class="ws-group-pills">` +
-      groupBtns +
       `<button type="button" class="ws-gpill ${activeTab === 'COMPARE' ? 'is-active' : ''}" data-set-ws-group="COMPARE" data-case-num="${c.caseNum}">${compareLabel}</button>` +
+      allFourExtraBtn +
+      groupBtns +
       `</div>` +
-      `<span style="font-size:0.77rem;color:var(--text-muted);">` +
-      (activeTab === 'COMPARE'
-        ? 'กำลังแสดงคำตอบสดของทุกกลุ่มที่รับผิดชอบข้อนี้เปรียบเทียบกันบนหน้าจอเดียว'
-        : `กำลังพิมพ์ในแผ่นคำตอบของ กลุ่มที่ ${activeTab} (ซิงค์สดอัตโนมัติ)`) +
-      `</span>` +
+      `<span style="font-size:0.76rem;color:var(--text-muted);">${esc(statusHint)}</span>` +
       `</div>`
     );
   }
 
   function renderWorksheetTableHTML(c) {
-    const activeTab = state.wsGroupTab[c.caseNum] || c.allowedGroups[0];
+    const activeTab = state.wsGroupTab[c.caseNum] || (isTeacherMode ? 'COMPARE' : c.allowedGroups[0]);
+    const isMultiGroupBoard = activeTab === 'COMPARE' || activeTab === 'ALL4';
+    const boardGroups = getDisplayGroupsForTab(c, activeTab);
+    const useFourGrid = boardGroups.length >= 4 && (!state.splitMode || state.hideLeftScenario);
+
     const ths = c.headers
       .map((h, i) => `<th style="width:${c.colWidths[i]};">${esc(h)}</th>`)
       .join('');
@@ -1424,24 +1520,34 @@
       .map((r) => {
         const tds = r.cells
           .map((cell) => {
-            if (activeTab === 'COMPARE') {
-              const stack = c.allowedGroups
+            if (isMultiGroupBoard) {
+              const stack = boardGroups
                 .map((gNum) => {
                   const k = cellKey(cell.baseId, gNum);
-                  const obj = state.cells[k];
-                  const txt = obj && obj.val && obj.val.trim() ? esc(obj.val) : '<span style="color:var(--text-muted);font-style:italic;">(กลุ่มที่ ' + gNum + ' ยังไม่ได้ส่งข้อความในช่องนี้)</span>';
+                  const cellObj = state.cells[k] || { val: '' };
+                  const val = cellObj.val || '';
+                  const wc = countWords(val);
+                  const cc = val.length;
+                  const over = wc > cell.maxWords || cc > cell.maxChars;
+                  const authorTag = cellObj.author ? ` · ล่าสุดโดย ${esc(cellObj.author)}` : '';
+                  const primaryTag = !c.allowedGroups.includes(gNum) ? ' (เสริม)' : '';
                   return (
                     `<div class="compare-group-box">` +
-                    `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.22rem;">` +
-                    `<span class="group-tag-pill ${groupTagClass(gNum)}" style="font-size:0.71rem;padding:0.1rem 0.45rem;">กลุ่มที่ ${gNum}</span>` +
-                    `<button type="button" style="border:none;background:transparent;color:var(--ppt-royal-blue);font-size:0.73rem;font-weight:600;cursor:pointer;" data-set-ws-group="${gNum}" data-case-num="${c.caseNum}">แก้ไข →</button>` +
+                    `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.28rem;gap:0.35rem;">` +
+                    `<span class="group-tag-pill ${groupTagClass(gNum)}" style="font-size:0.72rem;padding:0.12rem 0.5rem;">กลุ่มที่ ${gNum}${primaryTag}</span>` +
+                    `<button type="button" style="border:none;background:transparent;color:var(--ppt-royal-blue);font-size:0.72rem;font-weight:600;cursor:pointer;" data-set-ws-group="${gNum}" data-case-num="${c.caseNum}">ขยายเฉพาะกลุ่ม ${gNum} ↗</button>` +
                     `</div>` +
-                    `<div>${txt.replace(/\n/g, '<br />')}</div>` +
+                    `<textarea class="ws-cell-textarea is-compare-ta ${cell.compact ? 'is-compact' : ''}" ` +
+                    `data-cell-id="${k}" data-group-num="${gNum}" data-max-words="${cell.maxWords}" data-max-chars="${cell.maxChars}" ` +
+                    `placeholder="[กลุ่มที่ ${gNum}] พิมพ์คำตอบสดที่นี่ — ${esc(cell.placeholder)}">${esc(val)}</textarea>` +
+                    `<div class="ws-cell-meta ${over ? 'is-over' : ''}" id="meta-${k}">` +
+                    `<span>${wc}/${cell.maxWords} คำ · ${cc}/${cell.maxChars} (กรอบ A4)${authorTag}</span>` +
+                    `</div>` +
                     `</div>`
                   );
                 })
                 .join('');
-              return `<td><div class="compare-cell-stack">${stack}</div></td>`;
+              return `<td><div class="compare-cell-stack ${useFourGrid ? 'is-four-grid' : ''}">${stack}</div></td>`;
             }
 
             const cid = cellKey(cell.baseId, activeTab);
@@ -1502,6 +1608,7 @@
       nextNavHTML =
         `<div style="margin-top:0.8rem;display:flex;justify-content:flex-end;gap:0.45rem;flex-wrap:wrap;">` +
         keyActionsHTML +
+        `<button type="button" class="ppt-rpill is-blue" data-goto-summary-slide>📊 ไปหน้าภาพรวมคำตอบสดทั้ง 4 กลุ่ม →</button>` +
         `</div>`;
     }
 
@@ -1521,8 +1628,9 @@
     if (!state.splitMode || state.hideLeftScenario) {
       stageContentEl.innerHTML =
         `<div>` +
+        renderCaseStepNavHTML(c, 'worksheet') +
         `<div class="case-subbar">` +
-        `<span class="case-subbar-kicker">ประเด็นคำถาม &amp; ตารางวิเคราะห์ (Answer Sheet) · ${esc(c.groupBadge)}</span>` +
+        `<span class="case-subbar-kicker">ประเด็นคำถาม &amp; กระดานคำตอบสดทุกกลุ่ม (Answer Sheet) · ${esc(c.groupBadge)}</span>` +
         `<div class="case-subbar-tools">` +
         `<button type="button" class="ppt-rpill" id="btn-toggle-split">👁 แสดงโจทย์ประกบคู่กัน</button>` +
         renderFontScalerHTML() +
@@ -1534,6 +1642,8 @@
     }
 
     stageContentEl.innerHTML =
+      `<div>` +
+      renderCaseStepNavHTML(c, 'worksheet') +
       `<div class="split-workspace">` +
       `<div class="split-pane" style="max-height:680px;overflow-y:auto;">` +
       `<div class="case-subbar">` +
@@ -1548,12 +1658,13 @@
       `</div>` +
       `<div class="split-pane">` +
       `<div class="case-subbar">` +
-      `<span class="case-subbar-kicker">ประเด็นคำถาม &amp; ตารางวิเคราะห์ (Answer Sheet)</span>` +
+      `<span class="case-subbar-kicker">ประเด็นคำถาม &amp; กระดานคำตอบสดทุกกลุ่ม (Answer Sheet)</span>` +
       `<div class="case-subbar-tools">` +
-      `<button type="button" class="ppt-rpill" id="btn-expand-sheet">ขยายใบงานเต็มจอ</button>` +
+      `<button type="button" class="ppt-rpill" id="btn-expand-sheet">ขยายกระดานคำตอบเต็มจอ</button>` +
       `</div>` +
       `</div>` +
       renderWorksheetTableHTML(c) +
+      `</div>` +
       `</div>` +
       `</div>`;
   }
@@ -1579,11 +1690,12 @@
 
     stageContentEl.innerHTML =
       `<div>` +
+      renderCaseStepNavHTML(c, 'key') +
       `<div class="case-subbar">` +
       `<span class="case-subbar-kicker">แนวคำตอบอภิปราย (Answer Key) · ข้อที่ ${c.caseNum}</span>` +
       `<div class="case-subbar-tools">` +
       `<button type="button" class="ppt-rpill is-primary" data-open-answer-key-modal>⬇ ดาวน์โหลด Answer Key (ครบ 4 ข้อ)</button>` +
-      `<button type="button" class="ppt-rpill" data-step-prev="1">← กลับไปดูคำตอบกลุ่ม</button>` +
+      `<button type="button" class="ppt-rpill is-blue" data-jump-case-step="worksheet" data-target-case="${c.caseNum}">← กลับไปดู/พิมพ์คำตอบสดของกลุ่ม</button>` +
       renderFontScalerHTML() +
       `</div>` +
       `</div>` +
@@ -1598,15 +1710,47 @@
     const unlocked = canAccessAnswerKeys();
     const cards = CASES_DATA.map((c) => {
       const baseIds = c.rows.flatMap((r) => r.cells.map((ce) => ce.baseId));
-      const groupPills = c.allowedGroups
+      const groupsToShow = isTeacherMode
+        ? [1, 2, 3, 4].filter((gNum) => c.allowedGroups.includes(gNum) || caseGroupHasText(c, gNum))
+        : c.allowedGroups;
+
+      const groupPills = groupsToShow
         .map((gNum) => {
           const filled = baseIds.filter((bid) => {
             const o = state.cells[cellKey(bid, gNum)];
             return o && o.val && o.val.trim().length > 0;
           }).length;
-          return `<span class="group-tag-pill ${groupTagClass(gNum)}" style="font-size:0.74rem;">กลุ่ม ${gNum}: ${filled}/${baseIds.length} ช่อง</span>`;
+          return (
+            `<button type="button" class="group-tag-pill summary-group-jump ${groupTagClass(gNum)}" ` +
+            `style="font-size:0.74rem;" data-open-group-ws="${gNum}" data-target-case="${c.caseNum}" ` +
+            `title="คลิกเพื่อเปิดและพิมพ์แก้ไขคำตอบของกลุ่มที่ ${gNum} ในข้อที่ ${c.caseNum}">` +
+            `✎ กลุ่ม ${gNum}: ${filled}/${baseIds.length} ช่อง ↗` +
+            `</button>`
+          );
         })
         .join(' ');
+
+      const livePreviews = groupsToShow
+        .map((gNum) => {
+          const snippets = [];
+          c.rows.forEach((r) => {
+            r.cells.forEach((ce) => {
+              const o = state.cells[cellKey(ce.baseId, gNum)];
+              if (o && o.val && o.val.trim()) {
+                const shortTxt = o.val.trim().replace(/\s+/g, ' ').slice(0, 95);
+                snippets.push(`${r.label}: ${shortTxt}${o.val.trim().length > 95 ? '…' : ''}`);
+              }
+            });
+          });
+          if (!snippets.length) return '';
+          return (
+            `<div style="font-size:0.78rem;padding:0.35rem 0.55rem;border-radius:7px;background:var(--ppt-subtle-bg);border:1px solid var(--ppt-card-border);margin-bottom:0.32rem;">` +
+            `<strong style="color:var(--ppt-royal-blue);">กลุ่ม ${gNum}:</strong> ${esc(snippets.slice(0, 2).join(' | '))}` +
+            `</div>`
+          );
+        })
+        .filter(Boolean)
+        .join('');
 
       const keyJumpBtn = unlocked
         ? `<button type="button" class="ppt-rpill is-primary" data-open-case-key="${c.caseNum}">🔑 ดูเฉลยข้อ ${c.caseNum}</button>`
@@ -1614,13 +1758,14 @@
 
       return (
         `<div class="vignette-card" style="margin-bottom:0;">` +
-        `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;flex-wrap:wrap;">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;flex-wrap:wrap;">` +
         `<strong>ข้อที่ ${c.caseNum}: ${esc(c.groupBadge)}</strong>` +
         `</div>` +
-        `<div style="font-size:0.92em;margin-bottom:0.55rem;color:var(--text-secondary);">${esc(c.coverTitle)}</div>` +
-        `<div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.7rem;">${groupPills}</div>` +
+        `<div style="font-size:0.91em;margin-bottom:0.5rem;color:var(--text-secondary);">${esc(c.coverTitle)}</div>` +
+        `<div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.55rem;">${groupPills}</div>` +
+        (livePreviews ? `<div style="margin-bottom:0.6rem;">${livePreviews}</div>` : '') +
         `<div style="display:flex;gap:0.4rem;flex-wrap:wrap;">` +
-        `<button type="button" class="ppt-rpill is-blue" data-open-case-compare="${c.caseNum}">เปิดเทียบคำตอบทุกกลุ่มในข้อ ${c.caseNum} →</button>` +
+        `<button type="button" class="ppt-rpill is-blue" data-open-case-compare="${c.caseNum}">💬 เปิดดู &amp; พิมพ์สดทุกกลุ่มในข้อ ${c.caseNum} →</button>` +
         keyJumpBtn +
         `</div>` +
         `</div>`
@@ -1634,7 +1779,7 @@
     stageContentEl.innerHTML =
       `<div>` +
       `<div class="case-subbar">` +
-      `<span class="case-subbar-kicker">ภาพรวมคำตอบสดทั้ง 4 กลุ่มย่อย (ข้อ 1 กลุ่ม 1–2 · ข้อ 2 กลุ่ม 3–4 · ข้อ 3–4 ทุกกลุ่ม Contribute)</span>` +
+      `<span class="case-subbar-kicker">ภาพรวมคำตอบสดทั้ง 4 กลุ่มย่อย (คลิกชื่อกลุ่มเพื่อเปิดดูหรือพิมพ์คำตอบสดได้ทันที)</span>` +
       `<div class="case-subbar-tools">` +
       keyHeaderAction +
       `<button type="button" class="ppt-rpill" id="btn-summary-export-md">⬇ ส่งออกเฉพาะคำตอบกลุ่ม (.md)</button>` +
@@ -1661,6 +1806,26 @@
     }
   }
 
+  function syncWorksheetDOMInPlace(c) {
+    if (!c || !stageContentEl) return;
+    stageContentEl.querySelectorAll('textarea[data-cell-id]').forEach((ta) => {
+      const cid = ta.getAttribute('data-cell-id');
+      const cellObj = state.cells[cid];
+      const nextVal = cellObj && cellObj.val ? cellObj.val : '';
+      if (document.activeElement !== ta && ta.value !== nextVal) {
+        ta.value = nextVal;
+      }
+      updateCellCounterDOM(ta);
+    });
+    stageContentEl.querySelectorAll('.ws-gpill[data-gpill-base]').forEach((btn) => {
+      const gNum = Number(btn.getAttribute('data-set-ws-group'));
+      const base = btn.getAttribute('data-gpill-base') || '';
+      if (gNum >= 1 && gNum <= 4 && base) {
+        btn.textContent = base + (caseGroupHasText(c, gNum) ? ' ✓' : '');
+      }
+    });
+  }
+
   function bindSlideEvents() {
     stageContentEl.querySelectorAll('[data-font-delta]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1677,6 +1842,18 @@
 
     stageContentEl.querySelectorAll('[data-step-prev]').forEach((btn) => {
       btn.addEventListener('click', () => goToSlide(state.slideIdx - (Number(btn.getAttribute('data-step-prev')) || 1)));
+    });
+
+    stageContentEl.querySelectorAll('[data-jump-case-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cNum = Number(btn.getAttribute('data-target-case'));
+        const stepType = btn.getAttribute('data-jump-case-step') || 'cover';
+        jumpToCaseSlide(cNum, stepType);
+      });
+    });
+
+    stageContentEl.querySelectorAll('[data-goto-summary-slide]').forEach((btn) => {
+      btn.addEventListener('click', () => goToSlide(slides.length - 1));
     });
 
     stageContentEl.querySelectorAll('[data-open-case-ws]').forEach((btn) => {
@@ -1729,7 +1906,7 @@
       btn.addEventListener('click', () => {
         const cNum = Number(btn.getAttribute('data-case-num'));
         const raw = btn.getAttribute('data-set-ws-group');
-        state.wsGroupTab[cNum] = raw === 'COMPARE' ? 'COMPARE' : Number(raw);
+        state.wsGroupTab[cNum] = raw === 'COMPARE' || raw === 'ALL4' ? raw : Number(raw);
         renderCurrentSlide();
       });
     });
@@ -1803,7 +1980,9 @@
       ta.addEventListener('input', () => {
         const cid = ta.getAttribute('data-cell-id');
         const gNum = Number(ta.getAttribute('data-group-num')) || 1;
-        const author = state.myProfile ? `${state.myProfile.name} (ก.${state.myProfile.group})` : `กลุ่มที่ ${gNum}`;
+        const author = state.myProfile
+          ? `${state.myProfile.name} (ก.${state.myProfile.group})`
+          : (isTeacherMode ? 'อาจารย์ผู้สอน' : `กลุ่มที่ ${gNum}`);
         state.cells[cid] = {
           val: ta.value,
           group: gNum,
@@ -1811,6 +1990,10 @@
           ts: Date.now()
         };
         updateCellCounterDOM(ta);
+        const cur = slides[state.slideIdx];
+        if (cur && cur.caseObj) {
+          syncWorksheetDOMInPlace(cur.caseObj);
+        }
         saveLocalRoomState();
         publishPacket(
           {
@@ -1862,8 +2045,12 @@
     else if (cur.type === 'key') renderKeySlide(cur.caseObj);
     else renderSummarySlide();
 
-    if (prevBtn) prevBtn.disabled = state.slideIdx === 0;
-    if (nextBtn) nextBtn.disabled = state.slideIdx === slides.length - 1;
+    const atFirst = state.slideIdx === 0;
+    const atLast = state.slideIdx === slides.length - 1;
+    if (prevBtn) prevBtn.disabled = atFirst;
+    if (nextBtn) nextBtn.disabled = atLast;
+    if (footPrevBtn) footPrevBtn.disabled = atFirst;
+    if (footNextBtn) footNextBtn.disabled = atLast;
 
     if (stageFootLeftEl) {
       stageFootLeftEl.textContent = isTeacherMode
@@ -1899,8 +2086,8 @@
     const isTyping = activeEl && (activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'INPUT');
     if (cur.type === 'lobby' || cur.type === 'summary') {
       if (!isTyping) renderCurrentSlide();
-    } else if (cur.type === 'worksheet' && state.wsGroupTab[cur.caseNum] === 'COMPARE') {
-      if (!isTyping) renderCurrentSlide();
+    } else if (cur.type === 'worksheet') {
+      syncWorksheetDOMInPlace(cur.caseObj);
     }
     const qrModalCount = document.getElementById('qr-modal-live-count');
     if (qrModalCount) {
@@ -1938,7 +2125,7 @@
   }
 
   /* ==========================================================================
-     6. MODALS, ANSWER KEY TIME-LOCK (16:00) & DOWNLOAD EXPORTS
+     6. MODALS, ANSWER KEY TIME-LOCK (13:00) & DOWNLOAD EXPORTS
      ========================================================================== */
   const checkinModal = document.getElementById('modal-checkin');
   const qrModal = document.getElementById('modal-giant-qr');
@@ -1952,7 +2139,7 @@
       if (isTeacherMode) {
         answerKeyBtn.textContent = studentUnlocked
           ? '🔑 ดาวน์โหลดเฉลย · (นศ.ปลดล็อกแล้ว)'
-          : '🔑 ดาวน์โหลดเฉลย & ตั้งเวลาปลดล็อก 16:00 น.';
+          : '🔑 ดาวน์โหลดเฉลย & ตั้งเวลาปลดล็อก 13:00 น.';
         answerKeyBtn.classList.add('is-primary');
       } else if (studentUnlocked) {
         answerKeyBtn.textContent = '🔓 ปลดล็อกเฉลยแล้ว · ⬇ ดาวน์โหลด Answer Key';
@@ -1962,7 +2149,7 @@
         answerKeyBtn.classList.remove('is-primary');
       } else {
         const remain = Math.max(0, state.unlockAtMs - Date.now());
-        answerKeyBtn.textContent = `🔒 เฉลยปลดล็อก 16:00 น. (อีก ${formatCountdownShort(remain)})`;
+        answerKeyBtn.textContent = `🔒 เฉลยปลดล็อก 13:00 น. (อีก ${formatCountdownShort(remain)})`;
         answerKeyBtn.classList.remove('is-primary');
       }
     }
@@ -1973,7 +2160,7 @@
       } else if (studentUnlocked) {
         el.textContent = '🔓 ⬇ ดาวน์โหลดเฉลย';
       } else {
-        el.textContent = '🔒 เฉลย 16:00 น.';
+        el.textContent = '🔒 เฉลย 13:00 น.';
       }
     });
 
@@ -2020,18 +2207,12 @@
         })
         .join('');
 
-      const hasAnyGroupText = c.allowedGroups.some((gNum) =>
-        c.rows.some((r) =>
-          r.cells.some((ce) => {
-            const obj = state.cells[cellKey(ce.baseId, gNum)];
-            return obj && obj.val && obj.val.trim().length > 0;
-          })
-        )
-      );
+      const exportGroups = [1, 2, 3, 4].filter((gNum) => c.allowedGroups.includes(gNum) || caseGroupHasText(c, gNum));
+      const hasAnyGroupText = exportGroups.some((gNum) => caseGroupHasText(c, gNum));
 
       let groupAppendix = '';
       if (hasAnyGroupText) {
-        const gCards = c.allowedGroups
+        const gCards = exportGroups
           .map((gNum) => {
             const rItems = c.rows
               .map((r) => {
@@ -2184,13 +2365,14 @@
     const prevDeckKeys = shouldDeckIncludeKeys();
     state.policyMode = nextMode;
     if (nextMode === 'schedule') {
-      state.unlockAtMs = Math.max(DEFAULT_UNLOCK_AT_MS, computeTodayBangkok1600Ms());
+      state.unlockAtMs = Math.max(DEFAULT_UNLOCK_AT_MS, computeTodayBangkok1300Ms());
     }
     state.policyTs = Date.now();
     saveLocalRoomState();
     publishPacket(
       {
         kind: 'policy',
+        policyVer: POLICY_SCHEMA_VER,
         policyMode: state.policyMode,
         unlockAtMs: state.unlockAtMs
       },
@@ -2219,15 +2401,15 @@
       const countdownHtml =
         state.policyMode === 'schedule'
           ? `<div style="margin:0.85rem 0;padding:0.9rem 1rem;border-radius:12px;background:var(--bg-surface-2, #f1f5f9);border:1px solid var(--border-subtle);text-align:center;">` +
-            `<div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">เวลาถอยหลังสู่การปลดล็อกอัตโนมัติ (16:00 น.)</div>` +
+            `<div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">เวลาถอยหลังสู่การปลดล็อกอัตโนมัติ (13:00 น.)</div>` +
             `<div id="ak-modal-countdown" style="font-family:var(--font-mono);font-size:1.75rem;font-weight:800;color:var(--accent-primary);margin-top:0.2rem;">${esc(formatCountdownHMS(Math.max(0, state.unlockAtMs - Date.now())))}</div>` +
             `</div>`
           : '';
 
       bodyEl.innerHTML =
         `<div class="prompt-callout" style="margin-top:0;">` +
-        `<strong>🔒 แนวคำตอบ (Answer Key) จะเปิดให้นักเรียนหลังเวลา 16:00 น.</strong><br/>` +
-        `<span style="font-size:0.88rem;">${statusDetail} (เมื่อถึงเวลา 16:00 น. หน้านี้จะปลดล็อกปุ่มดาวน์โหลดและสไลด์เฉลยอัตโนมัติทันทีโดยไม่ต้องรีเฟรช)</span>` +
+        `<strong>🔒 แนวคำตอบ (Answer Key) จะเปิดให้นักเรียนหลังเวลา 13:00 น.</strong><br/>` +
+        `<span style="font-size:0.88rem;">${statusDetail} (เมื่อถึงเวลา 13:00 น. หน้านี้จะปลดล็อกปุ่มดาวน์โหลดและสไลด์เฉลยอัตโนมัติทันทีโดยไม่ต้องรีเฟรช)</span>` +
         `</div>` +
         countdownHtml +
         `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-top:0.85rem;">` +
@@ -2252,7 +2434,7 @@
           : `<strong style="color:#b45309;">🔒 ล็อกอยู่ (${state.policyMode === 'schedule' ? 'ปลดล็อกอัตโนมัติ ' + esc(formatThaiUnlockClock(state.unlockAtMs)) : 'ล็อกด้วยคำสั่งอาจารย์'})</strong>`) +
         `</div>` +
         `<div style="display:flex;gap:0.45rem;flex-wrap:wrap;">` +
-        `<button type="button" class="ppt-rpill ${state.policyMode === 'schedule' ? 'is-blue' : ''}" data-set-policy="schedule">⏱ ตั้งปลดล็อกอัตโนมัติ 16:00 น. (มาตรฐาน)</button>` +
+        `<button type="button" class="ppt-rpill ${state.policyMode === 'schedule' ? 'is-blue' : ''}" data-set-policy="schedule">⏱ ตั้งปลดล็อกอัตโนมัติ 13:00 น. (มาตรฐาน)</button>` +
         `<button type="button" class="ppt-rpill ${state.policyMode === 'unlocked' ? 'is-primary' : ''}" data-set-policy="unlocked">🔓 ปลดล็อกให้นักเรียนทันที</button>` +
         `<button type="button" class="ppt-rpill ${state.policyMode === 'locked' ? 'is-primary' : ''}" data-set-policy="locked">🔒 ล็อกเฉลยฝั่งนักเรียนไว้ก่อน</button>` +
         `</div>` +
@@ -2388,7 +2570,8 @@
     CASES_DATA.forEach((c) => {
       lines.push(`## ข้อที่ ${c.caseNum}: ${c.coverTitle} (${c.groupBadge})`);
       lines.push('');
-      c.allowedGroups.forEach((gNum) => {
+      const exportGroups = [1, 2, 3, 4].filter((gNum) => c.allowedGroups.includes(gNum) || caseGroupHasText(c, gNum));
+      exportGroups.forEach((gNum) => {
         lines.push(`### คำตอบจาก กลุ่มที่ ${gNum}`);
         c.rows.forEach((r) => {
           lines.push(`- **${r.label}**`);
@@ -2410,7 +2593,7 @@
   }
 
   /* ==========================================================================
-     7. TIMER, LIVE 16:00 UNLOCK WATCHER & TOOLBAR BINDINGS
+     7. TIMER, LIVE 13:00 UNLOCK WATCHER & TOOLBAR BINDINGS
      ========================================================================== */
   let timerHandle = null;
   const timerPlayBtn = document.getElementById('ppt-timer-play');
@@ -2472,6 +2655,8 @@
 
   if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(state.slideIdx - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(state.slideIdx + 1));
+  if (footPrevBtn) footPrevBtn.addEventListener('click', () => goToSlide(state.slideIdx - 1));
+  if (footNextBtn) footNextBtn.addEventListener('click', () => goToSlide(state.slideIdx + 1));
   if (slideSelectEl) {
     slideSelectEl.addEventListener('change', () => goToSlide(Number(slideSelectEl.value) || 0));
   }
@@ -2479,6 +2664,24 @@
   document.querySelectorAll('[data-jump-case]').forEach((btn) => {
     btn.addEventListener('click', () => jumpToCaseSlide(Number(btn.getAttribute('data-jump-case')), 'cover'));
   });
+
+  document.querySelectorAll('[data-tq-ws]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cNum = Number(btn.getAttribute('data-tq-ws'));
+      if (!state.wsGroupTab[cNum]) state.wsGroupTab[cNum] = 'COMPARE';
+      jumpToCaseSlide(cNum, 'worksheet');
+    });
+  });
+
+  document.querySelectorAll('[data-tq-key]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cNum = Number(btn.getAttribute('data-tq-key'));
+      jumpToCaseSlide(cNum, 'key');
+    });
+  });
+
+  const tqSummaryBtn = document.getElementById('tq-summary');
+  if (tqSummaryBtn) tqSummaryBtn.addEventListener('click', () => goToSlide(slides.length - 1));
 
   document.querySelectorAll('[data-ppt-fullscreen]').forEach((btn) => {
     btn.addEventListener('click', () => document.body.classList.toggle('is-ppt-fullscreen'));
@@ -2664,7 +2867,7 @@
   refreshAnswerKeyStatusUI();
   connectMqtt();
 
-  // Live 1-second watcher: automatically unlocks Answer Key slides & downloads at 16:00 Thailand time
+  // Live 1-second watcher: automatically unlocks Answer Key slides & downloads at 13:00 Thailand time
   setInterval(() => {
     const nowUnlocked = isStudentUnlockedNow();
     if (nowUnlocked !== lastStudentUnlockState) {
